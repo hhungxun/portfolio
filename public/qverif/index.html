@@ -218,6 +218,55 @@
     }
     .swatch { display: inline-block; width: 11px; height: 11px; margin-right: 6px; vertical-align: -1px; }
 
+    /* Plain-English 4-Capability Grid */
+    .cap-grid {
+      display: grid; grid-template-columns: repeat(4, 1fr);
+      border: 1px solid var(--line); background: #fff;
+    }
+    .cap-card { padding: 22px 22px; border-right: 1px solid var(--line); transition: background .15s; }
+    .cap-card:last-child { border-right: 0; }
+    .cap-card:hover { background: var(--subtle); }
+    .cap-card h3 { font-size: 16.5px; letter-spacing: -.025em; margin: 8px 0 7px; font-weight: 800; line-height: 1.25; }
+    .cap-card p { font-size: 13.5px; color: #3f3f46; line-height: 1.5; margin: 0; }
+
+    /* Interactive Chart Controls & Tooltips */
+    .viz-head-row {
+      display: flex; justify-content: space-between; align-items: flex-start;
+      gap: 10px; flex-wrap: wrap; margin-bottom: 14px;
+    }
+    .mini-pills { display: flex; gap: 5px; flex-wrap: wrap; }
+    .mini-pill {
+      background: var(--subtle); border: 1px solid #d4d4d2; color: var(--dark);
+      padding: 5px 9px; font: 700 10.5px ui-monospace, monospace; cursor: pointer;
+    }
+    .mini-pill.active { background: var(--dark); color: #fff; border-color: var(--dark); }
+    .bar-row { cursor: pointer; }
+    .bar-row.selected { border-color: var(--dark); background: var(--subtle); }
+    .inspect-strip {
+      margin-top: 12px; padding: 10px 12px; border: 1px solid var(--line);
+      background: var(--subtle); font: 11.5px/1.45 ui-monospace, monospace; color: var(--dark);
+    }
+    .canvas-rel { position: relative; }
+    .float-tip {
+      position: absolute; pointer-events: none; z-index: 10; display: none;
+      background: #09090b; color: #f4f4f5; border: 1px solid #3f3f46;
+      padding: 8px 10px; font: 11px/1.45 ui-monospace, monospace;
+      max-width: 240px; box-shadow: 0 8px 20px rgba(0,0,0,0.22);
+    }
+    .donut-wrap {
+      display: grid; grid-template-columns: 190px 1fr; gap: 20px; align-items: center;
+    }
+    .donut-list { display: grid; gap: 7px; }
+    .donut-item {
+      display: flex; justify-content: space-between; align-items: center; gap: 8px;
+      padding: 7px 10px; border: 1px solid var(--line); background: #fff;
+      cursor: pointer; font-size: 12.5px; transition: background .15s, border-color .15s;
+    }
+    .donut-item:hover, .donut-item.active { border-color: var(--dark); background: var(--subtle); }
+    .donut-item strong { font-family: ui-monospace, monospace; font-size: 12px; }
+    #paretoCanvas { width: 100%; height: 270px; display: block; border: 1px solid var(--line); background: #fafaf9; cursor: crosshair; }
+    .viz-grid + .viz-grid { border-top: 0; }
+
     /* Interactive Customer Solutions Switcher */
     .sol-tabs {
       display: grid; grid-template-columns: repeat(3, 1fr);
@@ -318,7 +367,9 @@
     }
 
     @media (max-width: 960px) {
-      .hero, .viz-grid, .sol-tabs, .sol-body { grid-template-columns: 1fr; }
+      .hero, .viz-grid, .sol-tabs, .sol-body, .donut-wrap { grid-template-columns: 1fr; }
+      .cap-grid { grid-template-columns: repeat(2, 1fr); }
+      .cap-card { border-bottom: 1px solid var(--line); }
       .hero-left { border-right: 0; border-bottom: 1px solid var(--line); }
       .viz-panel + .viz-panel, .sol-code { border-left: 0; border-top: 1px solid var(--line); }
       .sol-tab { border-right: 0; }
@@ -326,7 +377,7 @@
       .kpi-cell { border-bottom: 1px solid var(--line); }
     }
     @media (max-width: 600px) {
-      .kpi-strip, .preset-pills { grid-template-columns: 1fr 1fr; }
+      .kpi-strip, .preset-pills, .cap-grid { grid-template-columns: 1fr; }
     }
   </style>
 </head>
@@ -335,7 +386,8 @@
     <div class="container header-inner">
       <a class="logo" href="index.html"><i class="mark"></i>QVerif</a>
       <nav aria-label="Main navigation">
-        <a href="#evidence">Why Models Fail</a>
+        <a href="#capabilities">Capabilities</a>
+        <a href="#evidence">Live Data</a>
         <a href="#solutions">Solutions</a>
         <a href="reports.html">Reports</a>
         <a href="mailto:PHY2409025@xmu.edu.my?subject=QVerif%20Inquiry" class="nav-cta">Contact ↗</a>
@@ -407,35 +459,125 @@
       </div>
     </section>
 
-    <!-- VISUALIZATIONS -->
+    <!-- PLAIN-ENGLISH CAPABILITIES -->
+    <div class="sec-head" id="capabilities">
+      <div>
+        <span class="tag">What QVerif Does</span>
+        <h2>Four capabilities, zero guesswork</h2>
+      </div>
+      <p>
+        Think of QVerif as an automated physics compiler and test lab for AI — catching impossible results in microseconds.
+      </p>
+    </div>
+
+    <section class="cap-grid" aria-label="Core product capabilities">
+      <div class="cap-card">
+        <span class="tag">01 · Instant Physics Check</span>
+        <h3>Rejects impossible answers in &lt;0.2 ms</h3>
+        <p>Automatically verifies whether an AI's output obeys physical laws (uncertainty, energy, probability bounds) before it enters training or production.</p>
+      </div>
+      <div class="cap-card">
+        <span class="tag">02 · Interactive Virtual Labs</span>
+        <h3>Tests real multi-step strategy</h3>
+        <p>Places AI models inside hidden-parameter labs with strict measurement budgets — proving whether they can adapt, not just recite formulas.</p>
+      </div>
+      <div class="cap-card">
+        <span class="tag">03 · CI Code Safety Gate</span>
+        <h3>Blocks silent bugs in AI-written code</h3>
+        <p>Plugs straight into GitHub Actions (<code>qverif-ci</code>) to catch unit, scaling, and sign mix-ups that ordinary software tests completely miss.</p>
+      </div>
+      <div class="cap-card">
+        <span class="tag">04 · Infinite Private Tests</span>
+        <h3>Zero internet memorization</h3>
+        <p>Generates fresh, customer-watermarked problems on demand and keeps sealed benchmarks off GitHub so frontier models can't cheat.</p>
+      </div>
+    </section>
+
+    <!-- INTERACTIVE VISUALIZATIONS (4 CHARTS) -->
     <div class="sec-head" id="evidence">
       <div>
-        <span class="tag">Empirical Evidence</span>
+        <span class="tag">Interactive Live Telemetry · 48 Frontier Episodes</span>
         <h2>Even top AI models fail real physics</h2>
       </div>
       <p>
-        Public benchmarks leak into training data and reward memorization. Our hidden-parameter simulators
-        generate fresh physics problems on every run — exposing real reasoning gaps immediately.
+        Filter benchmarks, click bars, and hover data points to explore live evaluation data across Anthropic, Google, OpenAI, and Meta.
       </p>
     </div>
 
     <section class="viz-grid">
       <div class="viz-panel">
-        <span class="tag">Chart 01 · Pass Rate Comparison</span>
-        <h3>AI models vs. physics-aware strategy</h3>
-        <p class="viz-sub">Measured pass rates across real model evaluations and reference lab strategies.</p>
+        <div class="viz-head-row">
+          <div>
+            <span class="tag">Chart 01 · Interactive Leaderboard</span>
+            <h3>AI models vs. physics-aware strategy</h3>
+          </div>
+          <div class="mini-pills" id="barFilterPills">
+            <button class="mini-pill active" data-filter="tomo">Virtual Lab</button>
+            <button class="mini-pill" data-filter="cat">Non-Gaussian Cat</button>
+            <button class="mini-pill" data-filter="all">All Live</button>
+          </div>
+        </div>
+        <p class="viz-sub">Click any row below to inspect its exact pass count, Python tool usage, and primary failure mode.</p>
         <div class="bar-list" id="modelBars"></div>
+        <div class="inspect-strip" id="barInspector">Click any row above to inspect detailed telemetry.</div>
       </div>
 
       <div class="viz-panel">
-        <span class="tag">Chart 02 · Difficulty Scaling</span>
-        <h3>Why adaptive strategy beats blind probing</h3>
-        <p class="viz-sub">As measurement budgets tighten (Easy → Hard), blind probing collapses while adaptive strategy holds a steep edge.</p>
-        <canvas id="tierCanvas" aria-label="Pass rate across easy, medium, and hard tiers"></canvas>
+        <div class="viz-head-row">
+          <div>
+            <span class="tag">Chart 02 · Difficulty Scaling</span>
+            <h3 id="tierChartTitle">Adaptive strategy vs. blind probing</h3>
+          </div>
+          <div class="mini-pills" id="tierEnvPills">
+            <button class="mini-pill active" data-env="tomo">Tomography (Public)</button>
+            <button class="mini-pill" data-env="qw">Quantum Walk (Sealed)</button>
+          </div>
+        </div>
+        <p class="viz-sub" id="tierChartSub">Hover any tier to inspect exact scores as measurement budgets tighten from Easy to Hard.</p>
+        <div class="canvas-rel">
+          <canvas id="tierCanvas" aria-label="Pass rate across easy, medium, and hard tiers"></canvas>
+          <div class="float-tip" id="tierTip"></div>
+        </div>
+        <div class="chart-legend" id="tierLegend">
+          <span><i class="swatch" style="background:#0f766e;"></i>Physics-aware strategy</span>
+          <span><i class="swatch" style="background:#d9381e;"></i>Naive baseline</span>
+          <span><i class="swatch" style="background:#09090b;"></i>Live frontier models + Python (med)</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="viz-grid">
+      <div class="viz-panel">
+        <span class="tag">Chart 03 · Failure Autopsy (48 Live Episodes)</span>
+        <h3>Why models actually fail</h3>
+        <p class="viz-sub">Click any failure bucket to see which frontier models hit that failure mode.</p>
+        <div class="donut-wrap">
+          <svg id="failureDonut" viewBox="0 0 180 180" style="width:180px; height:180px; margin:0 auto; display:block;"></svg>
+          <div class="donut-list" id="donutList"></div>
+        </div>
+        <div class="inspect-strip" id="donutDetail">Click a category above to see affected models.</div>
+      </div>
+
+      <div class="viz-panel">
+        <div class="viz-head-row">
+          <div>
+            <span class="tag">Chart 04 · Efficiency Frontier</span>
+            <h3>Pass rate vs. compute &amp; tool use</h3>
+          </div>
+          <div class="mini-pills" id="paretoAxisPills">
+            <button class="mini-pill active" data-x="tokens">X: Tokens</button>
+            <button class="mini-pill" data-x="py">X: Python Calls</button>
+            <button class="mini-pill" data-x="shots">X: Shots Used</button>
+          </div>
+        </div>
+        <p class="viz-sub">Hover any model dot to inspect pass rate, 95% Wilson interval, fidelity, and resource efficiency.</p>
+        <div class="canvas-rel">
+          <canvas id="paretoCanvas" aria-label="Pass rate vs resource efficiency scatter plot"></canvas>
+          <div class="float-tip" id="paretoTip"></div>
+        </div>
         <div class="chart-legend">
-          <span><i class="swatch" style="background:#0f766e;"></i>Adaptive strategy</span>
-          <span><i class="swatch" style="background:#d9381e;"></i>Naive uniform probing</span>
-          <span><i class="swatch" style="background:#09090b;"></i>Live 2026 frontier models + Python (med)</span>
+          <span><i class="swatch" style="background:#0f766e; opacity:.22; border:1px solid #0f766e;"></i>Learnable RLVR zone (10–60%)</span>
+          <span><i class="swatch" style="background:#1d4ed8; border-radius:50%;"></i>Bubble size = Mean Fidelity</span>
         </div>
       </div>
     </section>
@@ -773,49 +915,130 @@
       }
       requestAnimationFrame(animate3d);
 
-      // ===== CHART 01: LIVE MULTI-MODEL LEADERBOARD =====
+      // Helper: Wilson 95% binomial confidence interval (Epoch AI / Scale SEAL standard)
+      function wilson95(k, n) {
+        if (!n) return [0, 0];
+        const z = 1.96, p = k / n, z2 = z * z;
+        const denom = 1 + z2 / n;
+        const center = (p + z2 / (2 * n)) / denom;
+        const half = (z * Math.sqrt((p * (1 - p) + z2 / (4 * n)) / n)) / denom;
+        return [Math.max(0, (center - half) * 100), Math.min(100, (center + half) * 100)];
+      }
+
+      // ===== CHART 01: INTERACTIVE LEADERBOARD WITH WILSON 95% CI =====
       const med = tomo.tiers.find(t => t.tier === 'medium');
-      const liveBarRows = liveTomoRuns.map(r => {
+      const qw = data.environments.find(e => e.id === 'ctqw-hidden-graph-id');
+      const liveCatRuns = liveRuns.filter(r => r.env === 'weyl-wigner').sort((a, b) => b.pass_pct - a.pass_pct);
+
+      const barFilterPills = [...document.querySelectorAll('#barFilterPills .mini-pill')];
+      const barsEl = document.getElementById('modelBars');
+      const barInspector = document.getElementById('barInspector');
+
+      function makeLiveRow(r) {
+        const [lo, hi] = wilson95(r.passed, r.total);
         const topFail = Object.entries(r.failure_categories || {})
           .filter(([k]) => k !== 'passed')
           .sort((a, b) => b[1] - a[1])[0];
-        const failTxt = topFail ? `top failure: ${topFail[0].replace(/_/g, ' ')} (${topFail[1]})` : 'all passed';
+        const failTxt = topFail ? `${topFail[0].replace(/_/g, ' ')} (${topFail[1]})` : 'none';
+        const modeTag = r.mode === 'python-tool' ? '+ Python' : 'no-tools';
+        const envLbl = r.env === 'weyl-wigner' ? 'Cat' : 'Lab';
         return {
           name: prettyModel(r.model),
-          sub: `live OpenRouter + Python · ${r.passed}/${r.total} seeds`,
+          sub: `${envLbl} · ${modeTag} · ${r.passed}/${r.total}`,
           pct: r.pass_pct,
+          ci: [lo, hi],
           color: r.pass_pct >= 45 ? '#1d4ed8' : (r.pass_pct > 0 ? '#09090b' : '#d9381e'),
-          note: `Mean F=${r.mean_fidelity.toFixed(3)} · avg ${r.mean_python_calls.toFixed(1)} Python calls · ${failTxt}`,
+          note: `95% CI [${lo.toFixed(0)}%, ${hi.toFixed(0)}%] · Mean score ${r.mean_fidelity.toFixed(3)} · top failure: ${failTxt}`,
+          detail: `${r.model} (${r.env}, ${r.mode}): ${r.passed}/${r.total} passed (${r.pass_pct.toFixed(1)}%, 95% Wilson CI ${lo.toFixed(0)}–${hi.toFixed(0)}%) · Mean score=${r.mean_fidelity.toFixed(3)} · Avg Python=${r.mean_python_calls.toFixed(1)} · Avg Tokens=${Math.round(r.mean_tokens || 0)} · Main failure: ${failTxt}`,
         };
-      });
+      }
 
-      const barData = [
-        { name: 'GPT-6.2 Sol & DeepSeek V4.1', sub: 'no-tools convention test · 6 seeds', pct: 0.0, color: '#d9381e', note: '0/6 passed — natural log (nats) instead of ebits & unphysical ν < 1' },
-        ...liveBarRows,
-        { name: 'Naive Uniform Probing', sub: `240 shots · n=${med.episodes}`, pct: med.uniform_pass_pct, color: '#b45309', note: `${med.uniform_pass}/${med.episodes} passed — spreading shots blindly wastes precision` },
-        { name: 'Adaptive 2-Stage Physics', sub: `240 shots · n=${med.episodes}`, pct: med.adaptive_pass_pct, color: '#0f766e', note: `${med.adaptive_pass}/${med.episodes} passed — +${(med.adaptive_pass_pct - med.uniform_pass_pct).toFixed(1)} pp lift on identical shot budget` },
-      ];
-      document.getElementById('modelBars').innerHTML = barData.map(b => `
-        <div class="bar-row">
-          <div class="bar-top">
-            <span class="bar-name">${b.name}<small>${b.sub}</small></span>
-            <span class="bar-val" style="color:${b.color};">${b.pct.toFixed(1)}%</span>
+      function renderLeaderboard(filterKey) {
+        barFilterPills.forEach(b => b.classList.toggle('active', b.dataset.filter === filterKey));
+        let rows = [];
+        if (filterKey === 'tomo') {
+          const [uLo, uHi] = wilson95(med.uniform_pass, med.episodes);
+          const [aLo, aHi] = wilson95(med.adaptive_pass, med.episodes);
+          rows = [
+            ...liveTomoRuns.map(makeLiveRow),
+            {
+              name: 'Naive Uniform Probing', sub: `240 shots · n=${med.episodes}`, pct: med.uniform_pass_pct, ci: [uLo, uHi],
+              color: '#b45309', note: `${med.uniform_pass}/${med.episodes} passed (95% CI [${uLo.toFixed(0)}%, ${uHi.toFixed(0)}%]) — equal blind shots`,
+              detail: `Uniform baseline: ${med.uniform_pass}/${med.episodes} (${med.uniform_pass_pct.toFixed(1)}%, Mean F=${med.uniform_mean_f}) — fixed angles waste shots on wide noise directions.`,
+            },
+            {
+              name: 'Adaptive 2-Stage Physics', sub: `240 shots · n=${med.episodes}`, pct: med.adaptive_pass_pct, ci: [aLo, aHi],
+              color: '#0f766e', note: `${med.adaptive_pass}/${med.episodes} passed (95% CI [${aLo.toFixed(0)}%, ${aHi.toFixed(0)}%]) — +${(med.adaptive_pass_pct - med.uniform_pass_pct).toFixed(1)} pp lift`,
+              detail: `Adaptive 2-stage baseline: ${med.adaptive_pass}/${med.episodes} (${med.adaptive_pass_pct.toFixed(1)}%, Mean F=${med.adaptive_mean_f}) — detects squeezed axis mid-run and concentrates remaining shots.`,
+            },
+          ];
+        } else if (filterKey === 'cat') {
+          rows = [
+            ...liveCatRuns.map(makeLiveRow),
+            {
+              name: 'Constant-Guess Baseline', sub: 'sealed · n=40', pct: 0.0, ci: [0, 8.8],
+              color: '#71717a', note: '0/40 passed — zero shortcut leakage on non-Gaussian Wigner negativity',
+              detail: 'Constant-guess baseline (W=0, purity=0.5): 0/40 passed (0.0%). Grader p99 = 0.10 ms.',
+            },
+            {
+              name: 'Analytical Cat Oracle', sub: 'sealed · n=40', pct: 100.0, ci: [91.2, 100],
+              color: '#0f766e', note: '40/40 passed — cross-verified to 1.3e-15 against 45-dim Fock Kraus simulation',
+              detail: 'Exact analytical non-Gaussian cat oracle: 40/40 passed (100%), max error vs independent Fock space = 1.33e-15.',
+            },
+          ];
+        } else {
+          rows = [
+            {
+              name: 'GPT-6.2 Sol & DeepSeek V4.1', sub: 'convention trap · 0/6', pct: 0.0, ci: [0, 39],
+              color: '#d9381e', note: '0/6 passed — dropped ℏ/2 normalization and returned nats instead of ebits',
+              detail: 'Recorded 2-model convention autopsy: 0/6 passed across seeds 70001–70003 due to ln vs log2 and unphysical ν < 1.',
+            },
+            ...liveRuns.slice().sort((a, b) => b.pass_pct - a.pass_pct).map(makeLiveRow),
+          ];
+        }
+
+        barsEl.innerHTML = rows.map((b, i) => `
+          <div class="bar-row${i === 0 ? ' selected' : ''}" data-idx="${i}">
+            <div class="bar-top">
+              <span class="bar-name">${b.name}<small>${b.sub}</small></span>
+              <span class="bar-val" style="color:${b.color};">${b.pct.toFixed(1)}%</span>
+            </div>
+            <div class="bar-track" style="position:relative;">
+              <div class="bar-fill" style="width:${Math.max(b.pct, 1.5)}%; background:${b.color};"></div>
+              <div style="position:absolute; top:4px; left:${b.ci[0].toFixed(1)}%; width:${Math.max(1, b.ci[1] - b.ci[0]).toFixed(1)}%; height:2px; background:#09090b; opacity:.45;" title="95% Wilson CI"></div>
+            </div>
+            <div class="bar-note">${b.note}</div>
           </div>
-          <div class="bar-track"><div class="bar-fill" style="width:${Math.max(b.pct, 1.5)}%; background:${b.color};"></div></div>
-          <div class="bar-note">${b.note}</div>
-        </div>
-      `).join('');
+        `).join('');
 
-      // ===== CHART 02: DIFFICULTY SCALING =====
+        if (rows.length) barInspector.textContent = rows[0].detail;
+        [...barsEl.children].forEach(el => {
+          el.onclick = () => {
+            [...barsEl.children].forEach(x => x.classList.remove('selected'));
+            el.classList.add('selected');
+            barInspector.textContent = rows[Number(el.dataset.idx)].detail;
+          };
+        });
+      }
+      barFilterPills.forEach(b => { b.onclick = () => renderLeaderboard(b.dataset.filter); });
+      renderLeaderboard('tomo');
+
+      // ===== CHART 02: INTERACTIVE DIFFICULTY SCALING WITH HOVER TOOLTIP =====
+      let activeTierEnv = 'tomo';
+      let tierHitBoxes = [];
+      const tierCanvas = document.getElementById('tierCanvas');
+      const tierTip = document.getElementById('tierTip');
+      const tierEnvPills = [...document.querySelectorAll('#tierEnvPills .mini-pill')];
+
       function drawTierChart() {
-        const canvas = document.getElementById('tierCanvas');
-        const w = canvas.clientWidth, h = canvas.clientHeight, dpr = window.devicePixelRatio || 1;
-        canvas.width = w * dpr; canvas.height = h * dpr;
-        const c = canvas.getContext('2d');
+        const w = tierCanvas.clientWidth, h = tierCanvas.clientHeight, dpr = window.devicePixelRatio || 1;
+        tierCanvas.width = w * dpr; tierCanvas.height = h * dpr;
+        const c = tierCanvas.getContext('2d');
         c.scale(dpr, dpr);
 
         const padL = 44, padR = 20, padT = 24, padB = 40;
         const plotW = w - padL - padR, plotH = h - padT - padB;
+        tierHitBoxes = [];
 
         c.font = '11px ui-monospace, monospace';
         for (let pct = 0; pct <= 100; pct += 25) {
@@ -827,24 +1050,34 @@
           c.fillText(`${pct}%`, 6, y + 4);
         }
 
-        const tiers = tomo.tiers;
+        const isTomo = activeTierEnv === 'tomo' || !qw;
+        const tiers = isTomo ? tomo.tiers : qw.tiers;
         const groupW = plotW / tiers.length;
         const barW = Math.min(38, groupW * 0.24);
 
         tiers.forEach((t, idx) => {
           const cx = padL + groupW * (idx + 0.5);
-          const hUnif = plotH * (t.uniform_pass_pct / 100);
-          const hAdap = plotH * (t.adaptive_pass_pct / 100);
+          const naivePct = isTomo ? t.uniform_pass_pct : t.naive_long_pass_pct;
+          const smartPct = isTomo ? t.adaptive_pass_pct : t.short_time_pass_pct;
+          const hUnif = plotH * (naivePct / 100);
+          const hAdap = plotH * (smartPct / 100);
 
           c.fillStyle = '#d9381e';
           c.fillRect(cx - barW - 3, padT + plotH - hUnif, barW, hUnif);
-          c.fillText(`${Math.round(t.uniform_pass_pct)}%`, cx - barW - 3, padT + plotH - hUnif - 6);
+          c.fillText(`${Math.round(naivePct)}%`, cx - barW - 3, padT + plotH - hUnif - 6);
 
           c.fillStyle = '#0f766e';
           c.fillRect(cx + 3, padT + plotH - hAdap, barW, hAdap);
-          c.fillText(`${Math.round(t.adaptive_pass_pct)}%`, cx + 3, padT + plotH - hAdap - 6);
+          c.fillText(`${Math.round(smartPct)}%`, cx + 3, padT + plotH - hAdap - 6);
 
-          if (t.tier === 'medium' && liveTomoRuns.length) {
+          tierHitBoxes.push({
+            x1: padL + groupW * idx, x2: padL + groupW * (idx + 1),
+            html: isTomo
+              ? `<strong>${t.tier.toUpperCase()} TIER</strong><br>Budget: ${t.shots} shots · η=${t.efficiency}<br>Adaptive: ${t.adaptive_pass}/${t.episodes} (${t.adaptive_pass_pct}%, F=${t.adaptive_mean_f})<br>Uniform: ${t.uniform_pass}/${t.episodes} (${t.uniform_pass_pct}%, F=${t.uniform_mean_f})`
+              : `<strong>${t.tier.toUpperCase()} TIER (SEALED)</strong><br>Graph: ${t.vertices} vertices · ${t.shots} shots<br>Short-Time: ${t.short_time_pass}/${t.episodes} (${t.short_time_pass_pct}%, F1=${t.short_time_f1})<br>Long-Time: ${t.naive_long_pass}/${t.episodes} (${t.naive_long_pass_pct}%, F1=${t.naive_long_f1})`,
+          });
+
+          if (isTomo && t.tier === 'medium' && liveTomoRuns.length) {
             liveTomoRuns.forEach((lr, k) => {
               const xOff = (k - (liveTomoRuns.length - 1) / 2) * 14;
               const yL = padT + plotH * (1 - lr.pass_pct / 100);
@@ -861,8 +1094,181 @@
           c.font = '11px ui-monospace, monospace';
         });
       }
+
+      tierEnvPills.forEach(b => {
+        b.onclick = () => {
+          activeTierEnv = b.dataset.env;
+          tierEnvPills.forEach(p => p.classList.toggle('active', p === b));
+          document.getElementById('tierChartTitle').textContent =
+            activeTierEnv === 'tomo' ? 'Adaptive strategy vs. blind probing' : 'Short-time scattering vs. long-time mixing';
+          drawTierChart();
+        };
+      });
+      tierCanvas.addEventListener('pointermove', e => {
+        const rect = tierCanvas.getBoundingClientRect();
+        const mx = e.clientX - rect.left, my = e.clientY - rect.top;
+        const hit = tierHitBoxes.find(b => mx >= b.x1 && mx <= b.x2);
+        if (hit) {
+          tierTip.innerHTML = hit.html;
+          tierTip.style.display = 'block';
+          tierTip.style.left = Math.min(rect.width - 230, Math.max(8, mx + 12)) + 'px';
+          tierTip.style.top = Math.max(8, my - 56) + 'px';
+        } else {
+          tierTip.style.display = 'none';
+        }
+      });
+      tierCanvas.addEventListener('pointerleave', () => { tierTip.style.display = 'none'; });
+
+      // ===== CHART 03: INTERACTIVE FAILURE AUTOPSY DONUT =====
+      const catMeta = {
+        passed: { label: 'Passed Physical Verification', color: '#0f766e' },
+        low_fidelity: { label: 'Low State Accuracy (F < 0.93)', color: '#f59e0b' },
+        json_parse_failure: { label: 'Broke JSON / Output Format', color: '#d9381e' },
+        convention_or_math: { label: 'Math / Unit Convention Error', color: '#991b1b' },
+        under_sampled: { label: 'Stopped Early (0 Shots Used)', color: '#7c3aed' },
+        other: { label: 'Other Policy Error', color: '#71717a' },
+      };
+      const catTotals = {};
+      const catByModel = {};
+      let totalLiveEps = 0;
+      liveRuns.forEach(r => {
+        Object.entries(r.failure_categories || {}).forEach(([k, v]) => {
+          const key = catMeta[k] ? k : 'other';
+          catTotals[key] = (catTotals[key] || 0) + v;
+          totalLiveEps += v;
+          catByModel[key] = catByModel[key] || [];
+          catByModel[key].push(`${prettyModel(r.model)} [${r.env === 'weyl-wigner' ? 'Cat' : 'Lab'}]: ${v}`);
+        });
+      });
+      const donutSlices = Object.entries(catTotals).sort((a, b) => b[1] - a[1]);
+      const donutSvg = document.getElementById('failureDonut');
+      const donutList = document.getElementById('donutList');
+      const donutDetail = document.getElementById('donutDetail');
+      const circ = 2 * Math.PI * 66;
+      let offsetAcc = 0;
+      const svgParts = donutSlices.map(([k, cnt]) => {
+        const frac = cnt / Math.max(totalLiveEps, 1);
+        const len = frac * circ;
+        const part = `<circle data-cat="${k}" cx="90" cy="90" r="66" fill="none" stroke="${catMeta[k].color}" stroke-width="24" stroke-dasharray="${len.toFixed(2)} ${(circ - len).toFixed(2)}" stroke-dashoffset="${(-offsetAcc).toFixed(2)}" transform="rotate(-90 90 90)" style="cursor:pointer;"/>`;
+        offsetAcc += len;
+        return part;
+      });
+      const failPct = Math.round(100 * (totalLiveEps - (catTotals.passed || 0)) / Math.max(totalLiveEps, 1));
+      svgParts.push(`<text x="90" y="86" text-anchor="middle" font-family="ui-monospace,monospace" font-size="24" font-weight="800" fill="#09090b">${failPct}%</text>`);
+      svgParts.push(`<text x="90" y="104" text-anchor="middle" font-family="ui-monospace,monospace" font-size="10" fill="#71717a">FAILED (${totalLiveEps} EPS)</text>`);
+      donutSvg.innerHTML = svgParts.join('');
+
+      donutList.innerHTML = donutSlices.map(([k, cnt]) => `
+        <div class="donut-item" data-cat="${k}">
+          <span><i class="swatch" style="background:${catMeta[k].color};"></i>${catMeta[k].label}</span>
+          <strong>${cnt} (${Math.round(100 * cnt / Math.max(totalLiveEps, 1))}%)</strong>
+        </div>
+      `).join('');
+
+      function selectDonutCat(k) {
+        [...donutList.children].forEach(el => el.classList.toggle('active', el.dataset.cat === k));
+        donutDetail.textContent = `${catMeta[k].label} (${catTotals[k]}/${totalLiveEps} eps): ` + (catByModel[k] || []).join(' · ');
+      }
+      [...donutList.children].forEach(el => { el.onclick = () => selectDonutCat(el.dataset.cat); });
+      donutSvg.querySelectorAll('circle[data-cat]').forEach(el => { el.onclick = () => selectDonutCat(el.dataset.cat); });
+      if (donutSlices.length) selectDonutCat(donutSlices[0][0]);
+
+      // ===== CHART 04: SWAPPABLE-AXIS EFFICIENCY FRONTIER (EPOCH AI PATTERN) =====
+      let paretoAxis = 'tokens';
+      let paretoPts = [];
+      const paretoCanvas = document.getElementById('paretoCanvas');
+      const paretoTip = document.getElementById('paretoTip');
+      const paretoPills = [...document.querySelectorAll('#paretoAxisPills .mini-pill')];
+
+      function drawPareto() {
+        const w = paretoCanvas.clientWidth, h = paretoCanvas.clientHeight, dpr = window.devicePixelRatio || 1;
+        paretoCanvas.width = w * dpr; paretoCanvas.height = h * dpr;
+        const c = paretoCanvas.getContext('2d');
+        c.scale(dpr, dpr);
+
+        const padL = 44, padR = 24, padT = 20, padB = 38;
+        const pw = w - padL - padR, ph = h - padT - padB;
+
+        // Learnable RLVR sweet-spot band (10% - 60%)
+        const y60 = padT + ph * (1 - 0.60), y10 = padT + ph * (1 - 0.10);
+        c.fillStyle = 'rgba(15, 118, 110, 0.08)';
+        c.fillRect(padL, y60, pw, y10 - y60);
+
+        c.font = '10.5px ui-monospace, monospace';
+        for (let pct = 0; pct <= 100; pct += 25) {
+          const y = padT + ph * (1 - pct / 100);
+          c.strokeStyle = pct === 0 ? '#09090b' : '#e4e4e2';
+          c.beginPath(); c.moveTo(padL, y); c.lineTo(padL + pw, y); c.stroke();
+          c.fillStyle = '#71717a'; c.fillText(`${pct}%`, 6, y + 4);
+        }
+
+        const xVal = r => paretoAxis === 'tokens' ? (r.mean_tokens || 0) : (paretoAxis === 'py' ? r.mean_python_calls : r.mean_shots);
+        const maxX = Math.max(...liveTomoRuns.map(xVal), paretoAxis === 'tokens' ? 18000 : (paretoAxis === 'py' ? 3.5 : 240)) * 1.12;
+        const toX = v => padL + pw * (v / Math.max(maxX, 1));
+        const toY = v => padT + ph * (1 - v / 100);
+
+        for (let i = 0; i <= 4; i++) {
+          const vx = (maxX * i) / 4;
+          const x = toX(vx);
+          c.strokeStyle = i === 0 ? '#09090b' : '#ededeb';
+          c.beginPath(); c.moveTo(x, padT); c.lineTo(x, padT + ph); c.stroke();
+          c.fillStyle = '#71717a';
+          const lbl = paretoAxis === 'tokens' ? `${(vx / 1000).toFixed(0)}k` : (paretoAxis === 'py' ? vx.toFixed(1) : `${Math.round(vx)}`);
+          c.fillText(lbl, x - 8, h - 14);
+        }
+
+        paretoPts = [];
+        const cols = ['#1d4ed8', '#0f766e', '#b45309', '#7c3aed', '#d9381e'];
+        liveTomoRuns.forEach((r, idx) => {
+          const cx = toX(xVal(r));
+          const cy = toY(r.pass_pct);
+          const rad = 7 + Math.max(0, r.mean_fidelity) * 9;
+          const col = cols[idx % cols.length];
+          c.fillStyle = col + 'cc';
+          c.beginPath(); c.arc(cx, cy, rad, 0, Math.PI * 2); c.fill();
+          c.strokeStyle = '#09090b'; c.lineWidth = 1.4; c.stroke();
+
+          const short = prettyModel(r.model).split(' ').slice(0, 2).join(' ');
+          c.fillStyle = '#09090b';
+          c.fillText(short, Math.min(w - 90, cx + rad + 5), cy + 3);
+
+          const [lo, hi] = wilson95(r.passed, r.total);
+          paretoPts.push({
+            x: cx, y: cy, r: rad + 6,
+            html: `<strong>${prettyModel(r.model)}</strong><br>Pass@1: ${r.passed}/${r.total} (${r.pass_pct.toFixed(1)}%, CI ${lo.toFixed(0)}–${hi.toFixed(0)}%)<br>Mean Fidelity: ${r.mean_fidelity.toFixed(3)}<br>Avg Tokens: ${Math.round(r.mean_tokens || 0).toLocaleString()}<br>Python Calls: ${r.mean_python_calls.toFixed(1)} · Shots: ${r.mean_shots.toFixed(0)}/240`,
+          });
+        });
+
+        c.fillStyle = '#52525b';
+        const xTitle = paretoAxis === 'tokens' ? 'Avg Tokens / Episode →' : (paretoAxis === 'py' ? 'Avg Sandboxed Python Calls →' : 'Avg Lab Shots Used (of 240) →');
+        c.fillText(xTitle, padL + pw * 0.34, h - 2);
+      }
+
+      paretoPills.forEach(b => {
+        b.onclick = () => {
+          paretoAxis = b.dataset.x;
+          paretoPills.forEach(p => p.classList.toggle('active', p === b));
+          drawPareto();
+        };
+      });
+      paretoCanvas.addEventListener('pointermove', e => {
+        const rect = paretoCanvas.getBoundingClientRect();
+        const mx = e.clientX - rect.left, my = e.clientY - rect.top;
+        const hit = paretoPts.find(p => Math.hypot(mx - p.x, my - p.y) <= p.r);
+        if (hit) {
+          paretoTip.innerHTML = hit.html;
+          paretoTip.style.display = 'block';
+          paretoTip.style.left = Math.min(rect.width - 230, Math.max(8, hit.x + 12)) + 'px';
+          paretoTip.style.top = Math.max(8, hit.y - 68) + 'px';
+        } else {
+          paretoTip.style.display = 'none';
+        }
+      });
+      paretoCanvas.addEventListener('pointerleave', () => { paretoTip.style.display = 'none'; });
+
       drawTierChart();
-      window.addEventListener('resize', drawTierChart);
+      drawPareto();
+      window.addEventListener('resize', () => { drawTierChart(); drawPareto(); });
 
       // ===== INTERACTIVE CUSTOMER SOLUTIONS SWITCHER =====
       const solutions = {

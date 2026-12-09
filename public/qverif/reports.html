@@ -88,6 +88,26 @@
     .cat-pill { font: 700 10.5px ui-monospace, monospace; padding: 3px 7px; border: 1px solid var(--line); background: #fff; }
     .cat-pill.ok { border-color: #0f766e; color: #0f766e; background: #f0fdfa; }
     .cat-pill.bad { border-color: #d9381e; color: #d9381e; background: #fef2f0; }
+    .export-btns { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+    .exp-btn {
+      background: #fff; color: var(--dark); border: 1px solid #d4d4d2;
+      padding: 6px 10px; font: 700 11px ui-monospace, monospace; text-decoration: none;
+      cursor: pointer; text-transform: uppercase; letter-spacing: .05em;
+    }
+    .exp-btn:hover { background: var(--dark); color: #fff; border-color: var(--dark); }
+    .heat-wrap { border: 1px solid var(--line); padding: 20px 24px; margin-bottom: 20px; background: #fff; }
+    .heat-grid { display: grid; gap: 4px; margin-top: 12px; overflow-x: auto; }
+    .heat-row { display: grid; grid-template-columns: 185px repeat(6, minmax(68px, 1fr)); gap: 4px; align-items: center; }
+    .heat-lbl { font: 700 11.5px ui-monospace, monospace; color: var(--dark); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .heat-cell {
+      padding: 9px 6px; text-align: center; font: 700 11px ui-monospace, monospace;
+      cursor: pointer; border: 1px solid rgba(9,9,11,0.08); transition: transform .1s, border-color .1s;
+    }
+    .heat-cell:hover { transform: scale(1.03); border-color: #09090b; }
+    .heat-detail {
+      margin-top: 10px; padding: 9px 12px; background: var(--subtle);
+      border: 1px solid var(--line); font: 11.5px ui-monospace, monospace; color: var(--dark);
+    }
     .ring-meta { font-size: 12.5px; line-height: 1.35; }
     .ring-meta strong { display: block; font-size: 13px; }
     .ring-meta span { color: var(--muted); font-family: ui-monospace, monospace; font-size: 11px; }
@@ -152,7 +172,13 @@
         <h1>Visual Benchmark Reports</h1>
         <p>Interactive 3D phase-space replays, log-scale verifier speed horizons, model error spectra, and pipeline architecture.</p>
       </div>
-      <div class="mono" id="report-meta" style="font-size:12px; color:var(--muted);">Loading telemetry...</div>
+      <div style="display:flex; flex-direction:column; align-items:flex-end; gap:8px;">
+        <div class="mono" id="report-meta" style="font-size:12px; color:var(--muted);">Loading telemetry...</div>
+        <div class="export-btns">
+          <a class="exp-btn" href="data/telemetry.json" download="qverif-telemetry.json">Download JSON ↓</a>
+          <button class="exp-btn" id="exportCsvBtn">Export Live CSV ↓</button>
+        </div>
+      </div>
     </div>
 
     <div class="tabs" role="tablist">
@@ -176,12 +202,21 @@
         </div>
 
         <div class="cell">
-          <h2>Log-Scale Latency Horizon (vs. 100 ms Ceiling)</h2>
-          <div class="sub">All 4 deterministic verifiers run 230×–2,000× faster than the 100 ms RL training latency ceiling.</div>
+          <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:10px; flex-wrap:wrap;">
+            <div>
+              <h2>Log-Scale Latency Horizon (vs. 100 ms Ceiling)</h2>
+              <div class="sub">All 5 deterministic verifiers run 125×–1,700× faster than the 100 ms RL training ceiling.</div>
+            </div>
+            <div class="model-pills" id="latPctPills" style="margin-bottom:0;">
+              <button class="model-pill" data-p="p50_ms">p50</button>
+              <button class="model-pill" data-p="p95_ms">p95</button>
+              <button class="model-pill active" data-p="p99_ms">p99</button>
+            </div>
+          </div>
           <canvas id="latencyChart" style="height:280px;"></canvas>
           <div class="legend mono">
-            <span><i class="dot" style="background:#0f766e;"></i>Grader-only p99 (ms)</span>
-            <span><i class="dot" style="background:#09090b;"></i>Full episode E2E p99 (ms)</span>
+            <span><i class="dot" style="background:#0f766e;"></i>Grader-only (<span id="latLbl">p99</span> ms)</span>
+            <span><i class="dot" style="background:#09090b;"></i>Full episode E2E (<span id="latLbl2">p99</span> ms)</span>
             <span><i class="dot" style="background:#d9381e;"></i>100 ms RLVR ceiling</span>
           </div>
         </div>
@@ -218,6 +253,18 @@
 
     <!-- TAB 3: MODEL ERROR SPECTRUM & LIVE OPENROUTER SHOT AUDIT -->
     <section id="tab-traces" class="panel">
+      <div class="heat-wrap">
+        <div style="display:flex; justify-content:space-between; align-items:baseline; flex-wrap:wrap; gap:10px;">
+          <div>
+            <h2>Per-Seed Fidelity Heatmap Matrix (Models × Identical Seeds)</h2>
+            <div class="sub" style="margin-bottom:0;">Hover any cell to inspect exact fidelity, shots, Python tool calls, and failure cause. Click any cell to load its full trace below.</div>
+          </div>
+          <span class="mono" style="font-size:11px; color:var(--muted);">PASS THRESHOLD: F ≥ 0.93</span>
+        </div>
+        <div class="heat-grid" id="seedHeatmap"></div>
+        <div class="heat-detail" id="heatDetail">Hover or click any (Model, Seed) cell above for per-episode diagnostics.</div>
+      </div>
+
       <div class="grid-2">
         <div class="cell">
           <h2>Predicted vs. True Physics (Error Spectrum)</h2>
@@ -402,7 +449,8 @@
         });
       }
 
-      // ===== TAB 1B: LOG-SCALE LATENCY HORIZON =====
+      // ===== TAB 1B: INTERACTIVE LOG-SCALE LATENCY HORIZON =====
+      let latKey = 'p99_ms';
       function drawLatency() {
         const cv = document.getElementById('latencyChart');
         const w = cv.clientWidth, h = cv.clientHeight, dpr = window.devicePixelRatio || 1;
@@ -412,7 +460,7 @@
 
         const padL = 136, padR = 26, padT = 26, padB = 34;
         const plotW = w - padL - padR, plotH = h - padT - padB;
-        const minLog = -2, maxLog = 2.15; // 0.01 ms to ~140 ms
+        const minLog = -2, maxLog = 2.15;
         const toX = ms => padL + plotW * ((Math.log10(Math.max(ms, 0.01)) - minLog) / (maxLog - minLog));
 
         c.font = '10.5px ui-monospace, monospace';
@@ -441,18 +489,48 @@
           c.fillStyle = '#09090b';
           c.fillText(shortNames[e.id] || e.name.slice(0, 16), 10, y + 4);
 
-          const gx = toX(e.grader_latency.p99_ms);
+          const gVal = e.grader_latency[latKey];
+          const gx = toX(gVal);
           c.fillStyle = '#0f766e';
           c.fillRect(padL, y - 10, Math.max(4, gx - padL), 10);
-          c.fillText(`${e.grader_latency.p99_ms.toFixed(2)}ms`, gx + 5, y - 1);
+          c.fillText(`${gVal.toFixed(2)}ms`, gx + 5, y - 1);
 
-          if (e.e2e_latency) {
-            const ex = toX(e.e2e_latency.p99_ms);
+          if (e.e2e_latency && e.e2e_latency[latKey] != null) {
+            const ex = toX(e.e2e_latency[latKey]);
             c.fillStyle = '#09090b';
             c.fillRect(padL, y + 3, Math.max(4, ex - padL), 7);
           }
         });
       }
+      document.querySelectorAll('#latPctPills .model-pill').forEach(btn => {
+        btn.onclick = () => {
+          latKey = btn.dataset.p;
+          document.querySelectorAll('#latPctPills .model-pill').forEach(b => b.classList.toggle('active', b === btn));
+          const lbl = latKey.replace('_ms', '');
+          document.getElementById('latLbl').textContent = lbl;
+          document.getElementById('latLbl2').textContent = lbl;
+          drawLatency();
+        };
+      });
+
+      // Open-Science CSV Export (Epoch AI Data Hub pattern)
+      document.getElementById('exportCsvBtn').onclick = () => {
+        const header = ['env', 'model', 'tier', 'mode', 'seed', 'passed', 'fidelity', 'shots_used', 'python_calls', 'tokens', 'failure_category', 'reason'];
+        const lines = [header.join(',')];
+        (data.live_openrouter_runs || []).forEach(r => {
+          (r.episodes || []).forEach(ep => {
+            lines.push([
+              r.env, r.model, r.tier, r.mode, ep.seed, ep.passed, ep.fidelity,
+              ep.shots_used, ep.python_calls, ep.tokens || 0, ep.failure_category || '', ep.reason || '',
+            ].map(v => `"${String(v).replace(/"/g, '""')}"`).join(','));
+          });
+        });
+        const blob = new Blob([lines.join('\n') + '\n'], { type: 'text/csv;charset=utf-8;' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url; a.download = 'qverif-live-evals.csv'; a.click();
+        URL.revokeObjectURL(url);
+      };
 
       // ===== TAB 1C: ZERO-LEAK ANTI-HACKING RINGS =====
       document.getElementById('ringGrid').innerHTML = data.environments.map(e => {
@@ -806,6 +884,43 @@
         }).join('');
         [...pillWrap.children].forEach(b => { b.onclick = () => renderLiveRun(Number(b.dataset.idx)); });
         renderLiveRun(0);
+
+        // Render interactive Models x Seeds Fidelity Heatmap for Adaptive Gaussian Tomography
+        const tomoRuns = liveRuns.map((r, idx) => ({ r, idx })).filter(x => x.r.env === 'adaptive-gaussian');
+        const heatEl = document.getElementById('seedHeatmap');
+        const heatDet = document.getElementById('heatDetail');
+        if (tomoRuns.length) {
+          const seeds = tomoRuns[0].r.episodes.map(e => e.seed);
+          const headRow = `<div class="heat-row"><div class="heat-lbl" style="color:var(--muted);">MODEL (PYTHON-TOOL)</div>${seeds.map(s => `<div class="heat-lbl" style="text-align:center; color:var(--muted);">SEED ${s}</div>`).join('')}</div>`;
+          const bodyRows = tomoRuns.map(({ r, idx }) => {
+            const cells = seeds.map(s => {
+              const ep = r.episodes.find(e => e.seed === s);
+              if (!ep) return `<div class="heat-cell" style="background:#f4f4f5;">—</div>`;
+              const bg = ep.passed
+                ? '#0f766e'
+                : (ep.fidelity >= 0.80 ? '#fef3c7' : (ep.fidelity > 0.2 ? '#fed7aa' : '#fee2e2'));
+              const fg = ep.passed ? '#ffffff' : (ep.fidelity > 0.2 ? '#78350f' : '#991b1b');
+              const txt = ep.passed ? `✓ ${ep.fidelity.toFixed(2)}` : (ep.fidelity > 0 ? ep.fidelity.toFixed(2) : '0.00');
+              return `<div class="heat-cell" data-ridx="${idx}" data-seed="${s}" style="background:${bg}; color:${fg};">${txt}</div>`;
+            }).join('');
+            return `<div class="heat-row"><div class="heat-lbl">${shortModel(r.model)}</div>${cells}</div>`;
+          }).join('');
+          heatEl.innerHTML = headRow + bodyRows;
+
+          heatEl.querySelectorAll('.heat-cell[data-ridx]').forEach(cell => {
+            const showDet = () => {
+              const run = liveRuns[Number(cell.dataset.ridx)];
+              const ep = run.episodes.find(e => e.seed === Number(cell.dataset.seed));
+              if (!ep) return;
+              heatDet.textContent = `${run.model} · Seed ${ep.seed}: ${ep.passed ? 'PASS' : 'FAIL'} · Fidelity=${ep.fidelity.toFixed(4)} · Shots=${ep.shots_used}/240 · Python=${ep.python_calls} · Tokens=${ep.tokens || 0} · Category=${ep.failure_category} (${ep.reason})`;
+            };
+            cell.addEventListener('pointerenter', showDet);
+            cell.addEventListener('click', () => {
+              showDet();
+              renderLiveRun(Number(cell.dataset.ridx));
+            });
+          });
+        }
       }
 
       // Raw tables inside collapsible details
