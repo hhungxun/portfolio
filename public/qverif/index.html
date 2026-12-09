@@ -786,50 +786,64 @@
       </div>
     </section>
 
-    <!-- PUBLIC BETA & INCLUDED PUBLIC CORE -->
+    <!-- PUBLIC BETA & FOUNDING BETA PRICING -->
     <div class="sec-head" id="beta">
       <div>
-        <span class="tag">Status: Public Beta · Free Trials Open</span>
-        <h2>In Beta — contact us for a free trial</h2>
+        <span class="tag">Status: Public Beta · Founding Partner Rates</span>
+        <h2>Start free in Beta — lock in early-bird pilot pricing</h2>
       </div>
       <p>
-        No pricing tiers yet. Explore what's included in our Public Core below, and reach out to trial QVerif on your own AI model or quantum codebase.
+        Public Core and a 1-defect blinded check are free during Beta. Teams ready for sealed mechanisms or a custom CI gate can lock in our discounted Founding Beta Pilot rate (first 5 teams).
       </p>
     </div>
 
-    <section aria-label="Beta access and Public Core">
-      <div class="price-grid" style="grid-template-columns: 1.15fr 1fr;">
+    <section aria-label="Beta access and Founding Beta pricing">
+      <div class="price-grid">
         <div class="price-card">
           <span class="tag">Available Now · Open Evaluation</span>
           <h3>Public Core (Beta)</h3>
-          <div class="price-num">Public Core <small>· Free during Beta</small></div>
-          <p class="p-sub">Everything you need to verify sub-ms grader speed, inspect physical invariants, and run local CI or RL rollout tests.</p>
+          <div class="price-num">$0 <small>/ free during Beta</small></div>
+          <p class="p-sub">Verify sub-ms grader speed, run local CI or RL rollouts, and test QVerif on 1 blinded defect at no cost.</p>
           <ul class="p-list">
             <li><strong>2 Public Environments:</strong> <code>AdaptiveGaussianTomographyEnv</code> (multi-turn CV lab) &amp; <code>GaussianCircuitTaskGenerator</code> (5-observable convention check)</li>
-            <li><strong><code>qverif-ci</code> Regression Gate:</strong> Independent symplectic reference oracle, <code>--blinded-demo</code>, JUnit XML &amp; Markdown PR summaries</li>
+            <li><strong><code>qverif-ci</code> + Free Blinded Check:</strong> Independent symplectic oracle, JUnit XML &amp; Markdown PR summaries, plus 1 free blinded defect proof</li>
             <li><strong>Ecosystem Adapters:</strong> <code>GymQuantumEnv</code> (TRL / VeRL / SkyRL), UK AISI <code>inspect_ai</code>, and Prime Intellect <code>verifiers</code> wrapper</li>
-            <li><strong>Isolated Calibration Runner:</strong> Concurrent <code>qverif-eval</code> with Linux <code>bwrap</code> Python sandbox, reproducible <code>Dockerfile</code> &amp; 38-test suite</li>
+            <li><strong>Sandboxed Runner:</strong> Concurrent <code>qverif-eval</code> with Linux <code>bwrap</code> Python sandbox &amp; 38-test suite</li>
           </ul>
-          <button class="price-btn" data-plan="public-core">Request Public Core Wheel →</button>
+          <button class="price-btn" data-plan="public-core">Get Free Public Core →</button>
         </div>
 
         <div class="price-card featured">
-          <span class="tag">Invite-Only · Design Partners</span>
-          <h3>Private Beta &amp; Blinded Pilot</h3>
-          <div class="price-num">Design Partner <small>· Custom Scope</small></div>
-          <p class="p-sub">Work directly with the founder to validate QVerif on your own model checkpoint or a real historical physics defect.</p>
+          <span class="tag">Early-Bird Beta · First 5 Teams</span>
+          <h3>Founding Beta Pilot</h3>
+          <div class="price-num">$1,500 <small>one-time · 4-week pilot</small></div>
+          <p class="p-sub">Discounted Founding Beta rate (standard post-beta $5,000+) designed to fit discretionary R&amp;D / corporate-card budgets.</p>
           <ul class="p-list">
-            <li><strong>Track A (AI Labs / RLVR):</strong> Watermarked wheel with all 4 sealed mechanisms (<code>QuantumWalk</code>, <code>LindbladSymmetry</code>, <code>WeylWigner</code>, <code>StabilizerQEC</code>) + paired calibration</li>
-            <li><strong>Track B (Quantum Software CI):</strong> Send 1 historical simulator defect + 1 known-good build (blinded) for an end-to-end physical-oracle CI proof</li>
-            <li><strong>Per-Partner Salt &amp; Integrity:</strong> Customer-isolated seed space, bundle-native <code>Dockerfile</code>, and SHA-256 manifest</li>
-            <li><strong>Direct Feedback Loop:</strong> Shape our v1.0.0 roadmap and custom physical-invariant coverage</li>
+            <li><strong>Track A (AI Labs / RLVR):</strong> Watermarked wheel with all 4 sealed mechanisms (<code>QuantumWalk</code>, <code>LindbladSymmetry</code>, <code>WeylWigner</code>, <code>StabilizerQEC</code>) + 100-seed paired calibration</li>
+            <li><strong>Track B (Quantum Software CI):</strong> Custom <code>qverif-ci</code> gate built around up to 3 real historical defects + GitHub Actions integration</li>
+            <li><strong>Air-Gapped Customer Bundle:</strong> Per-org SHA-256 salt, bundle-native <code>Dockerfile</code>, QA certificate &amp; <code>manifest.sha256</code></li>
+            <li><strong>Founder-Led Delivery:</strong> Direct Slack/email turnaround and priority influence on our v1.0.0 roadmap</li>
           </ul>
-          <button class="price-btn" data-plan="design-partner">Apply for Private Beta →</button>
+          <button class="price-btn" data-plan="founding-pilot">Reserve Founding Beta Pilot →</button>
+        </div>
+
+        <div class="price-card">
+          <span class="tag">Annual Refresh · Custom Scope</span>
+          <h3>Enterprise &amp; Quarterly Refresh</h3>
+          <div class="price-num">Custom <small>/ annual retainer</small></div>
+          <p class="p-sub">For organizations needing quarterly fresh sealed mechanisms, exclusive IP boundaries, or multi-team on-prem governance.</p>
+          <ul class="p-list">
+            <li><strong>Quarterly New Mechanisms:</strong> Fresh physical mechanisms every quarter so evals never saturate</li>
+            <li><strong>Exclusivity Options:</strong> Dedicated sealed mechanisms never licensed to other buyers</li>
+            <li><strong>On-Premise &amp; Air-Gapped:</strong> Zero outbound network calls, masked <code>bwrap</code> sandboxes &amp; procurement-ready MSA</li>
+            <li><strong>Dedicated Integration:</strong> Custom hooks for MrMustard, QuTiP, Stim, PennyLane, or internal RL stacks</li>
+          </ul>
+          <button class="price-btn" data-plan="enterprise">Contact for Enterprise →</button>
         </div>
       </div>
 
       <div class="pay-strip">
-        <span><strong>Beta Stage:</strong> No public pricing tiers yet — Public Core is free for evaluation, and private design-partner pilots are scoped directly.</span>
+        <span><strong>Founding Beta Guarantee:</strong> Start with a $0 blinded proof first—you only pay the $1,500 Founding Beta Pilot rate if the gate catches your real defect or surfaces actionable model failures.</span>
         <span>v0.6.2 Beta · 38 Tests · 6 Mechanisms</span>
       </div>
     </section>
@@ -841,10 +855,11 @@
         <span class="tag" id="modalKicker">QVerif Public Beta Access</span>
         <h3 id="modalTitle">Request Beta Access</h3>
         <div class="m-field">
-          <label for="mPlan">Access Type</label>
+          <label for="mPlan">Access Tier</label>
           <select id="mPlan">
-            <option value="public-core" selected>Public Core Evaluation Wheel (Free Beta)</option>
-            <option value="design-partner">Private Beta — Sealed Mechanisms / Blinded CI Pilot</option>
+            <option value="public-core" selected>Public Core + 1 Free Blinded Check ($0 — Beta)</option>
+            <option value="founding-pilot">Founding Beta Pilot ($1,500 one-time · 4-week pilot)</option>
+            <option value="enterprise">Enterprise &amp; Quarterly Refresh (Custom)</option>
           </select>
         </div>
         <div class="m-field">
