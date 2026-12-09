@@ -582,15 +582,21 @@
     <!-- CATCHY HERO + 3D QUANTUM SURFACE STAGE -->
     <section class="hero">
       <div class="hero-left">
-        <span class="tag">Public Beta · v0.6.2 · 6 Deterministic Oracles</span>
+        <span class="tag">Public Beta · v0.9.0 · Live on PyPI</span>
         <h1>Physics checks for <em>quantum code</em> and AI models.</h1>
         <p class="hero-copy">
           QVerif verifies Gaussian quantum states, catches convention and physicality bugs in CI
           (including QuTiP 5.3.1 #3024), and scores multi-turn physics tasks in under a millisecond.
         </p>
         <div class="hero-btns">
-          <a class="btn-primary" href="#beta">See Beta options →</a>
-          <a class="btn-secondary" href="reports.html">Read the reports ↗</a>
+          <a class="btn-primary" href="https://pypi.org/project/qverif/" target="_blank" rel="noopener">pip install qverif ↗</a>
+          <a class="btn-secondary" href="#beta">See Beta options →</a>
+          <a class="btn-secondary" href="reports.html">Reports ↗</a>
+        </div>
+        <div style="margin-top:16px; display:inline-flex; align-items:center; gap:10px; max-width:100%; padding:10px 14px; border:1px solid var(--border); background:#111315; color:#e5e7eb; font-family:var(--mono); font-size:12.5px; overflow-x:auto;">
+          <span style="color:#0f766e; user-select:none;">$</span>
+          <code id="heroPipCmd" style="white-space:nowrap;">pip install qverif &amp;&amp; qverif-ci --blinded-demo</code>
+          <button type="button" onclick="navigator.clipboard?.writeText('pip install qverif && qverif-ci --blinded-demo'); this.textContent='Copied'; setTimeout(()=>this.textContent='Copy',1400);" style="margin-left:4px; padding:3px 8px; border:1px solid #374151; background:transparent; color:#e5e7eb; font-family:var(--mono); font-size:11px; cursor:pointer;">Copy</button>
         </div>
       </div>
 
@@ -847,7 +853,7 @@
     <!-- PUBLIC BETA & FOUNDING BETA PRICING -->
     <div class="sec-head" id="beta">
       <div>
-        <span class="tag">Public Beta · v0.6.2</span>
+        <span class="tag">Public Beta · v0.9.0</span>
         <h2>Beta access and pilot pricing</h2>
       </div>
       <p>
