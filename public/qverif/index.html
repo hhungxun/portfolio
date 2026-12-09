@@ -216,43 +216,41 @@
     .sb-ctl label span { color: #fff; }
     .sb-ctl input[type="range"] { width: 100%; accent-color: #2dd4bf; cursor: pointer; }
 
-    /* Technical Demo Video Showcase */
+    /* Technical Demo Video Showcase (matches light editorial site theme) */
     .demo-sec {
       border-left: 1px solid var(--line); border-right: 1px solid var(--line);
       border-bottom: 1px solid var(--line);
-      background: #0b0d11; color: #f4f4f5;
+      background: #fff; color: var(--dark);
       padding: clamp(28px, 3.6vw, 48px);
     }
     .demo-top {
       display: flex; justify-content: space-between; align-items: flex-end;
-      gap: 20px; flex-wrap: wrap; margin-bottom: 20px;
+      gap: 20px; flex-wrap: wrap; margin-bottom: 18px;
     }
     .demo-top h2 {
-      margin: 8px 0 6px; font-size: clamp(26px, 3vw, 38px);
-      line-height: 1.05; letter-spacing: -.04em; color: #fff;
+      margin: 6px 0 0; font-size: clamp(24px, 2.8vw, 34px);
+      line-height: 1.08; letter-spacing: -.035em; color: var(--dark);
     }
-    .demo-top p { margin: 0; color: #a1a1aa; font-size: 15px; max-width: 56ch; }
-    .demo-chapters { display: flex; gap: 8px; flex-wrap: wrap; }
+    .demo-chapters { display: flex; gap: 6px; flex-wrap: wrap; }
     .demo-chap {
-      background: rgba(255,255,255,0.05); color: #d4d4d8;
-      border: 1px solid rgba(255,255,255,0.16);
-      padding: 8px 12px; font-size: 11px; text-transform: uppercase; letter-spacing: .06em;
+      background: var(--subtle); color: var(--dark);
+      border: 1px solid var(--line);
+      padding: 7px 11px; font-size: 11px; text-transform: uppercase; letter-spacing: .05em;
       transition: all .15s;
     }
-    .demo-chap:hover { border-color: #2dd4bf; color: #fff; }
-    .demo-chap.active { background: #2dd4bf; color: #09090b; border-color: #2dd4bf; font-weight: 700; }
+    .demo-chap:hover { border-color: var(--dark); }
+    .demo-chap.active { background: var(--dark); color: #fff; border-color: var(--dark); font-weight: 700; }
     .demo-frame {
-      border: 1px solid rgba(255,255,255,0.16);
-      background: #07090c;
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.5);
+      border: 1px solid var(--line);
+      background: #fff;
       overflow: hidden;
     }
-    .demo-frame video { width: 100%; display: block; aspect-ratio: 16 / 9; background: #07090c; }
+    .demo-frame video { width: 100%; display: block; aspect-ratio: 16 / 9; background: #fff; }
     .demo-foot {
-      margin-top: 14px; display: flex; justify-content: space-between; align-items: center;
-      gap: 12px; flex-wrap: wrap; font: 12px ui-monospace, monospace; color: #a1a1aa;
+      margin-top: 12px; display: flex; justify-content: space-between; align-items: center;
+      gap: 12px; flex-wrap: wrap; font: 12px ui-monospace, monospace; color: var(--muted);
     }
-    .demo-foot a { color: #2dd4bf; text-decoration: none; }
+    .demo-foot a { color: var(--teal); text-decoration: none; }
     .demo-foot a:hover { text-decoration: underline; }
 
     /* Investor Proof Metrics Strip */
@@ -635,27 +633,27 @@
       </div>
     </section>
 
-    <!-- INVESTOR NUMBERS STRIP -->
+    <!-- HEADLINE METRICS -->
     <section class="kpi-strip" aria-label="Headline statistics">
       <div class="kpi-cell">
-        <span class="tag">Convention Trap Test</span>
-        <div class="kpi-num red" id="kpi-models">0 / 6</div>
-        <p class="kpi-desc">Passes across GPT-6.2 Sol &amp; DeepSeek V4.1 Flash — both dropped ℏ/2 scaling and used nats instead of ebits.</p>
+        <span class="tag">QuTiP 5.3.1 (#3024)</span>
+        <div class="kpi-num red" id="kpi-models">0 / 30</div>
+        <p class="kpi-desc">Unpatched PyPI 5.3.1 vs. 30/30 on PR #3027.</p>
       </div>
       <div class="kpi-cell">
         <span class="tag">Live Frontier + Python</span>
         <div class="kpi-num" id="kpi-live">—</div>
-        <p class="kpi-desc" id="kpi-live-desc">Aggregate pass rate across real 2026 frontier models on our adaptive lab simulator with sandboxed Python.</p>
+        <p class="kpi-desc" id="kpi-live-desc">Exploratory pass rate on adaptive tomography.</p>
       </div>
       <div class="kpi-cell">
-        <span class="tag">Verification Speed</span>
+        <span class="tag">Grader Speed (p99)</span>
         <div class="kpi-num teal" id="kpi-speed">0.16 ms</div>
-        <p class="kpi-desc">Automated grading latency across 6 physics environments — 600× faster than RL training budgets.</p>
+        <p class="kpi-desc">Deterministic CPU grading across 6 mechanisms.</p>
       </div>
       <div class="kpi-cell">
-        <span class="tag">Anti-Cheating Audit</span>
+        <span class="tag">Constant-Guess Gate</span>
         <div class="kpi-num teal" id="kpi-cheat">0 / 560</div>
-        <p class="kpi-desc">Shortcuts, constant guesses, or unphysical answers that slipped past our deterministic verifiers.</p>
+        <p class="kpi-desc">Shortcut passes across all environments.</p>
       </div>
     </section>
 
@@ -663,69 +661,62 @@
     <section class="demo-sec" id="demo" aria-label="Technical demo video">
       <div class="demo-top">
         <div>
-          <span class="tag" style="color:#2dd4bf;">20-Second Walkthrough · Before vs. After</span>
+          <span class="tag">20s Demo · Audio Enabled</span>
           <h2>A simulator bug that passed pytest</h2>
-          <p>
-            An AI-refactored Gaussian solver passes a shape test while violating Heisenberg uncertainty. <code>qverif-ci</code> blocks the PR at 0.41 ms p99 and verifies the two-line fix.
-          </p>
         </div>
         <div class="demo-chapters" id="demoChapters">
-          <button type="button" class="demo-chap active" data-seek="0">0:00 Problem</button>
-          <button type="button" class="demo-chap" data-seek="3.6">0:04 Before (pytest)</button>
-          <button type="button" class="demo-chap" data-seek="9.1">0:09 After (qverif-ci)</button>
-          <button type="button" class="demo-chap" data-seek="14.6">0:15 Proof &amp; Beta</button>
+          <button type="button" class="demo-chap active" data-seek="0">0:00 Hook</button>
+          <button type="button" class="demo-chap" data-seek="4">0:04 Before</button>
+          <button type="button" class="demo-chap" data-seek="9">0:09 After</button>
+          <button type="button" class="demo-chap" data-seek="15">0:15 Proof</button>
         </div>
       </div>
       <div class="demo-frame">
-        <video id="demoVideo" controls autoplay muted loop playsinline preload="metadata" poster="assets/qverif-demo-poster.png">
+        <video id="demoVideo" controls loop playsinline preload="metadata" poster="assets/qverif-demo-poster.png">
           <source src="assets/qverif-demo.mp4" type="video/mp4" />
           Your browser does not support embedded MP4 video.
         </video>
       </div>
       <div class="demo-foot">
-        <span>1280×720 · Real <code>qverif-ci</code> &amp; Heisenberg physicality gate metrics · Click any chapter above to jump</span>
-        <span>See full side-by-side breakdown → <a href="solutions/quantum-labs.html">QVerif for Quantum Labs</a></span>
+        <span>Click play for audio · 1280×720 H.264 + SFX</span>
+        <span>Full breakdown → <a href="solutions/quantum-labs.html">QVerif for Quantum Labs</a></span>
       </div>
     </section>
 
-    <!-- PLAIN-ENGLISH CAPABILITIES -->
+    <!-- CORE CAPABILITIES (CONCISE) -->
     <div class="sec-head" id="capabilities">
       <div>
-        <h2>What QVerif checks</h2>
+        <h2>What QVerif includes</h2>
       </div>
-      <p>
-        Independent numerical and algebraic oracles for quantum software CI, RLVR post-training, and held-out model evaluation.
-      </p>
+      <p>Independent physics oracles, CI gates, remote grading, and visual autopsy tooling.</p>
     </div>
 
     <section class="cap-grid" aria-label="Core product capabilities">
       <div class="cap-card">
-        <h3>Physicality &amp; convention gates</h3>
-        <p>Checks Heisenberg uncertainty, trace-1 positivity, and Uhlmann fidelity bounds across randomized <code>ℏ ∈ {1,2}</code> and <code>xp/xxpp</code> orderings in 0.05–0.80 ms p99.</p>
+        <h3>Physical-oracle CI &amp; Hall-of-Shame</h3>
+        <p><code>qverif-ci</code> catches convention, Heisenberg, and fidelity bugs (QuTiP #3024, MrMustard #483, Stim #1142) plus differential fuzzing.</p>
       </div>
       <div class="cap-card">
-        <h3>Multi-turn hidden-state labs</h3>
-        <p>Models query simulated quantum systems under a fixed shot budget (Adaptive Gaussian Tomography, Hidden-Graph CTQW), requiring sequential strategy rather than formula lookup.</p>
+        <h3>Multi-turn RLVR &amp; Auto-Curriculum</h3>
+        <p>Hidden-state labs with <code>AdaptiveCurriculum</code> to keep checkpoints in the 20%–60% learnable band.</p>
       </div>
       <div class="cap-card">
-        <h3>Physical-oracle CI (<code>qverif-ci</code>)</h3>
-        <p>Drops into GitHub Actions with zero shared simulator math. Catches real upstream bugs like QuTiP 5.3.1 #3024 (0/30 unpatched vs. 30/30 patched) and posts JUnit + Markdown.</p>
+        <h3>Failure-Autopsy UI (<code>qverif-ui</code>)</h3>
+        <p>Local air-gapped phase-space debugger comparing checkpoints, failure taxonomies, and trajectories.</p>
       </div>
       <div class="cap-card">
-        <h3>Salted &amp; sealed mechanisms</h3>
-        <p>Two environments ship in Public Core; four mechanisms stay sealed in a separate wheel with per-customer SHA-256 salted splits.</p>
+        <h3>Sealed Remote Grader (<code>qverif-server</code>)</h3>
+        <p>Token-authenticated VPC microservice returning only prompts and observations—never hidden states.</p>
       </div>
     </section>
 
-    <!-- INTERACTIVE VISUALIZATIONS (4 CHARTS) -->
+    <!-- INTERACTIVE VISUALIZATIONS -->
     <div class="sec-head" id="evidence">
       <div>
         <span class="tag" id="liveTag">Exploratory Live Calibration · 66 Scored Episodes</span>
-        <h2>Results from the live calibration</h2>
+        <h2>Live calibration results</h2>
       </div>
-      <p>
-        Filter benchmarks, inspect Wilson 95% intervals, and compare Python tool adoption across Anthropic, Google, OpenAI, and Meta runs.
-      </p>
+      <p>Filter benchmarks and inspect Wilson 95% intervals.</p>
     </div>
     <div class="disc-banner" id="accountingBanner">Loading episode accounting...</div>
 
@@ -908,8 +899,8 @@
       </div>
 
       <div class="pay-strip">
-        <span><strong>Founding Beta Guarantee:</strong> Start with a $0 blinded proof first—you only pay the $1,500 Founding Beta Pilot rate if the gate catches your real defect or surfaces actionable model failures.</span>
-        <span>v0.6.2 Beta · 38 Tests · 6 Mechanisms</span>
+        <span><strong>Beta Guarantee:</strong> Start with a $0 blinded proof first—pay only if the gate catches your defect or surfaces actionable model failures.</span>
+        <span>v0.8.0 Beta · 46 Tests · 6 Mechanisms</span>
       </div>
     </section>
 
@@ -1919,7 +1910,7 @@ Track B (Quantum / Photonics Software CI):
       });
       vid.addEventListener('timeupdate', () => {
         const t = vid.currentTime;
-        const activeIdx = t < 3.5 ? 0 : t < 9.0 ? 1 : t < 14.5 ? 2 : 3;
+        const activeIdx = t < 4 ? 0 : t < 9.0 ? 1 : t < 15 ? 2 : 3;
         btns.forEach((b, i) => b.classList.toggle('active', i === activeIdx));
       });
     })();
