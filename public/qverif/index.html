@@ -391,10 +391,10 @@
     .sol-tab[aria-selected="true"] .st-sub { color: #a1a1aa; }
 
     .sol-body {
-      display: grid; grid-template-columns: 1fr 1.12fr;
+      display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.12fr);
       border: 1px solid var(--line); border-top: 0; background: #fff;
     }
-    .sol-info { padding: clamp(22px, 2.8vw, 38px); }
+    .sol-info { padding: clamp(22px, 2.8vw, 38px); min-width: 0; }
     .sol-info h3 { font-size: 23px; letter-spacing: -.035em; margin: 6px 0 10px; font-weight: 800; }
     .sol-info .sol-lead { font-size: 15px; color: #3f3f46; margin: 0 0 18px; }
     .sol-list { list-style: none; padding: 0; margin: 0 0 20px; display: grid; gap: 11px; }
@@ -414,6 +414,7 @@
     .sol-code {
       background: #0b0d10; color: #f4f4f5; padding: clamp(20px, 2.4vw, 30px);
       border-left: 1px solid var(--line); display: flex; flex-direction: column;
+      min-width: 0; overflow: hidden;
     }
     .code-bar {
       display: flex; align-items: center; justify-content: space-between;
@@ -512,12 +513,12 @@
     .disc-banner strong { color: var(--dark); }
 
     .cta-strip {
-      margin: 44px 0 56px; border: 2px solid var(--dark);
-      padding: clamp(24px, 3.2vw, 44px);
-      display: flex; align-items: center; justify-content: space-between;
-      flex-wrap: wrap; gap: 24px; background: var(--subtle);
+      margin: 48px 0 56px; border-top: 1px solid var(--dark);
+      padding: 40px 0 12px;
+      display: flex; align-items: flex-end; justify-content: space-between;
+      flex-wrap: wrap; gap: 24px;
     }
-    .cta-strip h2 { font-size: clamp(22px, 2.4vw, 34px); letter-spacing: -.04em; margin: 0 0 6px; }
+    .cta-strip h2 { font-size: clamp(22px, 2.4vw, 34px); letter-spacing: -.035em; margin: 0 0 6px; }
     .cta-strip p { color: var(--muted); margin: 0; max-width: 56ch; font-size: 15px; }
 
     footer {
@@ -527,18 +528,19 @@
     }
 
     @media (max-width: 960px) {
-      .hero, .viz-grid, .sol-tabs, .sol-body, .donut-wrap, .price-grid { grid-template-columns: 1fr; }
+      .hero, .viz-grid, .sol-tabs, .sol-body, .donut-wrap, .price-grid { grid-template-columns: minmax(0, 1fr); }
       .price-card { border-right: 0; border-bottom: 1px solid var(--line); }
-      .cap-grid { grid-template-columns: repeat(2, 1fr); }
+      .cap-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .cap-card { border-bottom: 1px solid var(--line); }
       .hero-left { border-right: 0; border-bottom: 1px solid var(--line); }
       .viz-panel + .viz-panel, .sol-code { border-left: 0; border-top: 1px solid var(--line); }
       .sol-tab { border-right: 0; }
-      .kpi-strip { grid-template-columns: repeat(2, 1fr); }
+      .kpi-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .kpi-cell { border-bottom: 1px solid var(--line); }
     }
     @media (max-width: 600px) {
-      .kpi-strip, .preset-pills, .cap-grid { grid-template-columns: 1fr; }
+      .kpi-strip, .preset-pills, .cap-grid { grid-template-columns: minmax(0, 1fr); }
+      .nav-drop-menu { left: 0; width: min(320px, calc(100vw - 32px)); }
     }
   </style>
 </head>
@@ -582,15 +584,15 @@
     <!-- CATCHY HERO + 3D QUANTUM SURFACE STAGE -->
     <section class="hero">
       <div class="hero-left">
-        <span class="tag">The Compiler for Physics AI</span>
-        <h1>Verify physics, <em>not prose.</em></h1>
+        <span class="tag">Public Beta · v0.6.2 · 6 Deterministic Oracles</span>
+        <h1>Physics checks for <em>quantum code</em> and AI models.</h1>
         <p class="hero-copy">
-          Top AI models quietly break physical laws—even with Python. QVerif grades quantum states
-          and trains scientific AI with sub-millisecond verifiers.
+          QVerif verifies Gaussian quantum states, catches convention and physicality bugs in CI
+          (including QuTiP 5.3.1 #3024), and scores multi-turn physics tasks in under a millisecond.
         </p>
         <div class="hero-btns">
-          <a class="btn-primary" href="#beta">Contact Us for a Free Trial →</a>
-          <a class="btn-secondary" href="reports.html">Explore Reports ↗</a>
+          <a class="btn-primary" href="#beta">See Beta options →</a>
+          <a class="btn-secondary" href="reports.html">Read the reports ↗</a>
         </div>
       </div>
 
@@ -661,10 +663,10 @@
     <section class="demo-sec" id="demo" aria-label="Technical demo video">
       <div class="demo-top">
         <div>
-          <span class="tag" style="color:#2dd4bf;">20-Second Technical Walkthrough · Before vs. After</span>
-          <h2>Watch QVerif catch a silent physics bug in 0.41 ms</h2>
+          <span class="tag" style="color:#2dd4bf;">20-Second Walkthrough · Before vs. After</span>
+          <h2>A simulator bug that passed pytest</h2>
           <p>
-            See how an AI-refactored quantum simulator passes standard <code>pytest</code> while breaking Heisenberg uncertainty—and how <code>qverif-ci</code> blocks the PR and verifies the fix.
+            An AI-refactored Gaussian solver passes a shape test while violating Heisenberg uncertainty. <code>qverif-ci</code> blocks the PR at 0.41 ms p99 and verifies the two-line fix.
           </p>
         </div>
         <div class="demo-chapters" id="demoChapters">
@@ -689,34 +691,29 @@
     <!-- PLAIN-ENGLISH CAPABILITIES -->
     <div class="sec-head" id="capabilities">
       <div>
-        <span class="tag">What QVerif Does</span>
-        <h2>Four capabilities, zero guesswork</h2>
+        <h2>What QVerif checks</h2>
       </div>
       <p>
-        Think of QVerif as an automated physics compiler and test lab for AI — catching impossible results in microseconds.
+        Independent numerical and algebraic oracles for quantum software CI, RLVR post-training, and held-out model evaluation.
       </p>
     </div>
 
     <section class="cap-grid" aria-label="Core product capabilities">
       <div class="cap-card">
-        <span class="tag">01 · Instant Physics Check</span>
-        <h3>Rejects impossible answers in &lt;0.2 ms</h3>
-        <p>Automatically verifies whether an AI's output obeys physical laws (uncertainty, energy, probability bounds) before it enters training or production.</p>
+        <h3>Physicality &amp; convention gates</h3>
+        <p>Checks Heisenberg uncertainty, trace-1 positivity, and Uhlmann fidelity bounds across randomized <code>ℏ ∈ {1,2}</code> and <code>xp/xxpp</code> orderings in 0.05–0.80 ms p99.</p>
       </div>
       <div class="cap-card">
-        <span class="tag">02 · Interactive Virtual Labs</span>
-        <h3>Tests real multi-step strategy</h3>
-        <p>Places AI models inside hidden-parameter labs with strict measurement budgets — proving whether they can adapt, not just recite formulas.</p>
+        <h3>Multi-turn hidden-state labs</h3>
+        <p>Models query simulated quantum systems under a fixed shot budget (Adaptive Gaussian Tomography, Hidden-Graph CTQW), requiring sequential strategy rather than formula lookup.</p>
       </div>
       <div class="cap-card">
-        <span class="tag">03 · CI Code Safety Gate</span>
-        <h3>Blocks silent bugs in AI-written code</h3>
-        <p>Plugs straight into GitHub Actions (<code>qverif-ci</code>) to catch unit, scaling, and sign mix-ups that ordinary software tests completely miss.</p>
+        <h3>Physical-oracle CI (<code>qverif-ci</code>)</h3>
+        <p>Drops into GitHub Actions with zero shared simulator math. Catches real upstream bugs like QuTiP 5.3.1 #3024 (0/30 unpatched vs. 30/30 patched) and posts JUnit + Markdown.</p>
       </div>
       <div class="cap-card">
-        <span class="tag">04 · Infinite Private Tests</span>
-        <h3>Zero internet memorization</h3>
-        <p>Generates fresh, customer-watermarked problems on demand and keeps sealed benchmarks off GitHub so frontier models can't cheat.</p>
+        <h3>Salted &amp; sealed mechanisms</h3>
+        <p>Two environments ship in Public Core; four mechanisms stay sealed in a separate wheel with per-customer SHA-256 salted splits.</p>
       </div>
     </section>
 
@@ -724,10 +721,10 @@
     <div class="sec-head" id="evidence">
       <div>
         <span class="tag" id="liveTag">Exploratory Live Calibration · 66 Scored Episodes</span>
-        <h2>Even top AI models fail real physics</h2>
+        <h2>Results from the live calibration</h2>
       </div>
       <p>
-        Filter benchmarks, click bars, and hover data points to explore live evaluation data across Anthropic, Google, OpenAI, and Meta.
+        Filter benchmarks, inspect Wilson 95% intervals, and compare Python tool adoption across Anthropic, Google, OpenAI, and Meta runs.
       </p>
     </div>
     <div class="disc-banner" id="accountingBanner">Loading episode accounting...</div>
@@ -857,11 +854,11 @@
     <!-- PUBLIC BETA & FOUNDING BETA PRICING -->
     <div class="sec-head" id="beta">
       <div>
-        <span class="tag">Status: Public Beta · Founding Partner Rates</span>
-        <h2>Start free in Beta — lock in early-bird pilot pricing</h2>
+        <span class="tag">Public Beta · v0.6.2</span>
+        <h2>Beta access and pilot pricing</h2>
       </div>
       <p>
-        Public Core and a 1-defect blinded check are free during Beta. Teams ready for sealed mechanisms or a custom CI gate can lock in our discounted Founding Beta Pilot rate (first 5 teams).
+        Public Core and a 1-defect blinded check are $0 during Beta. Teams ready for sealed mechanisms or a custom CI gate can run a 4-week Founding Beta Pilot ($1,500, first 5 teams).
       </p>
     </div>
 
