@@ -906,22 +906,30 @@
       </div>
     </section>
 
-    <!-- BETA ACCESS REQUEST MODAL -->
+    <!-- BETA ACCESS & PAYMENT CHECKOUT MODAL -->
     <div class="modal-backdrop" id="payModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
       <div class="modal-box">
         <button class="modal-close" id="modalClose" aria-label="Close">×</button>
-        <span class="tag" id="modalKicker">QVerif Public Beta Access</span>
-        <h3 id="modalTitle">Request Beta Access</h3>
+        <span class="tag" id="modalKicker">QVerif Beta Checkout</span>
+        <h3 id="modalTitle">Start with QVerif</h3>
         <div class="m-field">
-          <label for="mPlan">Access Tier</label>
+          <label for="mPlan">Plan</label>
           <select id="mPlan">
             <option value="public-core" selected>Public Core + 1 Free Blinded Check ($0 — Beta)</option>
             <option value="founding-pilot">Founding Beta Pilot ($1,500 one-time · 4-week pilot)</option>
             <option value="enterprise">Enterprise &amp; Quarterly Refresh (Custom)</option>
           </select>
         </div>
+        <div class="m-field" id="mPayMethodWrap" style="display:none;">
+          <label>Payment Method</label>
+          <div class="m-methods" id="mPayMethods">
+            <button type="button" class="m-method active" data-method="card">Card / Stripe</button>
+            <button type="button" class="m-method" data-method="invoice">USD Wire / ACH</button>
+            <button type="button" class="m-method" data-method="blinded-first">$0 Proof First</button>
+          </div>
+        </div>
         <div class="m-field">
-          <label for="mTrack">Primary Interest</label>
+          <label for="mTrack">Primary Track</label>
           <select id="mTrack">
             <option value="Track B: Quantum / Photonics Software CI (Blinded Defect Check)">Track B: Quantum / Photonics Software CI (Blinded Defect Check)</option>
             <option value="Track A: AI Post-Training / RLVR &amp; Evals (Public + Sealed Mechanisms)">Track A: AI Post-Training / RLVR &amp; Evals (Public + Sealed Mechanisms)</option>
@@ -933,30 +941,16 @@
           <input id="mCompany" type="text" placeholder="e.g. Xanadu, Prime Intellect, University Lab" />
         </div>
         <div class="m-field">
-          <label for="mEmail">Work / Academic Email</label>
+          <label for="mEmail">Work / Billing Email</label>
           <input id="mEmail" type="email" placeholder="name@org.com" />
         </div>
         <div class="m-summary" id="mSummary"></div>
         <div class="m-actions">
-          <button type="button" class="btn-primary" id="mProceedBtn">Send Beta Request via Email →</button>
-          <button type="button" class="btn-secondary" id="mCopyBtn">Copy Request Details</button>
+          <button type="button" class="btn-primary" id="mProceedBtn">Continue →</button>
+          <button type="button" class="btn-secondary" id="mCopyBtn">Copy Details</button>
         </div>
       </div>
     </div>
-
-    <!-- CTA TO TRIAL & REPORTS -->
-    <section class="cta-strip">
-      <div>
-        <h2>Want to test QVerif on your model or simulator?</h2>
-        <p>
-          We're actively onboarding beta trial partners. Contact us for a free trial wheel, a blinded historical-defect CI check, or a custom walkthrough.
-        </p>
-      </div>
-      <div style="display:flex; gap:12px; flex-wrap:wrap;">
-        <a class="btn-primary" href="mailto:PHY2409025@xmu.edu.my?subject=QVerif%20Free%20Trial%20Request">Contact Us for a Trial →</a>
-        <a class="btn-secondary" href="reports.html">Open Technical Reports ↗</a>
-      </div>
-    </section>
   </main>
 
   <footer class="container">
@@ -1850,21 +1844,54 @@ Track B (Quantum / Photonics Software CI):
       };
       renderTrack('ai');
 
-      // ===== PUBLIC BETA REQUEST MODAL =====
+      // ===== BETA CHECKOUT & PAYMENT RAILS =====
+      // Paste your hosted Stripe Payment Link (https://buy.stripe.com/...) or Lemon Squeezy URL below:
+      const QVERIF_PAYMENT_LINKS = {
+        foundingPilot: '',
+      };
       const payModal = document.getElementById('payModal');
       const mPlan = document.getElementById('mPlan');
+      const mPayMethodWrap = document.getElementById('mPayMethodWrap');
+      const mPayMethodBtns = [...document.querySelectorAll('#mPayMethods .m-method')];
       const mTrack = document.getElementById('mTrack');
       const mCompany = document.getElementById('mCompany');
       const mEmail = document.getElementById('mEmail');
       const mSummary = document.getElementById('mSummary');
       const mProceedBtn = document.getElementById('mProceedBtn');
       const mCopyBtn = document.getElementById('mCopyBtn');
+      let payMethod = 'card';
 
       function updateOrderSummary() {
+        const plan = mPlan.value;
         const planText = mPlan.options[mPlan.selectedIndex].text;
         const comp = mCompany.value.trim() || '[Your Company / Lab]';
         const em = mEmail.value.trim() || '[your@email.com]';
-        mSummary.textContent = `Request: ${planText}\nTrack: ${mTrack.value}\nOrg: ${comp} (${em})`;
+        const isPaidPilot = plan === 'founding-pilot';
+        mPayMethodWrap.style.display = isPaidPilot ? '' : 'none';
+
+        const methodLabel = payMethod === 'card'
+          ? 'Card / Apple Pay (Stripe)'
+          : (payMethod === 'invoice' ? 'USD Wire / ACH Invoice (Wise Business)' : '$0 Blinded Proof First');
+
+        const lines = [
+          `Plan: ${planText}`,
+          ...(isPaidPilot ? [`Payment: ${methodLabel}`] : []),
+          `Track: ${mTrack.value}`,
+          `Org: ${comp} (${em})`,
+        ];
+        mSummary.textContent = lines.join('\n');
+
+        if (isPaidPilot && payMethod === 'card') {
+          mProceedBtn.textContent = QVERIF_PAYMENT_LINKS.foundingPilot
+            ? 'Pay $1,500 via Stripe Checkout →'
+            : 'Request Instant $1,500 Card Checkout Link →';
+        } else if (isPaidPilot && payMethod === 'invoice') {
+          mProceedBtn.textContent = 'Request $1,500 USD Invoice (ACH / Wire) →';
+        } else if (isPaidPilot && payMethod === 'blinded-first') {
+          mProceedBtn.textContent = 'Start $0 Blinded Proof First →';
+        } else {
+          mProceedBtn.textContent = 'Send Request via Email →';
+        }
       }
 
       function openPayModal(planKey) {
@@ -1872,6 +1899,14 @@ Track B (Quantum / Photonics Software CI):
         updateOrderSummary();
         payModal.classList.add('open');
       }
+
+      mPayMethodBtns.forEach(btn => {
+        btn.onclick = () => {
+          payMethod = btn.dataset.method || 'card';
+          mPayMethodBtns.forEach(b => b.classList.toggle('active', b === btn));
+          updateOrderSummary();
+        };
+      });
 
       document.querySelectorAll('[data-plan]').forEach(btn => {
         btn.onclick = () => openPayModal(btn.dataset.plan);
@@ -1881,9 +1916,15 @@ Track B (Quantum / Photonics Software CI):
       [mPlan, mTrack, mCompany, mEmail].forEach(el => el.addEventListener('input', updateOrderSummary));
 
       mProceedBtn.onclick = () => {
-        const subj = encodeURIComponent(`QVerif Beta Access — ${mPlan.options[mPlan.selectedIndex].text}`);
+        if (mPlan.value === 'founding-pilot' && payMethod === 'card' && QVERIF_PAYMENT_LINKS.foundingPilot) {
+          const url = new URL(QVERIF_PAYMENT_LINKS.foundingPilot);
+          if (mEmail.value.trim()) url.searchParams.set('prefilled_email', mEmail.value.trim());
+          window.open(url.toString(), '_blank', 'noopener');
+          return;
+        }
+        const subj = encodeURIComponent(`QVerif — ${mPlan.options[mPlan.selectedIndex].text}`);
         const body = encodeURIComponent(
-          `Hi Heah,\n\nWe'd like to try QVerif (Beta):\n\n${mSummary.textContent}\n\nPlease share the wheel / pilot details.\n`
+          `Hi Heah,\n\nOrder / Beta request:\n\n${mSummary.textContent}\n\nPlease send next steps / payment link.\n`
         );
         window.location.href = `mailto:PHY2409025@xmu.edu.my?subject=${subj}&body=${body}`;
       };
@@ -1892,7 +1933,7 @@ Track B (Quantum / Photonics Software CI):
         if (navigator.clipboard) {
           navigator.clipboard.writeText(mSummary.textContent).then(() => {
             mCopyBtn.textContent = 'Copied ✓';
-            setTimeout(() => { mCopyBtn.textContent = 'Copy Request Details'; }, 1400);
+            setTimeout(() => { mCopyBtn.textContent = 'Copy Details'; }, 1400);
           });
         }
       };
