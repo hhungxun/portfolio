@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>QVerif for Quantum Researchers — Independent Oracles & Reproducible Evals</title>
+  <meta name="description" content="Cross-check analytical phase-space derivations, test AI assistants on real quantum mechanics, and export reproducible benchmark reports." />
+  <link rel="stylesheet" href="solutions.css" />
+</head>
+<body>
+  <header>
+    <div class="container header-inner">
+      <a class="logo" href="../index.html"><i class="mark"></i>QVerif</a>
+      <nav aria-label="Main navigation">
+        <div class="nav-drop">
+          <button class="nav-drop-btn active" type="button" aria-expanded="false">Solutions ▾</button>
+          <div class="nav-drop-menu" role="menu">
+            <div class="nav-drop-heading">QVerif for</div>
+            <a class="nav-drop-item" href="quantum-labs.html">
+              <span class="nav-drop-title">Quantum Labs</span>
+              <span class="nav-drop-sub">Catch silent physics regressions in CI</span>
+            </a>
+            <a class="nav-drop-item" href="ai-labs.html">
+              <span class="nav-drop-title">AI Labs</span>
+              <span class="nav-drop-sub">Sub-ms RLVR &amp; sealed science evals</span>
+            </a>
+            <a class="nav-drop-item current" href="researchers.html">
+              <span class="nav-drop-title">Quantum Researchers</span>
+              <span class="nav-drop-sub">Independent oracles &amp; reproducible evals</span>
+            </a>
+            <a class="nav-drop-item" href="enterprise.html">
+              <span class="nav-drop-title">Enterprise</span>
+              <span class="nav-drop-sub">Air-gapped bundles, salts &amp; governance</span>
+            </a>
+          </div>
+        </div>
+        <a href="../index.html#capabilities">Capabilities</a>
+        <a href="../index.html#evidence">Live Data</a>
+        <a href="../index.html#beta">Public Beta</a>
+        <a href="../reports.html">Reports</a>
+        <a href="mailto:PHY2409025@xmu.edu.my?subject=QVerif%20for%20Researchers%20—%20Free%20Trial" class="nav-cta">Free Trial ↗</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="sol-hero">
+      <div class="sol-hero-left">
+        <div class="crumb"><a href="../index.html">QVerif</a> / Solutions / Quantum Researchers</div>
+        <span class="beta-pill">Public Beta · Open Public Core</span>
+        <h1>Verify derivations &amp; benchmark AI on <em>real physics.</em></h1>
+        <p class="sol-lead">
+          Whether you are checking a closed-form Weyl–Wigner formula against a Fock-space Kraus simulation,
+          testing whether a coding agent can actually handle your subfield, or publishing a reproducible
+          quantum benchmark—QVerif gives you deterministic oracles and a sandboxed eval runner out of the box.
+        </p>
+        <div class="hero-btns">
+          <a class="btn-primary" href="mailto:PHY2409025@xmu.edu.my?subject=QVerif%20Academic%20Beta%20Access">Request Academic Beta Access →</a>
+          <a class="btn-secondary" href="../index.html#beta">See Public Core List</a>
+        </div>
+      </div>
+
+      <div class="sol-hero-right">
+        <div class="tag" style="color:#a1a1aa;">Independent Numerical Cross-Checks</div>
+        <div class="metric-stack">
+          <div class="metric-box">
+            <div class="metric-k">Weyl–Wigner Cat vs 45-dim Fock Kraus</div>
+            <div class="metric-v teal">1.33 × 10⁻¹⁵</div>
+            <div class="metric-d">Max absolute error between analytical phase-space expression and independent numerical Fock simulation.</div>
+          </div>
+          <div class="metric-box">
+            <div class="metric-k">Reproducible Seeded Splits</div>
+            <div class="metric-v">SHA-256</div>
+            <div class="metric-d">Every instance is deterministically derived from <code>(split, tier, seed, salt)</code> with full JSONL transcripts.</div>
+          </div>
+          <div class="metric-box">
+            <div class="metric-k">Exportable Paper Telemetry</div>
+            <div class="metric-v">JSON + CSV</div>
+            <div class="metric-d">Wilson 95% confidence intervals, token usage, tool execution rates, and failure-category breakdowns.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec">
+      <div class="sec-head">
+        <span class="tag">Research Workflows</span>
+        <h2>What you can do with QVerif today</h2>
+      </div>
+      <div class="grid-3">
+        <div class="card">
+          <span class="card-num">01 / Analytical Cross-Checking</span>
+          <h3>Catch factor-of-2 &amp; sign traps early</h3>
+          <p>
+            Validate CV Gaussian circuits, symplectic eigenvalues, Uhlmann fidelity, log-negativity,
+            and non-Gaussian phase-space expressions across randomized <code>ℏ ∈ {1,2}</code> and
+            <code>xp/xxpp</code> conventions before submitting a manuscript.
+          </p>
+        </div>
+        <div class="card">
+          <span class="card-num">02 / Rigorous AI Evaluation</span>
+          <h3>Stop grading LLMs by hand in chat</h3>
+          <p>
+            Run <code>qverif-eval</code> against OpenRouter or local models with and without a sandboxed Python
+            interpreter. Separate JSON formatting failures, tool adoption rates, and genuine physics errors automatically.
+          </p>
+        </div>
+        <div class="card">
+          <span class="card-num">03 / Benchmark Authoring</span>
+          <h3>Turn your subfield into a verifier</h3>
+          <p>
+            Use QVerif’s task contract (<code>generate(seed)</code>, <code>grade(instance, answer)</code>),
+            constant-guess QA audits, and Inspect AI / Gymnasium adapters to publish contamination-resistant physics benchmarks.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec subtle">
+      <div class="sec-head">
+        <span class="tag">Workflow Comparison</span>
+        <h2>Ad-hoc Jupyter notebooks vs. QVerif CLI</h2>
+      </div>
+      <div class="compare-grid">
+        <div class="compare-col old">
+          <div class="compare-col-head">
+            <strong>Previous: Ad-hoc Notebooks &amp; Manual Prompts</strong>
+            <span class="badge muted">Hard to Reproduce</span>
+          </div>
+          <pre class="code-block"><span class="c-dim"># Typical research notebook workflow</span>
+- Copy-paste 5 problems into ChatGPT / Claude web UI
+- Manually eyeball whether the derivation "looks right"
+- Hard to control Python tool access or token limits
+- No Wilson confidence intervals or failure taxonomy
+- Reviewers cannot replay exact seeds or sandbox limits</pre>
+          <div class="compare-foot">
+            <strong>Limitation:</strong> Subjective, non-reproducible, and mixes up parsing errors with physics errors.
+          </div>
+        </div>
+
+        <div class="compare-col new">
+          <div class="compare-col-head">
+            <strong>With QVerif: Reproducible Sandboxed Eval CLI</strong>
+            <span class="badge pass">100% Replayable</span>
+          </div>
+          <pre class="code-block"><span class="c-dim"># Deterministic, parallel, bwrap-sandboxed evaluation</span>
+$ qverif-eval --env adaptive-gaussian --tier medium \
+    --model anthropic/claude-haiku-5.5 \
+    --seeds 50000:50020 --python-tool --workers 4 \
+    --out reports/haiku-medium.jsonl
+
+<span class="c-teal">✓ Saved 20 full transcripts + token &amp; tool telemetry</span>
+<span class="c-teal">✓ Tagged failure_category (physics / parse / budget)</span>
+<span class="c-teal">✓ Ready for CSV/JSON export &amp; Wilson 95% CI plots</span></pre>
+          <div class="compare-foot">
+            <strong>Value delivered:</strong> Publication-ready reproducibility with exact seeds, sandboxed Python
+            execution, and transparent accounting of every attempted and excluded episode.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec subtle">
+      <div class="sec-head" style="margin-bottom:18px;">
+        <span class="tag">Explore QVerif For</span>
+      </div>
+      <div class="sol-strip">
+        <a class="sol-link-card" href="quantum-labs.html">
+          <strong>Quantum Labs</strong>
+          <span>Physical-oracle CI for simulators, compilers &amp; decoders.</span>
+        </a>
+        <a class="sol-link-card" href="ai-labs.html">
+          <strong>AI Labs</strong>
+          <span>Sub-ms RLVR environments &amp; sealed hard-science evals.</span>
+        </a>
+        <a class="sol-link-card current" href="researchers.html">
+          <strong>Quantum Researchers</strong>
+          <span>Public Core oracles &amp; reproducible model benchmarks.</span>
+        </a>
+        <a class="sol-link-card" href="enterprise.html">
+          <strong>Enterprise</strong>
+          <span>Air-gapped bundles, private salts &amp; audit governance.</span>
+        </a>
+      </div>
+    </section>
+
+    <section class="sec">
+      <div class="cta-box">
+        <div>
+          <span class="tag">Public Beta · Academic Access</span>
+          <h2>Collaborate or test QVerif in your research group.</h2>
+          <p>
+            Public Core is open for beta evaluation, and we actively collaborate with quantum optics,
+            open-systems, and QEC researchers on new verifiable mechanisms.
+          </p>
+        </div>
+        <div class="hero-btns">
+          <a class="btn-primary" href="mailto:PHY2409025@xmu.edu.my?subject=QVerif%20Research%20Collaboration%20%2F%20Beta">Get in Touch →</a>
+          <a class="btn-secondary" href="../reports.html">View Visual Reports</a>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <span>QVerif · Public Beta · Built for Quantum Research</span>
+      <span><a href="../index.html">Overview</a> · <a href="../reports.html">Reports</a> · <a href="mailto:PHY2409025@xmu.edu.my">PHY2409025@xmu.edu.my</a></span>
+    </footer>
+  </main>
+
+  <script src="solutions.js"></script>
+</body>
+</html>

@@ -48,17 +48,45 @@
       width: 26px; height: 20px; margin-right: 9px;
     }
     nav { display: flex; align-items: center; gap: 24px; flex-wrap: wrap; }
-    nav a {
+    nav > a, .nav-drop-btn {
       font: 12px/1.4 ui-monospace, monospace;
       text-transform: uppercase; letter-spacing: .07em;
       text-decoration: none; color: #27272a; transition: color .15s;
+      background: none; border: none; padding: 0; display: inline-flex; align-items: center; gap: 5px;
     }
-    nav a:hover { color: var(--red); }
-    nav a.nav-cta {
+    nav > a:hover, .nav-drop-btn:hover { color: var(--red); }
+    nav > a.nav-cta {
       background: var(--dark); color: #fff; padding: 8px 14px;
       transition: background .15s, transform .15s;
     }
-    nav a.nav-cta:hover { background: var(--red); color: #fff; transform: translateY(-1px); }
+    nav > a.nav-cta:hover { background: var(--red); color: #fff; transform: translateY(-1px); }
+    .nav-drop { position: relative; }
+    .nav-drop-menu {
+      position: absolute; top: calc(100% + 14px); left: -16px;
+      width: 300px; background: #fff;
+      border: 1px solid var(--dark);
+      box-shadow: 0 18px 40px rgba(9, 9, 11, 0.14);
+      padding: 14px; display: none; z-index: 60;
+    }
+    .nav-drop.open .nav-drop-menu { display: block; }
+    .nav-drop-heading {
+      font: 11px/1.2 "Inter", sans-serif; color: var(--muted);
+      margin: 0 0 10px 8px; letter-spacing: .02em;
+    }
+    .nav-drop-item {
+      display: block; padding: 9px 10px; text-decoration: none;
+      border-radius: 3px; transition: background .12s;
+    }
+    .nav-drop-item:hover { background: var(--subtle); }
+    .nav-drop-title {
+      display: block; font: 700 17px/1.25 "Inter", sans-serif;
+      letter-spacing: -.025em; color: var(--dark);
+    }
+    .nav-drop-item:hover .nav-drop-title { color: var(--red); }
+    .nav-drop-sub {
+      display: block; font: 12px/1.4 "Inter", sans-serif;
+      color: var(--muted); margin-top: 2px;
+    }
 
     /* Tight, punchy Hero with 3D Interactive Stage */
     .hero {
@@ -465,9 +493,30 @@
     <div class="container header-inner">
       <a class="logo" href="index.html"><i class="mark"></i>QVerif</a>
       <nav aria-label="Main navigation">
+        <div class="nav-drop">
+          <button class="nav-drop-btn" type="button" aria-expanded="false">Solutions ▾</button>
+          <div class="nav-drop-menu" role="menu">
+            <div class="nav-drop-heading">QVerif for</div>
+            <a class="nav-drop-item" href="solutions/quantum-labs.html">
+              <span class="nav-drop-title">Quantum Labs</span>
+              <span class="nav-drop-sub">Catch silent physics regressions in CI</span>
+            </a>
+            <a class="nav-drop-item" href="solutions/ai-labs.html">
+              <span class="nav-drop-title">AI Labs</span>
+              <span class="nav-drop-sub">Sub-ms RLVR &amp; sealed science evals</span>
+            </a>
+            <a class="nav-drop-item" href="solutions/researchers.html">
+              <span class="nav-drop-title">Quantum Researchers</span>
+              <span class="nav-drop-sub">Independent oracles &amp; reproducible evals</span>
+            </a>
+            <a class="nav-drop-item" href="solutions/enterprise.html">
+              <span class="nav-drop-title">Enterprise</span>
+              <span class="nav-drop-sub">Air-gapped bundles, salts &amp; governance</span>
+            </a>
+          </div>
+        </div>
         <a href="#capabilities">Capabilities</a>
         <a href="#evidence">Live Data</a>
-        <a href="#solutions">Solutions</a>
         <a href="#beta">Public Beta</a>
         <a href="reports.html">Reports</a>
         <a href="mailto:PHY2409025@xmu.edu.my?subject=QVerif%20Beta%20Access" class="nav-cta">Contact ↗</a>
@@ -1761,5 +1810,6 @@ Track B (Quantum / Photonics Software CI):
       };
     })();
   </script>
+  <script src="solutions/solutions.js"></script>
 </body>
 </html>

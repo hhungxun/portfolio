@@ -1,0 +1,257 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>QVerif for Enterprise — Air-Gapped Delivery, Private Salts & Governance</title>
+  <meta name="description" content="Enterprise-ready physical verification: air-gapped customer bundles, hardened bubblewrap sandboxing, per-organization cryptographic salts, and audit-grade QA." />
+  <link rel="stylesheet" href="solutions.css" />
+</head>
+<body>
+  <header>
+    <div class="container header-inner">
+      <a class="logo" href="../index.html"><i class="mark"></i>QVerif</a>
+      <nav aria-label="Main navigation">
+        <div class="nav-drop">
+          <button class="nav-drop-btn active" type="button" aria-expanded="false">Solutions ▾</button>
+          <div class="nav-drop-menu" role="menu">
+            <div class="nav-drop-heading">QVerif for</div>
+            <a class="nav-drop-item" href="quantum-labs.html">
+              <span class="nav-drop-title">Quantum Labs</span>
+              <span class="nav-drop-sub">Catch silent physics regressions in CI</span>
+            </a>
+            <a class="nav-drop-item" href="ai-labs.html">
+              <span class="nav-drop-title">AI Labs</span>
+              <span class="nav-drop-sub">Sub-ms RLVR &amp; sealed science evals</span>
+            </a>
+            <a class="nav-drop-item" href="researchers.html">
+              <span class="nav-drop-title">Quantum Researchers</span>
+              <span class="nav-drop-sub">Independent oracles &amp; reproducible evals</span>
+            </a>
+            <a class="nav-drop-item current" href="enterprise.html">
+              <span class="nav-drop-title">Enterprise</span>
+              <span class="nav-drop-sub">Air-gapped bundles, salts &amp; governance</span>
+            </a>
+          </div>
+        </div>
+        <a href="../index.html#capabilities">Capabilities</a>
+        <a href="../index.html#evidence">Live Data</a>
+        <a href="../index.html#beta">Public Beta</a>
+        <a href="../reports.html">Reports</a>
+        <a href="mailto:PHY2409025@xmu.edu.my?subject=QVerif%20Enterprise%20Beta%20Trial" class="nav-cta">Free Trial ↗</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- ENTERPRISE HERO (Notion Enterprise-inspired structure, QVerif aesthetic) -->
+    <section class="sol-hero">
+      <div class="sol-hero-left">
+        <div class="crumb"><a href="../index.html">QVerif</a> / Solutions / Enterprise</div>
+        <span class="beta-pill">Public Beta · Private Pilot Ready</span>
+        <h1>Physics verification built for <em>enterprise security.</em></h1>
+        <p class="sol-lead">
+          Keep proprietary models, internal quantum simulators, and unpublished defect histories entirely
+          inside your perimeter. QVerif delivers self-contained, air-gapped customer bundles with per-organization
+          cryptographic salts, hardened OS sandboxing, and verifiable audit manifests.
+        </p>
+        <div class="hero-btns">
+          <a class="btn-primary" href="mailto:PHY2409025@xmu.edu.my?subject=QVerif%20Enterprise%20Beta%20Trial">Contact Us for a Free Trial →</a>
+          <a class="btn-secondary" href="#security-pillars">Review Security Architecture</a>
+        </div>
+      </div>
+
+      <div class="sol-hero-right">
+        <div class="tag" style="color:#a1a1aa;">Enterprise Delivery Guarantees</div>
+        <div class="metric-stack">
+          <div class="metric-box">
+            <div class="metric-k">Outbound Network Calls</div>
+            <div class="metric-v teal">Zero (Air-Gapped)</div>
+            <div class="metric-d">Self-contained <code>.tar.gz</code> bundles install offline from local wheels and a bundle-native Dockerfile.</div>
+          </div>
+          <div class="metric-box">
+            <div class="metric-k">Customer Seed Isolation</div>
+            <div class="metric-v">Per-Org Salt</div>
+            <div class="metric-d">SHA-256 salted generation guarantees your eval instances never overlap with any other buyer or public repo.</div>
+          </div>
+          <div class="metric-box">
+            <div class="metric-k">Grader Confidentiality</div>
+            <div class="metric-v">Masked in bwrap</div>
+            <div class="metric-d">Both <code>qverif</code> and <code>qverif_sealed</code> are masked inside <code>--unshare-all</code> sandboxes with CPU/RAM/NPROC caps.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4 ENTERPRISE PILLARS -->
+    <section class="sec" id="security-pillars">
+      <div class="sec-head">
+        <span class="tag">Security, Isolation &amp; Governance</span>
+        <h2>Built for teams that cannot leak code, weights, or evals</h2>
+        <p class="sec-sub">
+          Every enterprise trial ships with verifiable artifacts—not vague cloud promises.
+        </p>
+      </div>
+      <div class="grid-2">
+        <div class="card">
+          <span class="card-num">01 / Air-Gapped On-Premise Delivery</span>
+          <h3>Watermarked bundles with SHA-256 manifests</h3>
+          <p>
+            Instead of sending your model outputs or simulator code to a SaaS API, you receive a deterministic
+            customer archive containing separate public and licensed wheels, a bundle-native <code>Dockerfile</code>,
+            <code>customer_config.json</code>, <code>HANDOFF.md</code>, and a <code>manifest.sha256</code> checksum file.
+          </p>
+        </div>
+        <div class="card">
+          <span class="card-num">02 / Hardened Execution Sandbox</span>
+          <h3>Kernel-isolated Python tool runner</h3>
+          <p>
+            Untrusted model-generated Python runs inside Linux <code>bubblewrap --unshare-all</code> with
+            network disabled, host home/workspace unmounted, both <code>qverif</code> and <code>qverif_sealed</code>
+            masked across all mounted <code>site-packages</code>, and strict <code>RLIMIT_CPU</code>,
+            <code>RLIMIT_AS</code>, and <code>RLIMIT_NPROC</code> limits.
+          </p>
+        </div>
+        <div class="card">
+          <span class="card-num">03 / Cryptographic Contamination Control</span>
+          <h3>Dedicated salts &amp; sealed mechanism boundaries</h3>
+          <p>
+            Public wheels and sdists are mechanically audited to exclude all sealed mechanisms. Licensed
+            environments bind every split and instance to your private customer salt, with explicit written
+            IP boundaries covering custom defect fixtures and quarterly mechanism refreshes.
+          </p>
+        </div>
+        <div class="card">
+          <span class="card-num">04 / Audit-Grade Telemetry &amp; CI Governance</span>
+          <h3>Full accounting, zero cherry-picking</h3>
+          <p>
+            Every evaluation and CI run records exact commit provenance, attempted vs. excluded vs. scored
+            denominators, warm p50/p95/p99 grader latency, and machine-readable JUnit XML + PR Markdown artifacts
+            for internal compliance and release gates.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- PUBLIC CORE VS ENTERPRISE PILOT MATRIX -->
+    <section class="sec subtle">
+      <div class="sec-head">
+        <span class="tag">Beta Comparison</span>
+        <h2>Public Core vs. Enterprise Private Trial</h2>
+        <p class="sec-sub">
+          QVerif is in Public Beta—no public pricing tiers yet. Start with Public Core or contact us for a
+          scoped, free enterprise trial tailored to your stack.
+        </p>
+      </div>
+      <div class="matrix-wrap">
+        <table class="matrix">
+          <thead>
+            <tr>
+              <th>Capability</th>
+              <th>Public Core (Beta)</th>
+              <th class="qv-col">Enterprise Private Trial (Beta)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Included Mechanisms</strong></td>
+              <td>2 Public Environments (Adaptive Gaussian Tomography, 5-Observable Gaussian Circuit)</td>
+              <td class="qv-col">All 6 Mechanisms (+ Sealed Weyl–Wigner Cat, Lindblad Symmetry, Stabilizer QEC, Hidden-Graph CTQW)</td>
+            </tr>
+            <tr>
+              <td><strong>Custom Historical-Defect CI Gate</strong></td>
+              <td>Blinded demo fixture included in <code>qverif-ci</code></td>
+              <td class="qv-col">Built around your real historical defect + known-good build</td>
+            </tr>
+            <tr>
+              <td><strong>Delivery Format</strong></td>
+              <td>Standard Python wheel / sdist</td>
+              <td class="qv-col">Air-gapped <code>.tar.gz</code> customer bundle + bundle-native Dockerfile + <code>manifest.sha256</code></td>
+            </tr>
+            <tr>
+              <td><strong>Seed &amp; Split Isolation</strong></td>
+              <td>Default public salt</td>
+              <td class="qv-col">Private per-organization cryptographic salt + isolated held-out splits</td>
+            </tr>
+            <tr>
+              <td><strong>Ecosystem Adapters</strong></td>
+              <td>Gymnasium, Inspect AI, Prime Intellect <code>verifiers</code>, JUnit/Markdown CI</td>
+              <td class="qv-col">All adapters + dedicated integration support for internal CI/RL pipelines</td>
+            </tr>
+            <tr>
+              <td><strong>Availability</strong></td>
+              <td>Open for Beta evaluation</td>
+              <td class="qv-col">Contact us for a free scoped trial</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- BUNDLE INSPECTION PREVIEW -->
+    <section class="sec dark">
+      <div class="sec-head">
+        <span class="tag">What Lands in Your Perimeter</span>
+        <h2>Inside an Enterprise Customer Bundle</h2>
+      </div>
+      <pre class="code-block" style="border:1px solid rgba(255,255,255,0.14);">qverif-customer-&lt;org&gt;-v0.6.2.tar.gz
+├── wheels/
+│   ├── qverif-0.6.2-py3-none-any.whl          <span class="c-dim"># Public Core + CLI + Adapters</span>
+│   └── qverif_sealed-0.6.2-py3-none-any.whl   <span class="c-dim"># 4 Licensed Sealed Mechanisms</span>
+├── Dockerfile                                  <span class="c-dim"># Offline install from wheels/*.whl + bwrap</span>
+├── customer_config.json                        <span class="c-dim"># Private SHA-256 salt &amp; split policy</span>
+├── qa_certificate.json                         <span class="c-dim"># 0/560 constant-guess &amp; latency audit</span>
+├── HANDOFF.md                                  <span class="c-dim"># Air-gapped install &amp; CI quickstart</span>
+└── manifest.sha256                             <span class="c-teal"># Cryptographic integrity verification</span></pre>
+    </section>
+
+    <section class="sec subtle">
+      <div class="sec-head" style="margin-bottom:18px;">
+        <span class="tag">Explore QVerif For</span>
+      </div>
+      <div class="sol-strip">
+        <a class="sol-link-card" href="quantum-labs.html">
+          <strong>Quantum Labs</strong>
+          <span>Physical-oracle CI for simulators, compilers &amp; decoders.</span>
+        </a>
+        <a class="sol-link-card" href="ai-labs.html">
+          <strong>AI Labs</strong>
+          <span>Sub-ms RLVR environments &amp; sealed hard-science evals.</span>
+        </a>
+        <a class="sol-link-card" href="researchers.html">
+          <strong>Quantum Researchers</strong>
+          <span>Public Core oracles &amp; reproducible model benchmarks.</span>
+        </a>
+        <a class="sol-link-card current" href="enterprise.html">
+          <strong>Enterprise</strong>
+          <span>Air-gapped bundles, private salts &amp; audit governance.</span>
+        </a>
+      </div>
+    </section>
+
+    <section class="sec">
+      <div class="cta-box">
+        <div>
+          <span class="tag">Public Beta · Enterprise Trial</span>
+          <h2>Ready to evaluate QVerif inside your own infrastructure?</h2>
+          <p>
+            Reach out directly to request a free, air-gapped beta trial bundle salted for your organization
+            and scoped to one real verification decision.
+          </p>
+        </div>
+        <div class="hero-btns">
+          <a class="btn-primary" href="mailto:PHY2409025@xmu.edu.my?subject=QVerif%20Enterprise%20Beta%20Trial">Contact Founder for Free Trial →</a>
+          <a class="btn-secondary" href="../reports.html">Inspect QA Reports</a>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <span>QVerif · Public Beta · Enterprise Physical Verification</span>
+      <span><a href="../index.html">Overview</a> · <a href="../reports.html">Reports</a> · <a href="mailto:PHY2409025@xmu.edu.my">PHY2409025@xmu.edu.my</a></span>
+    </footer>
+  </main>
+
+  <script src="solutions.js"></script>
+</body>
+</html>

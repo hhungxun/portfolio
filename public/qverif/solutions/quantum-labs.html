@@ -1,0 +1,339 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>QVerif for Quantum Labs — Physical-Oracle CI for Quantum Stacks</title>
+  <meta name="description" content="Catch silent physics regressions before hardware runs. Independent symplectic, Lindblad, and stabilizer oracles for quantum software and hardware teams." />
+  <link rel="stylesheet" href="solutions.css" />
+</head>
+<body>
+  <header>
+    <div class="container header-inner">
+      <a class="logo" href="../index.html"><i class="mark"></i>QVerif</a>
+      <nav aria-label="Main navigation">
+        <div class="nav-drop">
+          <button class="nav-drop-btn active" type="button" aria-expanded="false">Solutions ▾</button>
+          <div class="nav-drop-menu" role="menu">
+            <div class="nav-drop-heading">QVerif for</div>
+            <a class="nav-drop-item current" href="quantum-labs.html">
+              <span class="nav-drop-title">Quantum Labs</span>
+              <span class="nav-drop-sub">Catch silent physics regressions in CI</span>
+            </a>
+            <a class="nav-drop-item" href="ai-labs.html">
+              <span class="nav-drop-title">AI Labs</span>
+              <span class="nav-drop-sub">Sub-ms RLVR &amp; sealed science evals</span>
+            </a>
+            <a class="nav-drop-item" href="researchers.html">
+              <span class="nav-drop-title">Quantum Researchers</span>
+              <span class="nav-drop-sub">Independent oracles &amp; reproducible evals</span>
+            </a>
+            <a class="nav-drop-item" href="enterprise.html">
+              <span class="nav-drop-title">Enterprise</span>
+              <span class="nav-drop-sub">Air-gapped bundles, salts &amp; governance</span>
+            </a>
+          </div>
+        </div>
+        <a href="../index.html#capabilities">Capabilities</a>
+        <a href="../index.html#evidence">Live Data</a>
+        <a href="../index.html#beta">Public Beta</a>
+        <a href="../reports.html">Reports</a>
+        <a href="mailto:PHY2409025@xmu.edu.my?subject=QVerif%20for%20Quantum%20Labs%20—%20Free%20Trial" class="nav-cta">Free Trial ↗</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- HERO -->
+    <section class="sol-hero">
+      <div class="sol-hero-left">
+        <div class="crumb"><a href="../index.html">QVerif</a> / Solutions / Quantum Labs</div>
+        <span class="beta-pill">Public Beta · Blinded CI Trial</span>
+        <h1>Ship quantum code without <em>silent physics bugs.</em></h1>
+        <p class="sol-lead">
+          Your unit tests pass. Your linter is green. Meanwhile, a refactored Gaussian simulator or AI-generated
+          decoder patch silently flipped a beam-splitter sign, dropped an <em>ℏ/2</em> factor, or emitted an
+          unphysical covariance matrix. QVerif drops an independent, sub-millisecond physics oracle into GitHub Actions.
+        </p>
+        <div class="hero-btns">
+          <a class="btn-primary" href="mailto:PHY2409025@xmu.edu.my?subject=QVerif%20Blinded%20Defect%20Trial%20(Quantum%20Lab)">Send Us One Blinded Defect →</a>
+          <a class="btn-secondary" href="#comparison">Compare vs. Traditional Tests</a>
+        </div>
+      </div>
+
+      <div class="sol-hero-right">
+        <div class="tag" style="color:#a1a1aa;">Verified Blinded CI Gate (qverif-ci)</div>
+        <div class="metric-stack">
+          <div class="metric-box">
+            <div class="metric-k">Blinded Defect Detection</div>
+            <div class="metric-v teal">17/17 vs 1/17</div>
+            <div class="metric-d">Independent reference oracle distinguishes known-good from a historical sign/unit defect on every PR.</div>
+          </div>
+          <div class="metric-box">
+            <div class="metric-k">Warm Grader Latency (p99)</div>
+            <div class="metric-v">0.05 – 0.80 ms</div>
+            <div class="metric-d">Runs on every pull request without GPU clusters or slow Monte Carlo loops.</div>
+          </div>
+          <div class="metric-box">
+            <div class="metric-k">Shared Code With Target</div>
+            <div class="metric-v red">Zero Imports</div>
+            <div class="metric-d">Reference solver computes eigenvalues directly via <code>eigvals(i·Ω·V)</code> so shared-helper bugs cannot cancel out.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- WHY QUANTUM LABS NEED THIS -->
+    <section class="sec">
+      <div class="sec-head">
+        <span class="tag">The Pain Point</span>
+        <h2>Why standard CI misses quantum bugs</h2>
+        <p class="sec-sub">
+          As photonic, QEC, and control-stack teams adopt coding agents (Cursor, Claude Code, Codex) to accelerate
+          refactoring, syntax and type checks are no longer enough. Physics fails silently.
+        </p>
+      </div>
+      <div class="grid-3">
+        <div class="card">
+          <span class="card-num">01 / Tautological Tests</span>
+          <h3>Your tests share your simulator’s math</h3>
+          <p>
+            When unit tests import the same symplectic helpers or convention constants as the library under test,
+            a flipped convention (<code>ℏ=1</code> vs <code>ℏ=2</code>, <code>xp</code> vs <code>xxpp</code>) passes
+            every assertion—and only surfaces weeks later on QPU calibration.
+          </p>
+        </div>
+        <div class="card">
+          <span class="card-num">02 / Brittle Equality Checks</span>
+          <h3>False failures on equivalent physics</h3>
+          <p>
+            Standard snapshot tests fail when a valid refactor changes stabilizer generator ordering or produces
+            an equivalent minimum-weight recovery operator. Engineers disable flaky tests instead of fixing physics.
+          </p>
+        </div>
+        <div class="card">
+          <span class="card-num">03 / AI Coding Agent Drift</span>
+          <h3>Fluent patches that break invariants</h3>
+          <p>
+            LLMs write clean, fast NumPy/SciPy code that routinely violates Heisenberg uncertainty
+            (<code>V + i(ℏ/2)Ω ⪰ 0</code>), drops a factor of <code>ln 2</code> between nats and ebits, or assumes
+            a unique Lindblad steady state in a symmetry-protected manifold.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONCRETE EXAMPLE: PREVIOUS SOLUTIONS VS QVERIF -->
+    <section class="sec subtle" id="comparison">
+      <div class="sec-head">
+        <span class="tag">Concrete Side-by-Side Example</span>
+        <h2>Existing unit tests vs. QVerif Physical-Oracle CI</h2>
+        <p class="sec-sub">
+          Switch between two real workflows to see what traditional pytest / manual checks miss and what
+          <code>qverif-ci</code> catches automatically in under 1 millisecond.
+        </p>
+      </div>
+
+      <div class="compare-tabs" role="tablist" data-tabs>
+        <button role="tab" aria-selected="true" data-panel="cv-bug">1. CV Gaussian Optics Refactor</button>
+        <button role="tab" aria-selected="false" data-panel="qec-bug">2. Stabilizer QEC Decoder Patch</button>
+      </div>
+
+      <!-- PANEL 1: CV OPTICS -->
+      <div class="compare-grid" data-tab-panel="cv-bug">
+        <div class="compare-col old">
+          <div class="compare-col-head">
+            <strong>Previous Solution: Hand-written pytest</strong>
+            <span class="badge fail">False Pass (Bug Shipped)</span>
+          </div>
+          <pre class="code-block"><span class="c-dim"># test_gaussian.py — tests against the library's own helper</span>
+def test_two_mode_squeezer():
+    V = sim.two_mode_squeezed_vacuum(r=0.8)
+    assert V.shape == (4, 4)
+    assert np.allclose(V, V.T)
+    <span class="c-amber"># Bug: sim switched from ℏ=2 to ℏ=1 internally,
+    # and log_negativity returned nats instead of ebits!</span>
+    en = sim.log_negativity(V)
+    assert en &gt; 0  <span class="c-dim"># passes even though 1.44x wrong</span>
+
+<span class="c-dim">$ pytest test_gaussian.py</span>
+<span class="c-teal">1 passed in 0.04s</span>  <span class="c-red">← SILENT REGRESSION MERGED</span></pre>
+          <div class="compare-foot">
+            <strong>What went wrong:</strong> Only checked shape, symmetry, and sign on one hardcoded fixture.
+            Never tested randomized <code>ℏ ∈ {1,2}</code>, <code>xp/xxpp</code> orderings, or an independent symplectic oracle.
+          </div>
+        </div>
+
+        <div class="compare-col new">
+          <div class="compare-col-head">
+            <strong>With QVerif: <code>qverif-ci</code> Physical-Oracle Gate</strong>
+            <span class="badge pass">Caught in 0.41 ms</span>
+          </div>
+          <pre class="code-block"><span class="c-dim"># GitHub Actions step — zero shared math with target</span>
+$ qverif-ci --solver my_lab.sim:solve --cases 25 \
+    --junit reports/qverif.xml --markdown reports/pr.md
+
+<span class="c-dim">Checking 25 seeded circuits (ℏ∈{1,2}, xp/xxpp)...</span>
+  [PASS] physicality_gate (V + i(ℏ/2)Ω ⪰ 0)
+  <span class="c-red">[FAIL]</span> case #03 (ℏ=2, xxpp):
+         bipartite_log_negativity = 0.6540 (expected 0.9434 ebits)
+         root_cause: nats-vs-ebits (factor 1/ln 2)
+  <span class="c-red">[FAIL]</span> case #07 (ℏ=1, xp):
+         min_symplectic_eigenvalue = 1.0472 (expected 0.5236)
+
+<span class="c-red">GATE FAILED: 1/25 passed · p99 = 0.41 ms · PR BLOCKED</span></pre>
+          <div class="compare-foot">
+            <strong>Value delivered:</strong> Independent oracle blocks the PR in milliseconds, pinpoints the exact
+            convention mismatch, and posts a JUnit + Markdown report directly on the pull request.
+          </div>
+        </div>
+      </div>
+
+      <!-- PANEL 2: QEC DECODER -->
+      <div class="compare-grid" data-tab-panel="qec-bug" style="display:none;">
+        <div class="compare-col old">
+          <div class="compare-col-head">
+            <strong>Previous Solution: Exact-String Recovery Check</strong>
+            <span class="badge fail">Brittle / Misleading</span>
+          </div>
+          <pre class="code-block"><span class="c-dim"># test_decoder.py — compares against one hardcoded Pauli string</span>
+def test_shor_9_1_3_decode():
+    rec = decoder.recover(syndrome="10010000")
+    <span class="c-amber"># On degenerate [[9,1,3]] Shor code, Z0 and Z1 are
+    # physically equivalent (differ by stabilizer Z0·Z1).</span>
+    assert rec == "ZIIIIIIII"  <span class="c-red"># FAILS on valid "IZIIIIIII"!</span>
+
+<span class="c-dim"># Meanwhile, a decoder that introduces a silent logical X</span>
+<span class="c-dim"># while clearing the syndrome passes a syndrome-only check.</span></pre>
+          <div class="compare-foot">
+            <strong>What went wrong:</strong> String equality rejects physically identical degenerate recoveries, while
+            syndrome-only checks miss silent logical errors.
+          </div>
+        </div>
+
+        <div class="compare-col new">
+          <div class="compare-col-head">
+            <strong>With QVerif: Exact F₂ Algebraic Equivalence Grader</strong>
+            <span class="badge pass">0.090 ms p99</span>
+          </div>
+          <pre class="code-block"><span class="c-dim"># QVerif Stabilizer QEC Oracle (Clifford-scrambled codes)</span>
+1. Checks syndrome match over F₂ symplectic inner product
+2. Accepts ANY minimum-weight recovery R' such that
+   (R' · R_ref) ∈ Stabilizer Group  <span class="c-teal">← Degeneracy-aware!</span>
+3. Independently verifies residual logical Pauli effect
+   (I / X / Y / Z) via anticommutation with (X̄, Z̄)
+
+<span class="c-teal">[PASS] "IZIIIIIII" accepted (stabilizer-equivalent to Z0)</span>
+<span class="c-red">[FAIL] "XXIIIIIII" rejected (syndrome=0, but logical X error!)</span></pre>
+          <div class="compare-foot">
+            <strong>Value delivered:</strong> Zero false failures on degenerate codes like <code>[[9,1,3]]</code>,
+            and zero missed logical errors—verified in 0.090 ms p99 against exact <code>2ⁿ×2ⁿ</code> Pauli matrices.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FEATURE MATRIX -->
+    <section class="sec">
+      <div class="sec-head">
+        <span class="tag">Comparison Matrix</span>
+        <h2>How QVerif compares to existing lab workflows</h2>
+      </div>
+      <div class="matrix-wrap">
+        <table class="matrix">
+          <thead>
+            <tr>
+              <th>Dimension</th>
+              <th>Standard pytest / Unit Tests</th>
+              <th>Manual Physicist PR Review</th>
+              <th class="qv-col">QVerif (Public Beta)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Independence</strong></td>
+              <td>Often imports the simulator’s own math helpers</td>
+              <td>Independent, but slow and error-prone under fatigue</td>
+              <td class="qv-col">Zero shared imports; independent numerical &amp; algebraic oracles</td>
+            </tr>
+            <tr>
+              <td><strong>Convention Coverage</strong></td>
+              <td>Usually hardcoded to 1 convention (e.g., <code>ℏ=2</code>)</td>
+              <td>Easy to miss silent <code>xp/xxpp</code> or sign flips</td>
+              <td class="qv-col">Randomized <code>ℏ ∈ {1,2}</code>, quadrature orderings, and Clifford-scrambled bases</td>
+            </tr>
+            <tr>
+              <td><strong>Physical Equivalence</strong></td>
+              <td>Brittle exact array / string equality</td>
+              <td>Physicist can judge, but doesn’t scale to CI</td>
+              <td class="qv-col">Accepts equivalent physical solutions (e.g., degenerate QEC recoveries, Lindblad manifolds)</td>
+            </tr>
+            <tr>
+              <td><strong>Speed &amp; CI Integration</strong></td>
+              <td>Fast, but shallow</td>
+              <td>Hours to days per PR</td>
+              <td class="qv-col"><code>0.05 – 0.80 ms</code> p99 warm grading; native JUnit XML + PR Markdown</td>
+            </tr>
+            <tr>
+              <td><strong>Blinded Proof Before Buying</strong></td>
+              <td>N/A</td>
+              <td>N/A</td>
+              <td class="qv-col">Send us 1 blinded historical defect + 1 known-good build; we prove separation in CI</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- OTHER SOLUTIONS STRIP -->
+    <section class="sec subtle">
+      <div class="sec-head" style="margin-bottom:18px;">
+        <span class="tag">Explore QVerif For</span>
+      </div>
+      <div class="sol-strip">
+        <a class="sol-link-card current" href="quantum-labs.html">
+          <strong>Quantum Labs</strong>
+          <span>Physical-oracle CI for simulators, compilers &amp; decoders.</span>
+        </a>
+        <a class="sol-link-card" href="ai-labs.html">
+          <strong>AI Labs</strong>
+          <span>Sub-ms RLVR environments &amp; sealed hard-science evals.</span>
+        </a>
+        <a class="sol-link-card" href="researchers.html">
+          <strong>Quantum Researchers</strong>
+          <span>Public Core oracles &amp; reproducible model benchmarks.</span>
+        </a>
+        <a class="sol-link-card" href="enterprise.html">
+          <strong>Enterprise</strong>
+          <span>Air-gapped bundles, private salts &amp; audit governance.</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="sec">
+      <div class="cta-box">
+        <div>
+          <span class="tag">Public Beta · Free Trial</span>
+          <h2>Test QVerif on one of your real bugs.</h2>
+          <p>
+            QVerif is currently in Public Beta. Send us one blinded historical physics defect and a known-good
+            build—we’ll run an independent physical-oracle CI gate and return the full JUnit + Markdown proof at no cost.
+          </p>
+        </div>
+        <div class="hero-btns">
+          <a class="btn-primary" href="mailto:PHY2409025@xmu.edu.my?subject=QVerif%20Blinded%20CI%20Trial%20(Quantum%20Lab)">Request Free Beta Trial →</a>
+          <a class="btn-secondary" href="../reports.html">Inspect Live Reports</a>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <span>QVerif · Public Beta · Built for Quantum &amp; Scientific AI Teams</span>
+      <span><a href="../index.html">Overview</a> · <a href="../reports.html">Reports</a> · <a href="mailto:PHY2409025@xmu.edu.my">PHY2409025@xmu.edu.my</a></span>
+    </footer>
+  </main>
+
+  <script src="solutions.js"></script>
+</body>
+</html>
