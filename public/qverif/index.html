@@ -218,12 +218,89 @@
     }
     .swatch { display: inline-block; width: 11px; height: 11px; margin-right: 6px; vertical-align: -1px; }
 
-    .story-grid { display: grid; grid-template-columns: repeat(3, 1fr); border: 1px solid var(--line); }
-    .story-card { padding: clamp(22px, 2.8vw, 36px); transition: background .15s; }
-    .story-card:hover { background: var(--subtle); }
-    .story-card + .story-card { border-left: 1px solid var(--line); }
-    .story-card h3 { font-size: 21px; letter-spacing: -.035em; margin: 10px 0 10px; }
-    .story-card p { font-size: 15px; color: #3f3f46; margin: 0; }
+    /* Interactive Customer Solutions Switcher */
+    .sol-tabs {
+      display: grid; grid-template-columns: repeat(3, 1fr);
+      border: 1px solid var(--line); border-bottom: 0; background: var(--subtle);
+    }
+    .sol-tab {
+      appearance: none; background: transparent; border: 0;
+      border-right: 1px solid var(--line); border-bottom: 1px solid var(--line);
+      padding: 18px 22px; text-align: left; cursor: pointer;
+      transition: background .15s, color .15s;
+    }
+    .sol-tab:last-child { border-right: 0; }
+    .sol-tab:hover { background: #fff; }
+    .sol-tab .st-kicker {
+      display: block; font: 700 10.5px ui-monospace, monospace;
+      text-transform: uppercase; letter-spacing: .07em; color: var(--muted); margin-bottom: 4px;
+    }
+    .sol-tab .st-title {
+      display: block; font: 800 16px/1.2 'Inter', system-ui, sans-serif;
+      letter-spacing: -.025em; color: var(--dark);
+    }
+    .sol-tab .st-sub {
+      display: block; font-size: 12.5px; color: var(--muted); margin-top: 3px;
+    }
+    .sol-tab[aria-selected="true"] {
+      background: var(--dark); border-bottom-color: var(--dark);
+    }
+    .sol-tab[aria-selected="true"] .st-kicker { color: #2dd4bf; }
+    .sol-tab[aria-selected="true"] .st-title { color: #fff; }
+    .sol-tab[aria-selected="true"] .st-sub { color: #a1a1aa; }
+
+    .sol-body {
+      display: grid; grid-template-columns: 1fr 1.12fr;
+      border: 1px solid var(--line); border-top: 0; background: #fff;
+    }
+    .sol-info { padding: clamp(22px, 2.8vw, 38px); }
+    .sol-info h3 { font-size: 23px; letter-spacing: -.035em; margin: 6px 0 10px; font-weight: 800; }
+    .sol-info .sol-lead { font-size: 15px; color: #3f3f46; margin: 0 0 18px; }
+    .sol-list { list-style: none; padding: 0; margin: 0 0 20px; display: grid; gap: 11px; }
+    .sol-list li {
+      font-size: 14px; color: #27272a; padding-left: 16px; position: relative; line-height: 1.48;
+    }
+    .sol-list li::before {
+      content: ""; position: absolute; left: 0; top: 8px;
+      width: 6px; height: 6px; background: var(--teal);
+    }
+    .sol-list strong { color: var(--dark); }
+    .sol-outcome {
+      padding: 13px 15px; border: 1px solid #ccfbf1; background: #f0fdfa;
+      font: 600 12.5px/1.45 ui-monospace, monospace; color: #115e59;
+    }
+
+    .sol-code {
+      background: #0b0d10; color: #f4f4f5; padding: clamp(20px, 2.4vw, 30px);
+      border-left: 1px solid var(--line); display: flex; flex-direction: column;
+    }
+    .code-bar {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 8px; flex-wrap: wrap; margin-bottom: 12px;
+      border-bottom: 1px solid rgba(255,255,255,0.12); padding-bottom: 10px;
+    }
+    .code-pills { display: flex; gap: 6px; flex-wrap: wrap; }
+    .code-pill {
+      background: rgba(255,255,255,0.05); color: #a1a1aa;
+      border: 1px solid rgba(255,255,255,0.14); padding: 5px 10px;
+      font: 700 11px ui-monospace, monospace; cursor: pointer;
+    }
+    .code-pill.active { background: #fff; color: #09090b; border-color: #fff; }
+    .copy-btn {
+      background: transparent; color: #2dd4bf; border: 1px solid rgba(45,212,191,0.4);
+      padding: 5px 10px; font: 700 10.5px ui-monospace, monospace; cursor: pointer;
+      text-transform: uppercase; letter-spacing: .06em;
+    }
+    .copy-btn:hover { background: rgba(45,212,191,0.14); }
+    .sol-pre {
+      margin: 0; flex: 1; overflow-x: auto;
+      font: 12.5px/1.6 ui-monospace, SFMono-Regular, Menlo, monospace;
+      color: #e4e4e7; white-space: pre;
+    }
+    .sol-footnote {
+      margin-top: 12px; padding-top: 10px; border-top: 1px solid rgba(255,255,255,0.10);
+      font: 11px/1.4 ui-monospace, monospace; color: #a1a1aa;
+    }
 
     .cta-strip {
       margin: 44px 0 56px; border: 2px solid var(--dark);
@@ -241,9 +318,10 @@
     }
 
     @media (max-width: 960px) {
-      .hero, .viz-grid, .story-grid { grid-template-columns: 1fr; }
+      .hero, .viz-grid, .sol-tabs, .sol-body { grid-template-columns: 1fr; }
       .hero-left { border-right: 0; border-bottom: 1px solid var(--line); }
-      .viz-panel + .viz-panel, .story-card + .story-card { border-left: 0; border-top: 1px solid var(--line); }
+      .viz-panel + .viz-panel, .sol-code { border-left: 0; border-top: 1px solid var(--line); }
+      .sol-tab { border-right: 0; }
       .kpi-strip { grid-template-columns: repeat(2, 1fr); }
       .kpi-cell { border-bottom: 1px solid var(--line); }
     }
@@ -258,7 +336,7 @@
       <a class="logo" href="index.html"><i class="mark"></i>QVerif</a>
       <nav aria-label="Main navigation">
         <a href="#evidence">Why Models Fail</a>
-        <a href="#how">How It Works</a>
+        <a href="#solutions">Solutions</a>
         <a href="reports.html">Reports</a>
         <a href="mailto:PHY2409025@xmu.edu.my?subject=QVerif%20Inquiry" class="nav-cta">Contact ↗</a>
       </nav>
@@ -362,42 +440,46 @@
       </div>
     </section>
 
-    <!-- INVESTOR NARRATIVE -->
-    <div class="sec-head" id="how">
+    <!-- INTERACTIVE CUSTOMER SOLUTIONS & DELIVERABLES -->
+    <div class="sec-head" id="solutions">
       <div>
-        <span class="tag">Market &amp; Product</span>
-        <h2>Why AI labs &amp; hardware teams need QVerif</h2>
+        <span class="tag">What You Receive &amp; How It Plugs In</span>
+        <h2>Built for AI labs, quantum teams &amp; investors</h2>
       </div>
       <p>
-        Training reliable AI scientists requires thousands of fast, uncontaminated environments where
-        the laws of physics act as an unforgiving, automatic judge.
+        Select your team below to see the exact artifacts delivered on Day 1 and how QVerif runs inside your stack.
       </p>
     </div>
 
-    <section class="story-grid">
-      <div class="story-card">
-        <span class="tag">01 · The Bottleneck</span>
-        <h3>RL training is starved for hard science</h3>
-        <p>
-          AI labs spend tens of millions on reinforcement learning, where models improve via instant
-          pass/fail feedback. Software has unit tests; physics and quantum research have almost none.
-        </p>
+    <section aria-label="Customer solutions switcher">
+      <div class="sol-tabs" role="tablist" id="solTabs">
+        <button class="sol-tab" role="tab" aria-selected="true" data-track="ai">
+          <span class="st-kicker">01 // AI Post-Training &amp; Eval Labs</span>
+          <span class="st-title">Private RLVR Gyms &amp; Evals</span>
+          <span class="st-sub">TRL · VeRL · Prime Intellect · Inspect AI</span>
+        </button>
+        <button class="sol-tab" role="tab" aria-selected="false" data-track="ci">
+          <span class="st-kicker">02 // Quantum &amp; Scientific Software</span>
+          <span class="st-title">Physical-Oracle CI Gate</span>
+          <span class="st-sub">GitHub Actions · JUnit · PR Safety Checks</span>
+        </button>
+        <button class="sol-tab" role="tab" aria-selected="false" data-track="inv">
+          <span class="st-kicker">03 // Investors &amp; Technical Advisors</span>
+          <span class="st-title">Defensible Moat &amp; Delivery</span>
+          <span class="st-sub">Why a quick script can't replace QVerif</span>
+        </button>
       </div>
-      <div class="story-card">
-        <span class="tag">02 · Our Solution</span>
-        <h3>Sealed gyms &amp; instant physical oracles</h3>
-        <p>
-          We build multi-turn quantum &amp; physics lab simulators with sub-millisecond verifiers —
-          never leaked online, refreshed quarterly, and immune to reward hacking.
-        </p>
-      </div>
-      <div class="story-card">
-        <span class="tag">03 · Two Commercial Tracks</span>
-        <h3>Training gyms &amp; code-safety audits</h3>
-        <p>
-          <strong>AI post-training teams</strong> license private physics gyms to train stronger STEM models.
-          <strong>Quantum &amp; photonics teams</strong> plug our physics checks into CI to catch bugs in AI-written code.
-        </p>
+
+      <div class="sol-body">
+        <div class="sol-info" id="solInfo"></div>
+        <div class="sol-code">
+          <div class="code-bar">
+            <div class="code-pills" id="solCodePills"></div>
+            <button class="copy-btn" id="copyCodeBtn">Copy</button>
+          </div>
+          <pre class="sol-pre" id="solPre"></pre>
+          <div class="sol-footnote" id="solFoot"></div>
+        </div>
       </div>
     </section>
 
@@ -781,6 +863,208 @@
       }
       drawTierChart();
       window.addEventListener('resize', drawTierChart);
+
+      // ===== INTERACTIVE CUSTOMER SOLUTIONS SWITCHER =====
+      const solutions = {
+        ai: {
+          kicker: 'Track A · AI Post-Training, RLVR & Eval Teams',
+          title: 'Drop-in physics RL gyms that never leak online',
+          lead: 'Stop training scientific models on memorized textbook datasets. Plug sub-millisecond, hidden-parameter quantum labs straight into your GRPO / PPO / eval loop.',
+          bullets: [
+            '<strong>Private Licensed Wheels + Dockerfile:</strong> Offline-installable <code>qverif</code> + sealed mechanisms (<code>QuantumWalk</code>, <code>LindbladSymmetry</code>, <code>WeylWigner</code>) with pre-configured <code>bwrap</code> sandbox.',
+            '<strong>Per-Buyer Cryptographic Salt:</strong> Every customer gets a unique seed-to-instance mapping — zero cross-lab contamination and separate train / dev / sealed eval splits.',
+            '<strong>Measured Calibration Report:</strong> Pass@1 &amp; pass@k curves with and without Python tools, plus automated failure taxonomy before you spend GPU hours.',
+          ],
+          outcome: 'OUTCOME // Non-zero learnable RLVR signal (17%–50% pass@1 even with Python) · 0.16 ms grading · 0/520 trivial passes',
+          tabs: [
+            {
+              label: 'Gymnasium RL',
+              foot: 'Works out-of-the-box with TRL, VeRL, SkyRL, and OpenRLHF — zero heavy dependencies.',
+              code: `from qverif.adapters import GymQuantumEnv
+
+env = GymQuantumEnv("adaptive-gaussian", tier="medium")
+obs, info = env.reset(seed=50_001)
+
+# Inside your rollout loop: feed obs to policy, pass JSON action back
+obs, reward, done, trunc, info = env.step(model_json_action)
+# reward in {0.0, 1.0} (binary verified), info["fidelity"] for diagnostics`,
+            },
+            {
+              label: 'Prime Intellect',
+              foot: 'Opaque UUID rows — raw seeds and physical oracles never enter model-visible datasets.',
+              code: `from qverif.adapters import load_environment
+
+bundle = load_environment(
+    "gaussian-circuit", split="eval", num_examples=128, salt="your-private-salt"
+)
+# Deterministic 0.1 ms rubric grading
+score = bundle.rubric(model_completion, bundle.dataset[0]["id"])`,
+            },
+            {
+              label: 'Inspect AI',
+              foot: 'Compatible with UK AISI inspect_ai evaluation pipelines and safety institutes.',
+              code: `from qverif.adapters import build_inspect_task
+
+# Returns native inspect_ai.Task with closed-over deterministic physics scorer
+task = build_inspect_task(num_examples=64, split="eval", salt="your-private-salt")`,
+            },
+            {
+              label: 'qverif-eval CLI',
+              foot: 'Evaluates any vLLM / OpenRouter / OpenAI checkpoint with kernel-isolated Python.',
+              code: `qverif-eval \\
+  --env adaptive-gaussian \\
+  --model your-checkpoint-v2 \\
+  --base-url http://your-vllm-cluster:8000/v1 \\
+  --tiers easy medium hard --modes no-tools python-tool \\
+  --seeds 50 --attempts 4 --workers 8`,
+            },
+          ],
+        },
+        ci: {
+          kicker: 'Track B · Quantum, Photonics & Scientific Software Teams',
+          title: 'Block unphysical AI-generated code before it merges',
+          lead: 'Coding agents write fluent NumPy & SciPy that passes normal unit tests while silently breaking Heisenberg bounds, dropping ℏ/2 factors, or mixing nats and ebits.',
+          bullets: [
+            '<strong><code>qverif-ci</code> CLI + GitHub Actions Workflow:</strong> One-command physical-invariant regression gate returning standard CI exit codes (<code>0</code>/<code>1</code>), JUnit XML, and Markdown PR summaries.',
+            '<strong>Custom Defect-History Oracles:</strong> During your paid pilot, we encode your team’s real historical physics bugs into independent symplectic, Lindblad, and Fock-space oracles.',
+            '<strong>Zero GPU Required:</strong> Runs 100+ randomized convention and ill-conditioned boundary tests in under 1 second on standard CPU runners.',
+          ],
+          outcome: 'OUTCOME // Catches dropped ℏ/2 scaling, nats-vs-ebits & unphysical states on every Pull Request in < 1s',
+          tabs: [
+            {
+              label: 'GitHub Actions',
+              foot: 'Included verbatim as ci/qverif-ci-workflow.yml in every customer delivery bundle.',
+              code: `- name: Run QVerif Physical-Oracle CI
+  run: |
+    qverif-ci \\
+      --solver my_optics_pkg.qverif_hook:run_solver \\
+      --cases 100 \\
+      --salt "\${{ secrets.QVERIF_SALT }}" \\
+      --junit qverif-ci.xml \\
+      --markdown qverif-summary.md`,
+            },
+            {
+              label: 'Solver Hook',
+              foot: 'Wrap your existing simulator in 8 lines — QVerif varies hbar in {1, 2} & xp/xxpp ordering.',
+              code: `# my_optics_pkg/qverif_hook.py
+def run_solver(task: dict) -> dict:
+    sim = simulate_circuit(
+        hbar=task["hbar"], ordering=task["ordering"],
+        r0=task["r0"], r1=task["r1"], tau_bs=task["tau_bs"],
+        eta0=task["eta0"], eta1=task["eta1"],
+    )
+    return {
+        "bipartite_log_negativity": sim.e_n_ebits,
+        "mode0_purity": sim.purity0,
+        "min_symplectic_eigenvalue": sim.min_nu,
+        "mode0_x_variance": sim.V[0, 0],
+        "v_01_entry": sim.V[0, 1],
+    }`,
+            },
+            {
+              label: 'Live CI Catch',
+              foot: 'Real output from `qverif-ci --demo-buggy --cases 24` catching classic coding-agent bugs.',
+              code: `$ qverif-ci --demo-buggy --cases 24
+[qverif-ci] FAIL — qverif:buggy_demo_solver: 1/25 (4.0%)
+  Failure breakdown: {
+    "unphysical_symplectic_eigenvalue": 12,
+    "tolerance_mismatch": 12
+  }
+# Exit code 1 -> Pull Request blocked automatically`,
+            },
+          ],
+        },
+        inv: {
+          kicker: 'For Investors & Technical Advisors',
+          title: 'Why a quick script cannot replace QVerif',
+          lead: 'Single-turn arithmetic quizzes are easy to copy and easy for a Python-enabled model to solve. QVerif’s moat lives in interactive physics, independent oracle craft, and clean sealing.',
+          bullets: [
+            '<strong>Difficulty Survives Python Tools:</strong> Our live 4-lab sweep proves frontier models score just 16.7%–50.0% on multi-turn CV tomography and 0%–33.3% on non-Gaussian Weyl–Wigner cats <em>with</em> sandboxed NumPy &amp; SciPy.',
+            '<strong>Machine-Precision Independent Oracles:</strong> Every verifier is cross-checked to <code>1.3e-15</code> against independent numerical methods (45-dim Fock Kraus operators, <code>scipy.linalg.expm</code>, Hermitian congruence).',
+            '<strong>Recurring Refresh Economics:</strong> Hard tasks age as models advance. Customers buy falsifiable paid pilots transitioning into quarterly mechanism refreshes and CI invariant retainers.',
+          ],
+          outcome: 'MOAT // Domain-native physics taste + 0-leak sealed inventory + SHA-256 verified enterprise delivery bundles',
+          tabs: [
+            {
+              label: 'Delivery Bundle',
+              foot: 'Generated automatically per customer with unique watermarked salt & SHA-256 checksums.',
+              code: `qverif-0.5.0-acme-labs-both-20261209.tar.gz
+├── wheels/
+│   ├── qverif-0.5.0-py3-none-any.whl          # Public core + adapters
+│   └── qverif_sealed-0.5.0-py3-none-any.whl   # Private licensed mechanisms
+├── ci/
+│   └── qverif-ci-workflow.yml                 # Drop-in GitHub Actions CI
+├── Dockerfile                                 # bwrap + 1-thread BLAS container
+├── customer_config.json                       # Unique watermarked buyer salt
+├── qa-certificate.md                          # Live latency & 0-hack QA report
+├── HANDOFF.md                                 # Copy-paste Day-1 quickstart
+└── manifest.sha256                            # Cryptographic integrity hashes`,
+            },
+            {
+              label: 'Pilot Bar',
+              foot: 'Zero hype — every paid pilot ships with a written falsification criterion agreed up front.',
+              code: `Track A (AI Labs / RLVR):
+  ✓ 0% constant-guess pass rate across all mechanisms
+  ✓ < 1 ms p99 deterministic verifier latency
+  ✓ 10–60% pass@k on buyer's model WITH Python tool access
+  ✓ Measurable transfer to held-out sealed mechanism
+
+Track B (Quantum / Photonics Software CI):
+  ✓ Blind detection of buyer's real historical physics defect
+  ✓ Zero false rejections on physically equivalent valid solvers
+  ✓ < 5s total PR gate runtime in GitHub Actions / GitLab CI`,
+            },
+          ],
+        },
+      };
+
+      const solTabs = [...document.querySelectorAll('#solTabs .sol-tab')];
+      const solInfo = document.getElementById('solInfo');
+      const solCodePills = document.getElementById('solCodePills');
+      const solPre = document.getElementById('solPre');
+      const solFoot = document.getElementById('solFoot');
+      const copyBtn = document.getElementById('copyCodeBtn');
+
+      let activeTrack = 'ai';
+      let activeSnippetIdx = 0;
+
+      function renderSnippet(idx) {
+        activeSnippetIdx = idx;
+        const t = solutions[activeTrack].tabs[idx];
+        [...solCodePills.children].forEach((b, i) => b.classList.toggle('active', i === idx));
+        solPre.textContent = t.code;
+        solFoot.textContent = t.foot;
+        copyBtn.textContent = 'Copy';
+      }
+
+      function renderTrack(trackKey) {
+        activeTrack = trackKey;
+        const s = solutions[trackKey];
+        solTabs.forEach(b => b.setAttribute('aria-selected', String(b.dataset.track === trackKey)));
+        solInfo.innerHTML = `
+          <span class="tag">${s.kicker}</span>
+          <h3>${s.title}</h3>
+          <p class="sol-lead">${s.lead}</p>
+          <ul class="sol-list">${s.bullets.map(b => `<li>${b}</li>`).join('')}</ul>
+          <div class="sol-outcome">${s.outcome}</div>
+        `;
+        solCodePills.innerHTML = s.tabs
+          .map((t, i) => `<button class="code-pill" data-i="${i}">${t.label}</button>`)
+          .join('');
+        [...solCodePills.children].forEach(b => { b.onclick = () => renderSnippet(Number(b.dataset.i)); });
+        renderSnippet(0);
+      }
+
+      solTabs.forEach(b => { b.onclick = () => renderTrack(b.dataset.track); });
+      copyBtn.onclick = () => {
+        if (navigator.clipboard) {
+          navigator.clipboard.writeText(solPre.textContent).then(() => {
+            copyBtn.textContent = 'Copied ✓';
+            setTimeout(() => { copyBtn.textContent = 'Copy'; }, 1400);
+          });
+        }
+      };
+      renderTrack('ai');
     })();
   </script>
 </body>
