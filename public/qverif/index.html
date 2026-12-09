@@ -145,12 +145,12 @@
     }
 
     .preset-pills {
-      display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-top: 10px;
+      display: grid; grid-template-columns: repeat(5, 1fr); gap: 5px; margin-top: 10px;
     }
     .preset-pills button {
       background: rgba(255,255,255,0.04); color: #d4d4d8;
       border: 1px solid rgba(255,255,255,0.14);
-      padding: 8px 8px; font-size: 11px; text-align: left;
+      padding: 8px 6px; font-size: 10.5px; text-align: center;
       transition: all .15s;
     }
     .preset-pills button:hover { border-color: rgba(255,255,255,0.45); color: #fff; }
@@ -294,10 +294,11 @@
         </div>
 
         <div class="preset-pills" id="pills3d">
-          <button>1. Impossible State</button>
-          <button>2. GPT-6.2 Sol Bug</button>
-          <button>3. Blind Probing</button>
-          <button>4. Adaptive QVerif</button>
+          <button>1. Impossible</button>
+          <button>2. ℏ=1 Bug</button>
+          <button>3. Blind Lab</button>
+          <button>4. Adaptive</button>
+          <button>5. Cat Fringes</button>
         </div>
 
         <div class="stage-caption" id="cap3d"></div>
@@ -307,24 +308,24 @@
     <!-- INVESTOR NUMBERS STRIP -->
     <section class="kpi-strip" aria-label="Headline statistics">
       <div class="kpi-cell">
-        <span class="tag">Frontier Convention Test</span>
+        <span class="tag">Convention Trap Test</span>
         <div class="kpi-num red" id="kpi-models">0 / 6</div>
-        <p class="kpi-desc">Passes across GPT-6.2 Sol &amp; DeepSeek V4.1 Flash — both made the exact same unit &amp; quantum-bound errors.</p>
+        <p class="kpi-desc">Passes across GPT-6.2 Sol &amp; DeepSeek V4.1 Flash — both dropped ℏ/2 scaling and used nats instead of ebits.</p>
       </div>
       <div class="kpi-cell">
-        <span class="tag">Live Test With Python</span>
-        <div class="kpi-num" id="kpi-llama">33%</div>
-        <p class="kpi-desc">Pass rate for Llama 4 Maverick on our adaptive lab simulator, even with full Python &amp; SciPy access.</p>
+        <span class="tag">Live Frontier + Python</span>
+        <div class="kpi-num" id="kpi-live">—</div>
+        <p class="kpi-desc" id="kpi-live-desc">Aggregate pass rate across real 2026 frontier models on our adaptive lab simulator with sandboxed Python.</p>
       </div>
       <div class="kpi-cell">
         <span class="tag">Verification Speed</span>
         <div class="kpi-num teal" id="kpi-speed">0.16 ms</div>
-        <p class="kpi-desc">Automated grading latency — 600× faster than RL training budgets require.</p>
+        <p class="kpi-desc">Automated grading latency across 5 physics environments — 600× faster than RL training budgets.</p>
       </div>
       <div class="kpi-cell">
         <span class="tag">Anti-Cheating Audit</span>
-        <div class="kpi-num teal" id="kpi-cheat">0 / 480</div>
-        <p class="kpi-desc">Shortcuts, lucky guesses, or impossible answers that slipped past our verifiers.</p>
+        <div class="kpi-num teal" id="kpi-cheat">0 / 520</div>
+        <p class="kpi-desc">Shortcuts, constant guesses, or unphysical answers that slipped past our deterministic verifiers.</p>
       </div>
     </section>
 
@@ -356,7 +357,7 @@
         <div class="chart-legend">
           <span><i class="swatch" style="background:#0f766e;"></i>Adaptive strategy</span>
           <span><i class="swatch" style="background:#d9381e;"></i>Naive uniform probing</span>
-          <span><i class="swatch" style="background:#09090b;"></i>Llama 4 Maverick + Python (med)</span>
+          <span><i class="swatch" style="background:#09090b;"></i>Live 2026 frontier models + Python (med)</span>
         </div>
       </div>
     </section>
@@ -429,7 +430,19 @@
 
       const replay = data.replay;
       const tomo = data.environments.find(e => e.id === 'adaptive-gaussian-tomography');
-      const liveLlama = (data.live_openrouter_runs || []).find(r => r.model.includes('llama-4-maverick'));
+      const liveRuns = (data.live_openrouter_runs || []);
+      const liveTomoRuns = liveRuns
+        .filter(r => (r.env === 'adaptive-gaussian' || !r.env) && r.tier === 'medium' && r.total >= 3)
+        .sort((a, b) => b.pass_pct - a.pass_pct);
+
+      const prettyModel = id => id
+        .replace(/^anthropic\//, '')
+        .replace(/^openai\//, '')
+        .replace(/^google\//, '')
+        .replace(/^deepseek\//, '')
+        .replace(/^meta-llama\//, '')
+        .replace(/-/g, ' ')
+        .replace(/\b\w/g, c => c.toUpperCase());
 
       // KPIs
       if (data.recorded_autopsy && data.recorded_autopsy.models) {
@@ -437,7 +450,14 @@
         const n = data.recorded_autopsy.models.reduce((s, m) => s + m.total, 0);
         document.getElementById('kpi-models').textContent = `${p} / ${n}`;
       }
-      if (liveLlama) document.getElementById('kpi-llama').textContent = `${Math.round(liveLlama.pass_pct)}%`;
+      if (liveTomoRuns.length) {
+        const lp = liveTomoRuns.reduce((s, r) => s + r.passed, 0);
+        const lt = liveTomoRuns.reduce((s, r) => s + r.total, 0);
+        const pct = Math.round((100 * lp) / Math.max(lt, 1));
+        document.getElementById('kpi-live').textContent = `${pct}%`;
+        document.getElementById('kpi-live-desc').textContent =
+          `${lp}/${lt} episodes passed across ${liveTomoRuns.length} live frontier models with sandboxed Python & SciPy.`;
+      }
       document.getElementById('kpi-speed').textContent = `${tomo.grader_latency.p99_ms.toFixed(2)} ms`;
       const cgP = data.environments.reduce((s, e) => s + e.constant_guess.passed, 0);
       const cgT = data.environments.reduce((s, e) => s + e.constant_guess.total, 0);
@@ -454,36 +474,43 @@
       const scenarios = [
         {
           // 1. Impossible squeezed spike below Heisenberg limit
-          sx: 0.28, sy: 1.95, rot: 0.15, amp: 1.65, shiftX: 0.0, shiftY: 0.0,
+          sx: 0.28, sy: 1.95, rot: 0.15, amp: 1.65, shiftX: 0.0, shiftY: 0.0, catMix: 0.0,
           color: [255, 84, 58], ghost: false, pass: false,
           hud: 'det(V) = 0.20 < 0.25 (Heisenberg Floor)',
           caption: '<strong>Impossible Quantum State:</strong> AI squeezed a state narrower than quantum mechanics permits. Caught and rejected in 0.16 ms.',
         },
         {
-          // 2. GPT-6.2 Sol hbar=1 convention collapse (twin peak / collapsed width)
-          sx: 0.55, sy: 0.62, rot: -0.45, amp: 1.35, shiftX: -0.65, shiftY: 0.35,
+          // 2. GPT-6.2 Sol hbar=1 convention collapse
+          sx: 0.55, sy: 0.62, rot: -0.45, amp: 1.35, shiftX: -0.65, shiftY: 0.35, catMix: 0.0,
           color: [255, 102, 72], ghost: true, pass: false,
           hud: 'GPT-6.2 Sol: ν = 0.6999 < 1.0  |  True: 1.3988',
-          caption: '<strong>GPT-6.2 Sol ℏ=1 Bug:</strong> Dropped the ℏ/2 normalization, shrinking the state into an unphysical zone (ν < 1).',
+          caption: '<strong>ℏ=1 Convention Bug:</strong> Dropped the ℏ/2 normalization, shrinking the state into an unphysical zone (ν < 1).',
         },
         {
           // 3. Blind uniform probing (drifted, broad, misaligned)
-          sx: 1.55, sy: 0.72, rot: 0.55, amp: 0.92, shiftX: 0.42, shiftY: -0.25,
+          sx: 1.55, sy: 0.72, rot: 0.55, amp: 0.92, shiftX: 0.42, shiftY: -0.25, catMix: 0.0,
           color: [245, 158, 11], ghost: true, pass: false,
           hud: 'Blind Uniform (240 shots) · Fidelity = 0.9102 < 0.93',
           caption: '<strong>Blind Lab Probing:</strong> Equal shots across fixed angles miss the narrow squeezed ridge and fail the 93% accuracy bar.',
         },
         {
           // 4. Adaptive QVerif locked onto squeezed ridge
-          sx: 1.62, sy: 0.44, rot: -0.14, amp: 1.38, shiftX: 0.0, shiftY: 0.0,
+          sx: 1.62, sy: 0.44, rot: -0.14, amp: 1.38, shiftX: 0.0, shiftY: 0.0, catMix: 0.0,
           color: [45, 212, 191], ghost: true, pass: true,
           hud: 'Adaptive QVerif (240 shots) · Fidelity = 0.9676 ≥ 0.93',
           caption: '<strong>Adaptive Strategy:</strong> Detects the squeezed angle on turn 3 and focuses remaining shots there — locking cleanly onto truth.',
         },
+        {
+          // 5. Sealed Non-Gaussian Lossy Cat State with true negative Wigner interference fringes!
+          sx: 0.78, sy: 0.78, rot: 0.0, amp: 1.15, shiftX: 0.0, shiftY: 0.0, catMix: 1.0,
+          color: [45, 212, 191], ghost: false, pass: true,
+          hud: 'Weyl–Wigner Cat (Sealed) · W(x_p, p_p) < 0 · Fock Err 1.3e-15',
+          caption: '<strong>Non-Gaussian Cat Fringes:</strong> True quantum interference dips below zero (indigo troughs). Verified analytically in 0.05 ms.',
+        },
       ];
 
-      let targetIdx = 3; // Open on the gorgeous adaptive 3D squeezed state, or toggle freely
-      let cur = { ...scenarios[0] };
+      let targetIdx = 4;
+      let cur = { ...scenarios[4] };
       let yaw = -0.58, pitch = 0.62, dragging = false, lastX = 0, lastY = 0, autoSpin = true;
 
       function selectScenario(i) {
@@ -496,7 +523,7 @@
         stamp.className = 'stage-stamp' + (sc.pass ? ' pass' : '');
       }
       pills.forEach((b, i) => { b.onclick = () => selectScenario(i); });
-      selectScenario(0);
+      selectScenario(4);
 
       canvas3d.addEventListener('pointerdown', e => {
         dragging = true; autoSpin = false; lastX = e.clientX; lastY = e.clientY;
@@ -521,7 +548,7 @@
         const dist = 6.2;
         const fov = Math.min(w, h) * 1.15;
         const scale = fov / (dist + py);
-        return { x: w * 0.5 + rx * scale, y: h * 0.60 - pz * scale, depth: py };
+        return { x: w * 0.5 + rx * scale, y: h * 0.58 - pz * scale, depth: py };
       }
 
       function wignerZ(x, y, s) {
@@ -529,7 +556,14 @@
         const cr = Math.cos(s.rot), sr = Math.sin(s.rot);
         const u = dx * cr + dy * sr;
         const v = -dx * sr + dy * cr;
-        return s.amp * Math.exp(-0.5 * ((u * u) / (s.sx * s.sx) + (v * v) / (s.sy * s.sy)));
+        const gauss = s.amp * Math.exp(-0.5 * ((u * u) / (s.sx * s.sx) + (v * v) / (s.sy * s.sy)));
+        if (s.catMix <= 0.002) return gauss;
+        const x0 = 1.25;
+        const lobe1 = Math.exp(-((x - x0) * (x - x0) + y * y) / 0.52);
+        const lobe2 = Math.exp(-((x + x0) * (x + x0) + y * y) / 0.52);
+        const fringe = 1.48 * Math.exp(-(x * x + y * y) / 0.62) * Math.cos(3.9 * y);
+        const cat = 0.76 * (lobe1 + lobe2 + fringe);
+        return gauss * (1.0 - s.catMix) + cat * s.catMix;
       }
 
       let tClock = 0;
@@ -537,7 +571,6 @@
         tClock += 0.014;
         if (autoSpin) yaw += 0.0038;
 
-        // Smooth morph interpolation toward active scenario
         const tgt = scenarios[targetIdx];
         const lerp = (a, b, k) => a + (b - a) * k;
         cur.sx = lerp(cur.sx, tgt.sx, 0.09);
@@ -546,6 +579,7 @@
         cur.amp = lerp(cur.amp, tgt.amp, 0.09);
         cur.shiftX = lerp(cur.shiftX, tgt.shiftX, 0.09);
         cur.shiftY = lerp(cur.shiftY, tgt.shiftY, 0.09);
+        cur.catMix = lerp(cur.catMix, tgt.catMix, 0.09);
         cur.color = cur.color.map((c, k) => lerp(c, tgt.color[k], 0.1));
 
         const w = canvas3d.clientWidth, h = canvas3d.clientHeight, dpr = window.devicePixelRatio || 1;
@@ -567,7 +601,7 @@
           ctx3d.beginPath(); ctx3d.moveTo(c.x, c.y); ctx3d.lineTo(d.x, d.y); ctx3d.stroke();
         }
 
-        // 2. Heisenberg Uncertainty Reference Ring (radius = 1.0 in phase space)
+        // 2. Heisenberg Uncertainty Reference Ring
         ctx3d.strokeStyle = 'rgba(255,255,255,0.28)';
         ctx3d.setLineDash([4, 4]);
         ctx3d.beginPath();
@@ -579,7 +613,7 @@
         ctx3d.stroke();
         ctx3d.setLineDash([]);
 
-        // 3. Sweeping Homodyne Laser Measurement Plane (subtle modern motion)
+        // 3. Sweeping Homodyne Laser Measurement Plane
         const sliceAng = targetIdx === 3 ? -0.14 : (tClock * 0.65);
         const slA = project3d(-2.2 * Math.cos(sliceAng), -2.2 * Math.sin(sliceAng), 0, w, h);
         const slB = project3d(2.2 * Math.cos(sliceAng), 2.2 * Math.sin(sliceAng), 0, w, h);
@@ -587,8 +621,8 @@
         ctx3d.lineWidth = 1.6;
         ctx3d.beginPath(); ctx3d.moveTo(slA.x, slA.y); ctx3d.lineTo(slB.x, slB.y); ctx3d.stroke();
 
-        // 4. Depth-Sorted 3D Wigner Surface Mesh
-        const N = 22;
+        // 4. Depth-Sorted 3D Wigner Surface Mesh (supports negative Wigner fringes!)
+        const N = 26;
         const span = 2.3;
         const pts = [];
         for (let i = 0; i <= N; i++) {
@@ -615,22 +649,26 @@
 
         const [cr, cg, cb] = cur.color.map(Math.round);
         for (const q of quads) {
-          const intensity = Math.min(1, q.zAvg / 1.45);
-          const alpha = 0.08 + intensity * 0.72;
+          const isNeg = q.zAvg < -0.025;
+          const intensity = Math.min(1, Math.abs(q.zAvg) / 1.25);
+          const alpha = 0.08 + intensity * 0.78;
+          const r = isNeg ? 129 : cr;
+          const g = isNeg ? 140 : cg;
+          const b = isNeg ? 248 : cb;
           ctx3d.beginPath();
           ctx3d.moveTo(q.p00.x, q.p00.y);
           ctx3d.lineTo(q.p10.x, q.p10.y);
           ctx3d.lineTo(q.p11.x, q.p11.y);
           ctx3d.lineTo(q.p01.x, q.p01.y);
           ctx3d.closePath();
-          ctx3d.fillStyle = `rgba(${cr}, ${cg}, ${cb}, ${alpha.toFixed(3)})`;
+          ctx3d.fillStyle = `rgba(${r}, ${g}, ${b}, ${alpha.toFixed(3)})`;
           ctx3d.fill();
-          ctx3d.strokeStyle = `rgba(${Math.min(255, cr + 45)}, ${Math.min(255, cg + 45)}, ${Math.min(255, cb + 45)}, ${(0.12 + intensity * 0.45).toFixed(3)})`;
-          ctx3d.lineWidth = 0.7;
+          ctx3d.strokeStyle = `rgba(${Math.min(255, r + 45)}, ${Math.min(255, g + 45)}, ${Math.min(255, b + 45)}, ${(0.14 + intensity * 0.45).toFixed(3)})`;
+          ctx3d.lineWidth = 0.65;
           ctx3d.stroke();
         }
 
-        // 5. Ghosted True Target Peak Contour (when comparing estimate vs truth)
+        // 5. Ghosted True Target Peak Contour
         if (tgt.ghost) {
           const refSc = scenarios[3];
           ctx3d.strokeStyle = 'rgba(255,255,255,0.55)';
@@ -653,12 +691,25 @@
       }
       requestAnimationFrame(animate3d);
 
-      // ===== CHART 01: MODEL FAILURE COMPARISON =====
+      // ===== CHART 01: LIVE MULTI-MODEL LEADERBOARD =====
       const med = tomo.tiers.find(t => t.tier === 'medium');
+      const liveBarRows = liveTomoRuns.map(r => {
+        const topFail = Object.entries(r.failure_categories || {})
+          .filter(([k]) => k !== 'passed')
+          .sort((a, b) => b[1] - a[1])[0];
+        const failTxt = topFail ? `top failure: ${topFail[0].replace(/_/g, ' ')} (${topFail[1]})` : 'all passed';
+        return {
+          name: prettyModel(r.model),
+          sub: `live OpenRouter + Python · ${r.passed}/${r.total} seeds`,
+          pct: r.pass_pct,
+          color: r.pass_pct >= 45 ? '#1d4ed8' : (r.pass_pct > 0 ? '#09090b' : '#d9381e'),
+          note: `Mean F=${r.mean_fidelity.toFixed(3)} · avg ${r.mean_python_calls.toFixed(1)} Python calls · ${failTxt}`,
+        };
+      });
+
       const barData = [
-        { name: 'GPT-6.2 Sol', sub: 'no-tools · 3 seeds', pct: 0.0, color: '#d9381e', note: '0/3 passed — returned natural log (nats) instead of ebits & impossible ν < 1' },
-        { name: 'DeepSeek V4.1 Flash', sub: 'no-tools · 3 seeds', pct: 0.0, color: '#d9381e', note: '0/3 passed — hit the exact same physics convention blind spots' },
-        { name: 'Llama 4 Maverick', sub: 'live OpenRouter + Python · 3 seeds', pct: liveLlama ? liveLlama.pass_pct : 33.3, color: '#09090b', note: '1/3 passed (F=0.9562) — stopped early on seed 50002 with 180 shots wasted' },
+        { name: 'GPT-6.2 Sol & DeepSeek V4.1', sub: 'no-tools convention test · 6 seeds', pct: 0.0, color: '#d9381e', note: '0/6 passed — natural log (nats) instead of ebits & unphysical ν < 1' },
+        ...liveBarRows,
         { name: 'Naive Uniform Probing', sub: `240 shots · n=${med.episodes}`, pct: med.uniform_pass_pct, color: '#b45309', note: `${med.uniform_pass}/${med.episodes} passed — spreading shots blindly wastes precision` },
         { name: 'Adaptive 2-Stage Physics', sub: `240 shots · n=${med.episodes}`, pct: med.adaptive_pass_pct, color: '#0f766e', note: `${med.adaptive_pass}/${med.episodes} passed — +${(med.adaptive_pass_pct - med.uniform_pass_pct).toFixed(1)} pp lift on identical shot budget` },
       ];
@@ -711,11 +762,14 @@
           c.fillRect(cx + 3, padT + plotH - hAdap, barW, hAdap);
           c.fillText(`${Math.round(t.adaptive_pass_pct)}%`, cx + 3, padT + plotH - hAdap - 6);
 
-          if (t.tier === 'medium' && liveLlama) {
-            const yL = padT + plotH * (1 - liveLlama.pass_pct / 100);
-            c.fillStyle = '#09090b';
-            c.beginPath(); c.arc(cx, yL, 5.5, 0, Math.PI * 2); c.fill();
-            c.strokeStyle = '#fff'; c.lineWidth = 1.5; c.stroke();
+          if (t.tier === 'medium' && liveTomoRuns.length) {
+            liveTomoRuns.forEach((lr, k) => {
+              const xOff = (k - (liveTomoRuns.length - 1) / 2) * 14;
+              const yL = padT + plotH * (1 - lr.pass_pct / 100);
+              c.fillStyle = '#09090b';
+              c.beginPath(); c.arc(cx + xOff, yL, 5, 0, Math.PI * 2); c.fill();
+              c.strokeStyle = '#fff'; c.lineWidth = 1.5; c.stroke();
+            });
           }
 
           c.fillStyle = '#09090b';

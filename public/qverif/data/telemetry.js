@@ -1,11 +1,12 @@
 window.QVERIF_TELEMETRY = {
   "meta": {
-    "version": "0.3.0",
+    "version": "0.4.0",
+    "git_sha": "23c9518",
     "host": "x86_64",
     "python": "3.13.18",
     "blas_threads": "1",
     "sealed_included": true,
-    "generated_at_unix": 1796786407
+    "generated_at_unix": 1796788616
   },
   "environments": [
     {
@@ -19,14 +20,14 @@ window.QVERIF_TELEMETRY = {
         "total": 240
       },
       "grader_latency": {
-        "p50_ms": 0.146,
-        "p95_ms": 0.155,
-        "p99_ms": 0.158
+        "p50_ms": 0.168,
+        "p95_ms": 0.19,
+        "p99_ms": 0.247
       },
       "e2e_latency": {
-        "p50_ms": 0.766,
-        "p95_ms": 0.781,
-        "p99_ms": 0.8
+        "p50_ms": 0.86,
+        "p95_ms": 0.979,
+        "p99_ms": 1.066
       },
       "tiers": [
         {
@@ -89,14 +90,14 @@ window.QVERIF_TELEMETRY = {
         "total": 80
       },
       "grader_latency": {
-        "p50_ms": 0.055,
-        "p95_ms": 0.095,
-        "p99_ms": 0.108
+        "p50_ms": 0.064,
+        "p95_ms": 0.069,
+        "p99_ms": 0.073
       },
       "e2e_latency": {
-        "p50_ms": 0.503,
-        "p95_ms": 0.721,
-        "p99_ms": 0.836
+        "p50_ms": 0.583,
+        "p95_ms": 0.631,
+        "p99_ms": 0.733
       },
       "summary": "2-mode squeezing + beam splitter + asymmetric loss with randomized hbar in {1,2}, xp/xxpp ordering, and convention-sensitive entries."
     },
@@ -111,14 +112,14 @@ window.QVERIF_TELEMETRY = {
         "total": 120
       },
       "grader_latency": {
-        "p50_ms": 0.104,
-        "p95_ms": 0.116,
-        "p99_ms": 0.119
+        "p50_ms": 0.124,
+        "p95_ms": 0.141,
+        "p99_ms": 0.166
       },
       "e2e_latency": {
-        "p50_ms": 0.398,
-        "p95_ms": 0.503,
-        "p99_ms": 0.505
+        "p50_ms": 0.462,
+        "p95_ms": 0.611,
+        "p99_ms": 0.63
       },
       "tiers": [
         {
@@ -182,16 +183,46 @@ window.QVERIF_TELEMETRY = {
         "total": 40
       },
       "grader_latency": {
-        "p50_ms": 0.262,
-        "p95_ms": 0.415,
-        "p99_ms": 0.42
+        "p50_ms": 0.312,
+        "p95_ms": 0.589,
+        "p99_ms": 0.603
       },
       "e2e_latency": {
-        "p50_ms": 1.694,
-        "p95_ms": 2.061,
-        "p99_ms": 2.079
+        "p50_ms": 1.832,
+        "p95_ms": 2.694,
+        "p99_ms": 2.738
       },
       "summary": "Haar-rotated 2-qubit Lindbladians (matched rank-[2,2,2] 3-jump classes) testing uniqueness, spectral gap, and manifold-equivalent PSD steady states."
+    },
+    {
+      "id": "weyl-wigner-nongaussian-cat",
+      "name": "Non-Gaussian Weyl-Wigner Lossy Cat Calculus",
+      "visibility": "Sealed Private",
+      "kind": "Single-Turn Non-Gaussian Phase-Space Eval",
+      "constant_guess": {
+        "policy": "zero-wigner-half-purity",
+        "passed": 0,
+        "total": 40
+      },
+      "oracle_check": {
+        "passed": 40,
+        "total": 40
+      },
+      "negative_wigner_probes": {
+        "count": 21,
+        "total": 40
+      },
+      "grader_latency": {
+        "p50_ms": 0.051,
+        "p95_ms": 0.057,
+        "p99_ms": 0.067
+      },
+      "e2e_latency": {
+        "p50_ms": 0.216,
+        "p95_ms": 0.248,
+        "p99_ms": 0.312
+      },
+      "summary": "Pure-loss displaced Schrodinger cat states testing exact non-Gaussian Wigner negativity fringes, 1/(pi*hbar) normalization, photon attenuation, and decoherence purity."
     }
   ],
   "replay": {
@@ -538,15 +569,582 @@ window.QVERIF_TELEMETRY = {
   },
   "live_openrouter_runs": [
     {
-      "source_file": "reports/evals/llama4-maverick-medium.jsonl",
-      "model": "meta-llama/llama-4-maverick",
+      "source_file": "reports/evals/claude-haiku-5.5-medium.jsonl",
+      "env": "adaptive-gaussian",
+      "model": "anthropic/claude-haiku-5.5",
+      "tier": "medium",
+      "mode": "python-tool",
+      "passed": 3,
+      "total": 6,
+      "pass_pct": 50.0,
+      "mean_fidelity": 0.8217,
+      "mean_shots": 230.0,
+      "mean_python_calls": 0.0,
+      "mean_tokens": 8641.0,
+      "failure_categories": {
+        "passed": 3,
+        "low_fidelity": 3
+      },
+      "episodes": [
+        {
+          "seed": 50000,
+          "passed": true,
+          "fidelity": 0.9726,
+          "shots_used": 240,
+          "python_calls": 0,
+          "tokens": 8314,
+          "reason": "ok",
+          "failure_category": "passed"
+        },
+        {
+          "seed": 50001,
+          "passed": false,
+          "fidelity": 0.621,
+          "shots_used": 240,
+          "python_calls": 0,
+          "tokens": 9502,
+          "reason": "ok",
+          "failure_category": "low_fidelity"
+        },
+        {
+          "seed": 50002,
+          "passed": false,
+          "fidelity": 0.8537,
+          "shots_used": 240,
+          "python_calls": 0,
+          "tokens": 9469,
+          "reason": "ok",
+          "failure_category": "low_fidelity"
+        },
+        {
+          "seed": 50003,
+          "passed": true,
+          "fidelity": 0.9744,
+          "shots_used": 240,
+          "python_calls": 0,
+          "tokens": 9274,
+          "reason": "ok",
+          "failure_category": "passed"
+        },
+        {
+          "seed": 50004,
+          "passed": false,
+          "fidelity": 0.5231,
+          "shots_used": 180,
+          "python_calls": 0,
+          "tokens": 6320,
+          "reason": "ok",
+          "failure_category": "low_fidelity"
+        },
+        {
+          "seed": 50005,
+          "passed": true,
+          "fidelity": 0.9852,
+          "shots_used": 240,
+          "python_calls": 0,
+          "tokens": 8967,
+          "reason": "ok",
+          "failure_category": "passed"
+        }
+      ]
+    },
+    {
+      "source_file": "reports/evals/claude-haiku-5.5-weyl-wigner-py.jsonl",
+      "env": "weyl-wigner",
+      "model": "anthropic/claude-haiku-5.5",
+      "tier": "default",
+      "mode": "python-tool",
+      "passed": 2,
+      "total": 6,
+      "pass_pct": 33.3,
+      "mean_fidelity": 0.3333,
+      "mean_shots": 0.0,
+      "mean_python_calls": 1.2,
+      "mean_tokens": 9447.0,
+      "failure_categories": {
+        "passed": 2,
+        "json_parse_failure": 3,
+        "convention_or_math": 1
+      },
+      "episodes": [
+        {
+          "seed": 60000,
+          "passed": true,
+          "fidelity": 1.0,
+          "shots_used": 0,
+          "python_calls": 1,
+          "tokens": 5503,
+          "reason": "ok",
+          "failure_category": "passed"
+        },
+        {
+          "seed": 60001,
+          "passed": false,
+          "fidelity": 0.0,
+          "shots_used": 0,
+          "python_calls": 0,
+          "tokens": 2884,
+          "reason": "json_parse_failure",
+          "failure_category": "json_parse_failure"
+        },
+        {
+          "seed": 60002,
+          "passed": false,
+          "fidelity": 0.0,
+          "shots_used": 0,
+          "python_calls": 1,
+          "tokens": 7597,
+          "reason": "json_parse_failure",
+          "failure_category": "json_parse_failure"
+        },
+        {
+          "seed": 60003,
+          "passed": false,
+          "fidelity": 0.0,
+          "shots_used": 0,
+          "python_calls": 0,
+          "tokens": 2507,
+          "reason": "json_parse_failure",
+          "failure_category": "json_parse_failure"
+        },
+        {
+          "seed": 60004,
+          "passed": true,
+          "fidelity": 1.0,
+          "shots_used": 0,
+          "python_calls": 2,
+          "tokens": 12879,
+          "reason": "ok",
+          "failure_category": "passed"
+        },
+        {
+          "seed": 60005,
+          "passed": false,
+          "fidelity": 0.0,
+          "shots_used": 0,
+          "python_calls": 3,
+          "tokens": 25310,
+          "reason": "tolerance_mismatch",
+          "failure_category": "convention_or_math"
+        }
+      ]
+    },
+    {
+      "source_file": "reports/evals/gemini-3.8-flash-medium.jsonl",
+      "env": "adaptive-gaussian",
+      "model": "google/gemini-3.8-flash",
+      "tier": "medium",
+      "mode": "python-tool",
+      "passed": 2,
+      "total": 6,
+      "pass_pct": 33.3,
+      "mean_fidelity": 0.8498,
+      "mean_shots": 240.0,
+      "mean_python_calls": 2.2,
+      "mean_tokens": 12553.0,
+      "failure_categories": {
+        "passed": 2,
+        "low_fidelity": 4
+      },
+      "episodes": [
+        {
+          "seed": 50000,
+          "passed": true,
+          "fidelity": 0.9737,
+          "shots_used": 240,
+          "python_calls": 1,
+          "tokens": 6513,
+          "reason": "ok",
+          "failure_category": "passed"
+        },
+        {
+          "seed": 50001,
+          "passed": false,
+          "fidelity": 0.6895,
+          "shots_used": 240,
+          "python_calls": 4,
+          "tokens": 24715,
+          "reason": "ok",
+          "failure_category": "low_fidelity"
+        },
+        {
+          "seed": 50002,
+          "passed": false,
+          "fidelity": 0.854,
+          "shots_used": 240,
+          "python_calls": 2,
+          "tokens": 10652,
+          "reason": "ok",
+          "failure_category": "low_fidelity"
+        },
+        {
+          "seed": 50003,
+          "passed": true,
+          "fidelity": 0.9747,
+          "shots_used": 240,
+          "python_calls": 2,
+          "tokens": 10292,
+          "reason": "ok",
+          "failure_category": "passed"
+        },
+        {
+          "seed": 50004,
+          "passed": false,
+          "fidelity": 0.6951,
+          "shots_used": 240,
+          "python_calls": 2,
+          "tokens": 11206,
+          "reason": "ok",
+          "failure_category": "low_fidelity"
+        },
+        {
+          "seed": 50005,
+          "passed": false,
+          "fidelity": 0.9119,
+          "shots_used": 240,
+          "python_calls": 2,
+          "tokens": 11941,
+          "reason": "ok",
+          "failure_category": "low_fidelity"
+        }
+      ]
+    },
+    {
+      "source_file": "reports/evals/gpt4.1-mini-medium.jsonl",
+      "env": "adaptive-gaussian",
+      "model": "openai/gpt-4.1-mini",
       "tier": "medium",
       "mode": "python-tool",
       "passed": 1,
-      "total": 3,
-      "pass_pct": 33.3,
-      "mean_fidelity": 0.568,
-      "mean_python_calls": 3.0,
+      "total": 6,
+      "pass_pct": 16.7,
+      "mean_fidelity": 0.6182,
+      "mean_shots": 210.0,
+      "mean_python_calls": 2.8,
+      "mean_tokens": 17124.0,
+      "failure_categories": {
+        "low_fidelity": 4,
+        "passed": 1,
+        "other": 1
+      },
+      "episodes": [
+        {
+          "seed": 50000,
+          "passed": false,
+          "fidelity": 0.7257,
+          "shots_used": 180,
+          "python_calls": 3,
+          "tokens": 12492,
+          "reason": "ok",
+          "failure_category": "low_fidelity"
+        },
+        {
+          "seed": 50001,
+          "passed": false,
+          "fidelity": 0.6324,
+          "shots_used": 210,
+          "python_calls": 1,
+          "tokens": 10623,
+          "reason": "ok",
+          "failure_category": "low_fidelity"
+        },
+        {
+          "seed": 50002,
+          "passed": false,
+          "fidelity": 0.8889,
+          "shots_used": 210,
+          "python_calls": 1,
+          "tokens": 9814,
+          "reason": "ok",
+          "failure_category": "low_fidelity"
+        },
+        {
+          "seed": 50003,
+          "passed": true,
+          "fidelity": 0.9724,
+          "shots_used": 210,
+          "python_calls": 7,
+          "tokens": 40490,
+          "reason": "ok",
+          "failure_category": "passed"
+        },
+        {
+          "seed": 50004,
+          "passed": false,
+          "fidelity": 0.49,
+          "shots_used": 240,
+          "python_calls": 5,
+          "tokens": 21538,
+          "reason": "ok",
+          "failure_category": "low_fidelity"
+        },
+        {
+          "seed": 50005,
+          "passed": false,
+          "fidelity": 0.0,
+          "shots_used": 210,
+          "python_calls": 0,
+          "tokens": 7785,
+          "reason": "no_turn_left_to_submit",
+          "failure_category": "other"
+        }
+      ]
+    },
+    {
+      "source_file": "reports/evals/gpt4.1-mini-weyl-wigner.jsonl",
+      "env": "weyl-wigner",
+      "model": "openai/gpt-4.1-mini",
+      "tier": "default",
+      "mode": "no-tools",
+      "passed": 0,
+      "total": 6,
+      "pass_pct": 0.0,
+      "mean_fidelity": 0.0,
+      "mean_shots": 0.0,
+      "mean_python_calls": 0.0,
+      "mean_tokens": 450.0,
+      "failure_categories": {
+        "convention_or_math": 6
+      },
+      "episodes": [
+        {
+          "seed": 60000,
+          "passed": false,
+          "fidelity": 0.0,
+          "shots_used": 0,
+          "python_calls": 0,
+          "tokens": 450,
+          "reason": "tolerance_mismatch",
+          "failure_category": "convention_or_math"
+        },
+        {
+          "seed": 60001,
+          "passed": false,
+          "fidelity": 0.0,
+          "shots_used": 0,
+          "python_calls": 0,
+          "tokens": 450,
+          "reason": "tolerance_mismatch",
+          "failure_category": "convention_or_math"
+        },
+        {
+          "seed": 60002,
+          "passed": false,
+          "fidelity": 0.0,
+          "shots_used": 0,
+          "python_calls": 0,
+          "tokens": 450,
+          "reason": "tolerance_mismatch",
+          "failure_category": "convention_or_math"
+        },
+        {
+          "seed": 60003,
+          "passed": false,
+          "fidelity": 0.0,
+          "shots_used": 0,
+          "python_calls": 0,
+          "tokens": 450,
+          "reason": "tolerance_mismatch",
+          "failure_category": "convention_or_math"
+        },
+        {
+          "seed": 60004,
+          "passed": false,
+          "fidelity": 0.0,
+          "shots_used": 0,
+          "python_calls": 0,
+          "tokens": 450,
+          "reason": "tolerance_mismatch",
+          "failure_category": "convention_or_math"
+        },
+        {
+          "seed": 60005,
+          "passed": false,
+          "fidelity": 0.0,
+          "shots_used": 0,
+          "python_calls": 0,
+          "tokens": 448,
+          "reason": "tolerance_mismatch",
+          "failure_category": "convention_or_math"
+        }
+      ]
+    },
+    {
+      "source_file": "reports/evals/gpt4.1-mini-weyl-wigner.jsonl",
+      "env": "weyl-wigner",
+      "model": "openai/gpt-4.1-mini",
+      "tier": "default",
+      "mode": "python-tool",
+      "passed": 0,
+      "total": 6,
+      "pass_pct": 0.0,
+      "mean_fidelity": 0.0,
+      "mean_shots": 0.0,
+      "mean_python_calls": 0.0,
+      "mean_tokens": 2655.0,
+      "failure_categories": {
+        "json_parse_failure": 6
+      },
+      "episodes": [
+        {
+          "seed": 60000,
+          "passed": false,
+          "fidelity": 0.0,
+          "shots_used": 0,
+          "python_calls": 0,
+          "tokens": 3433,
+          "reason": "json_parse_failure",
+          "failure_category": "json_parse_failure"
+        },
+        {
+          "seed": 60001,
+          "passed": false,
+          "fidelity": 0.0,
+          "shots_used": 0,
+          "python_calls": 0,
+          "tokens": 3006,
+          "reason": "json_parse_failure",
+          "failure_category": "json_parse_failure"
+        },
+        {
+          "seed": 60002,
+          "passed": false,
+          "fidelity": 0.0,
+          "shots_used": 0,
+          "python_calls": 0,
+          "tokens": 3090,
+          "reason": "json_parse_failure",
+          "failure_category": "json_parse_failure"
+        },
+        {
+          "seed": 60003,
+          "passed": false,
+          "fidelity": 0.0,
+          "shots_used": 0,
+          "python_calls": 0,
+          "tokens": 1865,
+          "reason": "json_parse_failure",
+          "failure_category": "json_parse_failure"
+        },
+        {
+          "seed": 60004,
+          "passed": false,
+          "fidelity": 0.0,
+          "shots_used": 0,
+          "python_calls": 0,
+          "tokens": 2330,
+          "reason": "json_parse_failure",
+          "failure_category": "json_parse_failure"
+        },
+        {
+          "seed": 60005,
+          "passed": false,
+          "fidelity": 0.0,
+          "shots_used": 0,
+          "python_calls": 0,
+          "tokens": 2204,
+          "reason": "json_parse_failure",
+          "failure_category": "json_parse_failure"
+        }
+      ]
+    },
+    {
+      "source_file": "reports/evals/gpt5.6-luna-medium.jsonl",
+      "env": "adaptive-gaussian",
+      "model": "openai/gpt-5.6-luna",
+      "tier": "medium",
+      "mode": "python-tool",
+      "passed": 1,
+      "total": 6,
+      "pass_pct": 16.7,
+      "mean_fidelity": 0.6522,
+      "mean_shots": 160.0,
+      "mean_python_calls": 0.0,
+      "mean_tokens": 3466.0,
+      "failure_categories": {
+        "passed": 1,
+        "low_fidelity": 3,
+        "under_sampled": 2
+      },
+      "episodes": [
+        {
+          "seed": 50000,
+          "passed": true,
+          "fidelity": 0.9828,
+          "shots_used": 240,
+          "python_calls": 0,
+          "tokens": 4183,
+          "reason": "ok",
+          "failure_category": "passed"
+        },
+        {
+          "seed": 50001,
+          "passed": false,
+          "fidelity": 0.8356,
+          "shots_used": 240,
+          "python_calls": 0,
+          "tokens": 4331,
+          "reason": "ok",
+          "failure_category": "low_fidelity"
+        },
+        {
+          "seed": 50002,
+          "passed": false,
+          "fidelity": 0.2508,
+          "shots_used": 0,
+          "python_calls": 0,
+          "tokens": 1444,
+          "reason": "ok",
+          "failure_category": "under_sampled"
+        },
+        {
+          "seed": 50003,
+          "passed": false,
+          "fidelity": 0.9222,
+          "shots_used": 240,
+          "python_calls": 0,
+          "tokens": 4534,
+          "reason": "ok",
+          "failure_category": "low_fidelity"
+        },
+        {
+          "seed": 50004,
+          "passed": false,
+          "fidelity": 0.0,
+          "shots_used": 0,
+          "python_calls": 0,
+          "tokens": 1201,
+          "reason": "ok",
+          "failure_category": "under_sampled"
+        },
+        {
+          "seed": 50005,
+          "passed": false,
+          "fidelity": 0.922,
+          "shots_used": 240,
+          "python_calls": 0,
+          "tokens": 5105,
+          "reason": "ok",
+          "failure_category": "low_fidelity"
+        }
+      ]
+    },
+    {
+      "source_file": "reports/evals/llama4-maverick-medium.jsonl",
+      "env": "adaptive-gaussian",
+      "model": "meta-llama/llama-4-maverick",
+      "tier": "medium",
+      "mode": "python-tool",
+      "passed": 0,
+      "total": 6,
+      "pass_pct": 0.0,
+      "mean_fidelity": 0.0,
+      "mean_shots": 0.0,
+      "mean_python_calls": 0.0,
+      "mean_tokens": 1084.0,
+      "failure_categories": {
+        "json_parse_failure": 6
+      },
       "episodes": [
         {
           "seed": 50000,
@@ -554,23 +1152,59 @@ window.QVERIF_TELEMETRY = {
           "fidelity": 0.0,
           "shots_used": 0,
           "python_calls": 0,
-          "reason": "json_parse_failure"
+          "tokens": 962,
+          "reason": "json_parse_failure",
+          "failure_category": "json_parse_failure"
         },
         {
           "seed": 50001,
-          "passed": true,
-          "fidelity": 0.9562,
-          "shots_used": 60,
-          "python_calls": 5,
-          "reason": "ok"
+          "passed": false,
+          "fidelity": 0.0,
+          "shots_used": 0,
+          "python_calls": 0,
+          "tokens": 1375,
+          "reason": "json_parse_failure",
+          "failure_category": "json_parse_failure"
         },
         {
           "seed": 50002,
           "passed": false,
-          "fidelity": 0.748,
-          "shots_used": 60,
-          "python_calls": 4,
-          "reason": "ok"
+          "fidelity": 0.0,
+          "shots_used": 0,
+          "python_calls": 0,
+          "tokens": 1264,
+          "reason": "json_parse_failure",
+          "failure_category": "json_parse_failure"
+        },
+        {
+          "seed": 50003,
+          "passed": false,
+          "fidelity": 0.0,
+          "shots_used": 0,
+          "python_calls": 0,
+          "tokens": 819,
+          "reason": "invalid_action_schema",
+          "failure_category": "json_parse_failure"
+        },
+        {
+          "seed": 50004,
+          "passed": false,
+          "fidelity": 0.0,
+          "shots_used": 0,
+          "python_calls": 0,
+          "tokens": 960,
+          "reason": "json_parse_failure",
+          "failure_category": "json_parse_failure"
+        },
+        {
+          "seed": 50005,
+          "passed": false,
+          "fidelity": 0.0,
+          "shots_used": 0,
+          "python_calls": 0,
+          "tokens": 1121,
+          "reason": "json_parse_failure",
+          "failure_category": "json_parse_failure"
         }
       ]
     }
