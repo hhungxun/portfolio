@@ -1,0 +1,496 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>QVerif — Technical Reports</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; color: #09090b; background: #fff;
+      font: 15px/1.55 "Inter", -apple-system, BlinkMacSystemFont, Arial, sans-serif;
+      --red: #d9381e; --teal: #0f766e; --line: #d4d4d2; --muted: #52525b; --subtle: #f7f7f5;
+    }
+    a { color: inherit; text-underline-offset: 4px; }
+    .mono, th, .tab-btn, .kpi-label, nav a { font-family: ui-monospace, "JetBrains Mono", Menlo, monospace; }
+
+    .container { max-width: 1360px; margin: 0 auto; padding-inline: 4vw; }
+
+    /* Matching clean header — zero version number, zero banner clutter */
+    header {
+      border-bottom: 2px solid #09090b; background: #fff;
+      position: sticky; top: 0; z-index: 20;
+    }
+    .header-inner {
+      display: flex; align-items: center; justify-content: space-between;
+      padding-block: 16px; gap: 16px; flex-wrap: wrap;
+    }
+    .logo {
+      font-size: 26px; font-weight: 800; letter-spacing: -1.8px;
+      display: inline-flex; align-items: center; text-decoration: none;
+    }
+    .mark {
+      display: inline-block; width: 28px; height: 22px; margin-right: 10px;
+      background: repeating-linear-gradient(113deg, var(--red) 0 5px, transparent 5px 8px);
+    }
+    nav { display: flex; align-items: center; gap: 22px; flex-wrap: wrap; }
+    nav a { font-size: 12px; text-transform: uppercase; letter-spacing: .07em; text-decoration: none; color: #27272a; }
+    nav a:hover, nav a.active { color: var(--red); }
+
+    .page-head {
+      padding: 36px 0 22px; display: flex; justify-content: space-between;
+      align-items: flex-end; flex-wrap: wrap; gap: 16px;
+      border-bottom: 1px solid var(--line);
+    }
+    .page-head h1 { font-size: clamp(28px, 3vw, 44px); letter-spacing: -.045em; margin: 0 0 6px; font-weight: 800; }
+    .page-head p { color: var(--muted); margin: 0; max-width: 60ch; font-size: 14.5px; }
+
+    .tabs { display: flex; gap: 6px; flex-wrap: wrap; margin: 22px 0; }
+    .tab-btn {
+      background: #fff; border: 1px solid var(--line); color: #09090b;
+      padding: 8px 14px; font-size: 12px; cursor: pointer; text-transform: uppercase; letter-spacing: .05em;
+    }
+    .tab-btn:hover { border-color: #09090b; }
+    .tab-btn.active { background: #09090b; color: #fff; border-color: #09090b; }
+
+    .panel { display: none; padding-bottom: 64px; }
+    .panel.active { display: block; }
+
+    .grid-2 { display: grid; grid-template-columns: 1.15fr 1fr; border: 1px solid var(--line); }
+    @media (max-width: 900px) { .grid-2 { grid-template-columns: 1fr; } }
+    .cell { padding: 26px; }
+    .cell + .cell { border-left: 1px solid var(--line); }
+    @media (max-width: 900px) { .cell + .cell { border-left: 0; border-top: 1px solid var(--line); } }
+
+    h2 { font-size: 22px; letter-spacing: -.04em; margin: 0 0 6px; }
+    .sub { color: var(--muted); font-size: 13.5px; margin-bottom: 16px; }
+    canvas { width: 100%; height: 400px; display: block; border: 1px solid var(--line); background: #fafaf9; }
+    .controls { display: flex; align-items: center; justify-content: space-between; gap: 14px; margin-top: 12px; flex-wrap: wrap; }
+    input[type="range"] { flex: 1; accent-color: #09090b; min-width: 160px; }
+    .legend { display: flex; gap: 14px; flex-wrap: wrap; font-size: 12px; color: var(--muted); margin-top: 10px; }
+    .dot { display: inline-block; width: 9px; height: 9px; margin-right: 5px; }
+
+    .kpi-row { display: grid; grid-template-columns: repeat(3, 1fr); border: 1px solid var(--line); margin-bottom: 16px; }
+    .kpi { padding: 12px; }
+    .kpi + .kpi { border-left: 1px solid var(--line); }
+    .kpi-label { font-size: 10px; color: var(--muted); text-transform: uppercase; letter-spacing: .06em; }
+    .kpi-val { font-size: 15px; font-weight: 700; margin-top: 3px; }
+    .ok { color: var(--teal); }
+    .bad { color: var(--red); }
+
+    .scroll { overflow-x: auto; border: 1px solid var(--line); }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    th, td { padding: 10px 12px; text-align: left; border-bottom: 1px solid var(--line); }
+    tr:last-child td { border-bottom: 0; }
+    th { font-size: 11px; text-transform: uppercase; letter-spacing: .05em; background: var(--subtle); }
+    tr.highlight { background: #fef2f0; }
+
+    .bar-bg { width: 100%; height: 8px; background: var(--subtle); margin-top: 4px; border: 1px solid #e4e4e2; }
+    .bar-fill { height: 100%; }
+
+    .spec-grid { display: grid; grid-template-columns: repeat(2, 1fr); border: 1px solid var(--line); }
+    @media (max-width: 820px) { .spec-grid { grid-template-columns: 1fr; } }
+    .spec-box { padding: 24px; border-bottom: 1px solid var(--line); }
+    .spec-box:nth-child(odd) { border-right: 1px solid var(--line); }
+    .spec-box h3 { font-size: 18px; letter-spacing: -.03em; margin: 6px 0 8px; }
+    .spec-box p { font-size: 14px; color: #3f3f46; margin: 0; }
+    code { font-family: ui-monospace, monospace; background: var(--subtle); padding: 1px 5px; font-size: 0.9em; }
+
+    footer {
+      border-top: 1px solid #09090b; padding-block: 18px;
+      font: 12px ui-monospace, monospace; color: var(--muted);
+      display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container header-inner">
+      <a class="logo" href="index.html"><i class="mark"></i>QVerif</a>
+      <nav aria-label="Reports navigation">
+        <a href="index.html">← Overview</a>
+        <a href="reports.html" class="active">Reports</a>
+        <a href="mailto:PHY2409025@xmu.edu.my?subject=QVerif%20Technical%20Inquiry">Contact ↗</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="page-head">
+      <div>
+        <h1>Technical Reports &amp; Benchmarks</h1>
+        <p>Full verification audits, prefix-only phase-space replays, grader latency percentiles, and raw model evaluation logs.</p>
+      </div>
+      <div class="mono" id="report-meta" style="font-size:12px; color:var(--muted);">Loading telemetry...</div>
+    </div>
+
+    <div class="tabs" role="tablist">
+      <button class="tab-btn active" data-tab="benchmarks">01 // Benchmarks &amp; Latency</button>
+      <button class="tab-btn" data-tab="traces">02 // Model Traces</button>
+      <button class="tab-btn" data-tab="replay">03 // Phase-Space Replay</button>
+      <button class="tab-btn" data-tab="spec">04 // Verification Spec</button>
+    </div>
+
+    <!-- TAB 1: BENCHMARKS & LATENCY -->
+    <section id="tab-benchmarks" class="panel active">
+      <div class="grid-2">
+        <div class="cell">
+          <h2>Difficulty Curves &amp; Strategy Separation</h2>
+          <div class="sub">Measured pass counts across easy, medium, and hard difficulty knobs.</div>
+          <div class="mono" style="font-size:12px; font-weight:700; margin-top:8px;">AdaptiveGaussianTomographyEnv (Public Demo)</div>
+          <div id="tomo-bars"></div>
+          <div class="mono" style="font-size:12px; font-weight:700; margin-top:24px;">QuantumWalkGraphEnv (Sealed Private)</div>
+          <div id="qw-bars"></div>
+        </div>
+
+        <div class="cell">
+          <h2>Verifier Latency &amp; Anti-Hacking Matrix</h2>
+          <div class="sub">Single-threaded BLAS warm latency (ms) and measured constant-guess pass counts.</div>
+          <div class="scroll">
+            <table>
+              <thead>
+                <tr><th>Environment</th><th>Grader p50/p99 (ms)</th><th>E2E p99 (ms)</th><th>Const-Guess</th></tr>
+              </thead>
+              <tbody id="latency-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: LIVE & RECORDED MODEL TRACES -->
+    <section id="tab-traces" class="panel">
+      <div class="cell" style="border:1px solid var(--line);">
+        <h2>Live OpenRouter Runs &amp; Recorded Convention Autopsy</h2>
+        <div class="sub" id="traces-note">All traces verified deterministically against exact symplectic oracles.</div>
+        <div id="live-or-container"></div>
+        <div id="autopsy-container"></div>
+      </div>
+    </section>
+
+    <!-- TAB 3: PHASE-SPACE REPLAY -->
+    <section id="tab-replay" class="panel">
+      <div class="grid-2">
+        <div class="cell">
+          <h2>2D Phase-Space Wigner 1-σ Ellipses</h2>
+          <div class="sub" id="replay-subtitle">Loading replay...</div>
+          <canvas id="phaseCanvas" width="640" height="420"></canvas>
+          <div class="controls">
+            <label class="mono" style="font-size:12px;">TURN: <strong id="turn-label">—</strong></label>
+            <input id="turn-slider" type="range" min="1" max="6" value="6" />
+            <label class="mono" style="font-size:12px; display:flex; align-items:center; gap:6px;">
+              <input id="toggle-uniform" type="checkbox" checked /> Uniform Baseline
+            </label>
+          </div>
+          <div class="mono" id="prefix-status" style="font-size:12px; margin-top:8px;"></div>
+          <div class="legend mono">
+            <span><span class="dot" style="background:#0f766e;"></span>Hidden Truth</span>
+            <span><span class="dot" style="background:#09090b;"></span>Prefix-Only Adaptive Estimate</span>
+            <span><span class="dot" style="background:#d9381e;"></span>Uniform Baseline</span>
+            <span><span class="dot" style="background:#b45309;"></span>Active Homodyne Ray φ_t</span>
+          </div>
+        </div>
+
+        <div class="cell">
+          <h2>Prefix-Only Measurements (Turns 1..t)</h2>
+          <div class="sub">Strictly prefix-only view: future measurements remain hidden until the slider advances.</div>
+          <div class="kpi-row">
+            <div class="kpi"><div class="kpi-label">Uniform</div><div class="kpi-val mono" id="kpi-uniform">—</div></div>
+            <div class="kpi"><div class="kpi-label">Adaptive</div><div class="kpi-val mono" id="kpi-adaptive">—</div></div>
+            <div class="kpi"><div class="kpi-label">Squeezed Axis</div><div class="kpi-val mono" id="kpi-theta">—</div></div>
+          </div>
+          <div class="scroll">
+            <table>
+              <thead><tr><th>Turn</th><th>Stage</th><th>Angle φ</th><th>Shots</th><th>Mean</th><th>Var</th></tr></thead>
+              <tbody id="turn-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 4: VERIFICATION SPEC -->
+    <section id="tab-spec" class="panel">
+      <div class="spec-grid">
+        <div class="spec-box">
+          <div class="mono" style="font-size:11px; color:var(--muted);">SPEC // 01</div>
+          <h3>Scale-Aware Physicality Gate</h3>
+          <p>
+            Single-mode and multi-mode Gaussian covariances are checked for strict symmetry, positive definiteness,
+            and Robertson–Schrödinger uncertainty via Hermitian congruence (ν_k ≥ 1 − 10⁻⁷), rejecting ill-conditioned
+            unphysical inputs such as <code>diag(1e6, 2e-7)</code>. Uhlmann–Jozsa fidelity is rationalized to eliminate
+            cancellation up to thermal scales V = 10¹² I.
+          </p>
+        </div>
+        <div class="spec-box">
+          <div class="mono" style="font-size:11px; color:var(--muted);">SPEC // 02</div>
+          <h3>Equivalence-Checked Open-System Grading</h3>
+          <p>
+            In <code>LindbladSymmetryTaskGenerator</code> (sealed), both unique and strong-symmetry 2-qubit classes emit
+            matched rank-(2,2,2) 3-jump signatures hidden under Haar rotations. Graders accept any physically valid
+            stationary density matrix satisfying Hermiticity, trace 1, PSD, residual ‖L(ρ)‖_F ≤ 5×10⁻³, and trace distance ≥ 0.25.
+          </p>
+        </div>
+        <div class="spec-box">
+          <div class="mono" style="font-size:11px; color:var(--muted);">SPEC // 03</div>
+          <h3>Namespace-Isolated Tool Sandbox</h3>
+          <p>
+            Model-authored Python runs inside Linux <code>bwrap --unshare-all --new-session --die-with-parent</code>
+            with host directories unmounted, installed grader packages masked, process-group timeouts, and bounded output reads.
+            Execution fails closed if OS isolation is unavailable.
+          </p>
+        </div>
+        <div class="spec-box">
+          <div class="mono" style="font-size:11px; color:var(--muted);">SPEC // 04</div>
+          <h3>Packaging &amp; Contamination Boundary</h3>
+          <p>
+            Public distributions package only <code>src/qverif/</code> (demo tiers + Prime Intellect <code>verifiers</code>
+            adapter with opaque UUID exports). Sealed mechanism families live outside the public package tree and are excluded
+            from both wheels and source distributions.
+          </p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="container">
+    <span>QVerif · Technical Reports</span>
+    <span><a href="index.html">Back to Overview</a> · <a href="mailto:PHY2409025@xmu.edu.my">PHY2409025@xmu.edu.my</a></span>
+  </footer>
+
+  <script src="data/telemetry.js"></script>
+  <script>
+    (function () {
+      const data = window.QVERIF_TELEMETRY;
+      if (!data) return;
+
+      document.getElementById('report-meta').textContent =
+        `Python ${data.meta.python} (${data.meta.host}) · BLAS=${data.meta.blas_threads} · Auto-exported`;
+
+      // Tabs
+      document.querySelectorAll('.tab-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+          document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+          btn.classList.add('active');
+          document.getElementById('tab-' + btn.dataset.tab).classList.add('active');
+          if (btn.dataset.tab === 'replay') drawReplay();
+        });
+      });
+
+      // Tab 1: Benchmarks & Latency
+      const tomo = data.environments.find(e => e.id === 'adaptive-gaussian-tomography');
+      document.getElementById('tomo-bars').innerHTML = tomo.tiers.map(t => `
+        <div style="margin:12px 0;">
+          <div class="mono" style="display:flex; justify-content:space-between; font-size:12px; gap:8px; flex-wrap:wrap;">
+            <span>${t.tier} (${t.shots} shots, η=${t.efficiency}, n=${t.episodes})</span>
+            <span>Uniform ${t.uniform_pass}/${t.episodes} (${t.uniform_pass_pct}%) → <strong class="ok">Adaptive ${t.adaptive_pass}/${t.episodes} (${t.adaptive_pass_pct}%)</strong></span>
+          </div>
+          <div class="bar-bg"><div class="bar-fill" style="width:${t.uniform_pass_pct}%; background:#d9381e;"></div></div>
+          <div class="bar-bg"><div class="bar-fill" style="width:${t.adaptive_pass_pct}%; background:#0f766e;"></div></div>
+        </div>
+      `).join('');
+
+      const qw = data.environments.find(e => e.id === 'ctqw-hidden-graph-id');
+      if (qw) {
+        document.getElementById('qw-bars').innerHTML = qw.tiers.map(t => `
+          <div style="margin:12px 0;">
+            <div class="mono" style="display:flex; justify-content:space-between; font-size:12px; gap:8px; flex-wrap:wrap;">
+              <span>${t.tier} (N=${t.vertices}, ${t.shots} shots, n=${t.episodes})</span>
+              <span>Long-t ${t.naive_long_pass}/${t.episodes} (${t.naive_long_pass_pct}%) → <strong class="ok">Short-t ${t.short_time_pass}/${t.episodes} (${t.short_time_pass_pct}%)</strong></span>
+            </div>
+            <div class="bar-bg"><div class="bar-fill" style="width:${t.naive_long_pass_pct}%; background:#d9381e;"></div></div>
+            <div class="bar-bg"><div class="bar-fill" style="width:${t.short_time_pass_pct}%; background:#09090b;"></div></div>
+          </div>
+        `).join('');
+      }
+
+      document.getElementById('latency-tbody').innerHTML = data.environments.map(e => {
+        const cg = e.constant_guess;
+        const e2eStr = e.e2e_latency ? `${e.e2e_latency.p99_ms.toFixed(3)}` : 'n/a';
+        return `
+          <tr>
+            <td><strong>${e.name}</strong><div class="mono" style="font-size:11px; color:var(--muted);">${e.visibility}</div></td>
+            <td class="mono">${e.grader_latency.p50_ms.toFixed(3)} / <strong>${e.grader_latency.p99_ms.toFixed(3)}</strong></td>
+            <td class="mono">${e2eStr}</td>
+            <td class="mono ${cg.passed === 0 ? 'ok' : 'bad'}">${cg.passed}/${cg.total}</td>
+          </tr>
+        `;
+      }).join('');
+
+      // Tab 2: Live & Recorded Traces
+      if (data.live_openrouter_runs && data.live_openrouter_runs.length) {
+        document.getElementById('live-or-container').innerHTML = data.live_openrouter_runs.map(r => `
+          <div style="margin:14px 0 24px;">
+            <div class="mono" style="font-size:13px; margin-bottom:6px;">
+              <strong>LIVE OPENROUTER // ${r.model} (${r.tier}, ${r.mode})</strong> — ${r.passed}/${r.total} (${r.pass_pct}%)
+            </div>
+            <div class="scroll">
+              <table>
+                <thead><tr><th>Seed</th><th>Sandboxed Python Calls</th><th>Shots Used</th><th>Fidelity</th><th>Verdict</th></tr></thead>
+                <tbody>
+                  ${r.episodes.map(ep => `
+                    <tr>
+                      <td class="mono">${ep.seed}</td>
+                      <td class="mono">${ep.python_calls}</td>
+                      <td class="mono">${ep.shots_used}</td>
+                      <td class="mono">${ep.fidelity.toFixed(4)}</td>
+                      <td class="mono ${ep.passed ? 'ok' : 'bad'}">${ep.passed ? 'PASS' : 'FAIL'} (${ep.reason})</td>
+                    </tr>
+                  `).join('')}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        `).join('');
+      }
+
+      if (data.recorded_autopsy && data.recorded_autopsy.models) {
+        document.getElementById('autopsy-container').innerHTML = data.recorded_autopsy.models.map(m => `
+          <div style="margin-top:20px;">
+            <div class="mono" style="font-size:13px; margin-bottom:6px;">
+              <strong>${m.model}</strong> — ${m.pass_count}/${m.total} passed
+              <span style="color:var(--muted); font-size:11px;">(${m.provenance})</span>
+            </div>
+            <div class="scroll">
+              <table>
+                <thead>
+                  <tr><th>Seed</th><th>Convention</th><th>E_N (Model / Oracle)</th><th>Purity (Model / Oracle)</th><th>ν_min (Model / Oracle)</th><th>Verdict</th></tr>
+                </thead>
+                <tbody>
+                  ${m.rows.map(r => {
+                    const enOk = Boolean(r.sub_scores && r.sub_scores.bipartite_log_negativity);
+                    const puOk = Boolean(r.sub_scores && r.sub_scores.mode0_purity);
+                    const nuOk = Boolean(r.sub_scores && r.sub_scores.min_symplectic_eigenvalue && r.reason !== 'unphysical_symplectic_eigenvalue');
+                    return `
+                      <tr>
+                        <td class="mono">${r.seed}</td>
+                        <td class="mono">ℏ=${r.hbar}, ${r.ordering}</td>
+                        <td class="mono ${enOk ? 'ok' : 'bad'}">${r.model_answer.bipartite_log_negativity.toFixed(4)} / ${r.oracle.bipartite_log_negativity.toFixed(4)}</td>
+                        <td class="mono ${puOk ? 'ok' : 'bad'}">${r.model_answer.mode0_purity.toFixed(4)} / ${r.oracle.mode0_purity.toFixed(4)}</td>
+                        <td class="mono ${nuOk ? 'ok' : 'bad'}">${r.model_answer.min_symplectic_eigenvalue.toFixed(4)} / ${r.oracle.min_symplectic_eigenvalue.toFixed(4)}</td>
+                        <td class="mono ${r.passed ? 'ok' : 'bad'}">${r.passed ? 'PASS' : 'FAIL'} (${r.reason})</td>
+                      </tr>
+                    `;
+                  }).join('')}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        `).join('');
+      }
+
+      // Tab 3: Phase-Space Replay
+      const rep = data.replay;
+      document.getElementById('replay-subtitle').textContent =
+        `Seed ${rep.seed} (${rep.tier}) · ℏ=${rep.hbar} · η=${rep.efficiency} · Budget=${rep.shot_budget} shots · Pass F ≥ ${rep.threshold}`;
+
+      const kpiU = document.getElementById('kpi-uniform');
+      kpiU.textContent = `F=${rep.uniform.fidelity.toFixed(4)} (${rep.uniform.passed ? 'PASS' : 'FAIL'})`;
+      kpiU.className = 'kpi-val mono ' + (rep.uniform.passed ? 'ok' : 'bad');
+
+      const kpiA = document.getElementById('kpi-adaptive');
+      kpiA.textContent = `F=${rep.adaptive.fidelity.toFixed(4)} (${rep.adaptive.passed ? 'PASS' : 'FAIL'})`;
+      kpiA.className = 'kpi-val mono ' + (rep.adaptive.passed ? 'ok' : 'bad');
+
+      document.getElementById('kpi-theta').textContent = `${rep.hidden_true.theta_deg}° (est ${rep.pilot.detected_squeezed_deg}°)`;
+
+      const slider = document.getElementById('turn-slider');
+      slider.max = String(rep.turns.length);
+      slider.value = String(rep.turns.length);
+
+      function renderTurnTable(activeTurn) {
+        document.getElementById('turn-tbody').innerHTML = rep.turns.slice(0, activeTurn).map(t => `
+          <tr class="${t.turn === activeTurn ? 'highlight' : ''}">
+            <td class="mono">${t.turn}</td><td class="mono">${t.stage}</td>
+            <td class="mono">${t.phi_deg.toFixed(1)}°</td><td class="mono">${t.shots}</td>
+            <td class="mono">${t.sample_mean.toFixed(3)}</td><td class="mono">${t.sample_var.toFixed(3)}</td>
+          </tr>
+        `).join('');
+      }
+
+      function eigen2x2(V) {
+        const a = V[0][0], b = V[0][1], d = V[1][1];
+        const tr = a + d, det = a * d - b * b;
+        const disc = Math.sqrt(Math.max(0, tr * tr - 4 * det));
+        return {
+          rx: Math.sqrt(0.5 * (tr + disc)),
+          ry: Math.sqrt(Math.max(1e-6, 0.5 * (tr - disc))),
+          angle: 0.5 * Math.atan2(2 * b, a - d),
+        };
+      }
+
+      function drawReplay() {
+        const activeTurn = Number(slider.value);
+        document.getElementById('turn-label').textContent = `${activeTurn} / ${rep.turns.length}`;
+        renderTurnTable(activeTurn);
+
+        const canvas = document.getElementById('phaseCanvas');
+        const ctx = canvas.getContext('2d');
+        const w = canvas.width, h = canvas.height;
+        ctx.clearRect(0, 0, w, h);
+
+        const cx = rep.hidden_true.d[0], cy = rep.hidden_true.d[1];
+        const scale = Math.min(w, h) / 10.0;
+        const toX = x => w / 2 + (x - cx) * scale;
+        const toY = y => h / 2 - (y - cy) * scale;
+
+        ctx.strokeStyle = '#e4e4e2'; ctx.lineWidth = 1;
+        for (let g = -6; g <= 8; g++) {
+          ctx.beginPath(); ctx.moveTo(toX(g), 0); ctx.lineTo(toX(g), h); ctx.stroke();
+          ctx.beginPath(); ctx.moveTo(0, toY(g)); ctx.lineTo(w, toY(g)); ctx.stroke();
+        }
+
+        rep.turns.slice(0, activeTurn).forEach(t => {
+          const isCur = (t.turn === activeTurn);
+          ctx.save();
+          ctx.strokeStyle = isCur ? 'rgba(180, 83, 9, 0.9)' : 'rgba(180, 83, 9, 0.25)';
+          ctx.lineWidth = isCur ? 2.0 : 1.0;
+          ctx.setLineDash(isCur ? [] : [4, 4]);
+          const dx = Math.cos(t.phi_rad) * 4.2, dy = Math.sin(t.phi_rad) * 4.2;
+          ctx.beginPath(); ctx.moveTo(toX(cx - dx), toY(cy - dy)); ctx.lineTo(toX(cx + dx), toY(cy + dy)); ctx.stroke();
+          ctx.restore();
+        });
+
+        function drawEllipse(d, V, color, dashed, fillAlpha) {
+          const e = eigen2x2(V);
+          ctx.save();
+          ctx.translate(toX(d[0]), toY(d[1]));
+          ctx.rotate(-e.angle);
+          ctx.beginPath();
+          ctx.ellipse(0, 0, e.rx * scale, e.ry * scale, 0, 0, Math.PI * 2);
+          ctx.fillStyle = fillAlpha; ctx.fill();
+          ctx.strokeStyle = color; ctx.lineWidth = 2.2;
+          if (dashed) ctx.setLineDash([6, 4]);
+          ctx.stroke();
+          ctx.restore();
+          ctx.beginPath(); ctx.arc(toX(d[0]), toY(d[1]), 3.5, 0, Math.PI * 2); ctx.fillStyle = color; ctx.fill();
+        }
+
+        drawEllipse(rep.hidden_true.d, rep.hidden_true.V, '#0f766e', false, 'rgba(15, 118, 110, 0.10)');
+        if (document.getElementById('toggle-uniform').checked) {
+          drawEllipse(rep.uniform.d, rep.uniform.V, '#d9381e', true, 'rgba(217, 56, 30, 0.06)');
+        }
+
+        const cur = rep.turns[activeTurn - 1];
+        const statusEl = document.getElementById('prefix-status');
+        if (cur && cur.prefix_fit) {
+          drawEllipse(cur.prefix_fit.d, cur.prefix_fit.V, '#09090b', false, 'rgba(9, 9, 11, 0.08)');
+          statusEl.textContent = `PREFIX-ONLY FIT // TURNS 1..${activeTurn} (${cur.stage})`;
+          statusEl.style.color = '#09090b';
+        } else {
+          statusEl.textContent = `TURN ${activeTurn} // COLLECTING PILOT ANGLES (UNDERDETERMINED UNTIL ≥3 ANGLES)`;
+          statusEl.style.color = '#d9381e';
+        }
+        ctx.fillStyle = '#52525b'; ctx.font = '12px monospace';
+        ctx.fillText('x quadrature →', w - 118, h - 14);
+        ctx.fillText('↑ p quadrature', 14, 22);
+      }
+
+      slider.addEventListener('input', drawReplay);
+      document.getElementById('toggle-uniform').addEventListener('change', drawReplay);
+      drawReplay();
+    })();
+  </script>
+</body>
+</html>
