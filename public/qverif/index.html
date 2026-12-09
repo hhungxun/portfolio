@@ -361,6 +361,74 @@
       font: 11px/1.4 ui-monospace, monospace; color: #a1a1aa;
     }
 
+    /* Pricing & Checkout Modal */
+    .price-grid { display: grid; grid-template-columns: repeat(3, 1fr); border: 1px solid var(--line); background: #fff; }
+    .price-card { padding: clamp(22px, 2.6vw, 34px); border-right: 1px solid var(--line); display: flex; flex-direction: column; }
+    .price-card:last-child { border-right: 0; }
+    .price-card.featured { background: #0b0d10; color: #f4f4f5; }
+    .price-card.featured .tag { color: #2dd4bf; }
+    .price-card.featured .p-sub, .price-card.featured li { color: #d4d4d8; }
+    .price-card.featured li::before { background: #2dd4bf; }
+    .price-card h3 { font-size: 20px; letter-spacing: -.03em; margin: 6px 0 4px; font-weight: 800; }
+    .price-num { font: 800 clamp(30px, 3vw, 40px)/1.05 ui-monospace, monospace; letter-spacing: -.04em; margin: 14px 0 6px; }
+    .price-num small { font-size: 13px; font-weight: 500; opacity: .7; }
+    .p-sub { font-size: 13.5px; color: var(--muted); margin: 0 0 18px; min-height: 40px; }
+    .p-list { list-style: none; padding: 0; margin: 0 0 22px; display: grid; gap: 9px; flex: 1; }
+    .p-list li { font-size: 13.5px; color: #27272a; padding-left: 15px; position: relative; line-height: 1.45; }
+    .p-list li::before { content: ""; position: absolute; left: 0; top: 8px; width: 6px; height: 6px; background: var(--teal); }
+    .price-btn {
+      width: 100%; padding: 12px 14px; font: 700 12px ui-monospace, monospace;
+      text-transform: uppercase; letter-spacing: .06em; cursor: pointer;
+      border: 1.5px solid var(--dark); background: #fff; color: var(--dark);
+      transition: all .15s;
+    }
+    .price-btn:hover { background: var(--dark); color: #fff; }
+    .price-card.featured .price-btn { background: #2dd4bf; color: #09090b; border-color: #2dd4bf; }
+    .price-card.featured .price-btn:hover { background: #fff; border-color: #fff; }
+    .pay-strip {
+      border: 1px solid var(--line); border-top: 0; background: var(--subtle);
+      padding: 14px 22px; display: flex; justify-content: space-between; align-items: center;
+      flex-wrap: wrap; gap: 12px; font: 12px ui-monospace, monospace; color: var(--muted);
+    }
+    .pay-strip strong { color: var(--dark); }
+
+    .modal-backdrop {
+      position: fixed; inset: 0; background: rgba(9,9,11,0.72); z-index: 90;
+      display: none; align-items: center; justify-content: center; padding: 18px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-box {
+      background: #fff; border: 2px solid var(--dark); max-width: 520px; width: 100%;
+      padding: 26px 28px; position: relative; max-height: 92vh; overflow-y: auto;
+    }
+    .modal-close {
+      position: absolute; top: 14px; right: 16px; background: transparent; border: 0;
+      font: 700 20px/1 ui-monospace, monospace; cursor: pointer; color: var(--muted);
+    }
+    .modal-box h3 { font-size: 22px; letter-spacing: -.035em; margin: 4px 0 6px; }
+    .m-field { margin: 12px 0; }
+    .m-field label { display: block; font: 700 11px ui-monospace, monospace; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); margin-bottom: 5px; }
+    .m-field input, .m-field select {
+      width: 100%; padding: 9px 11px; border: 1px solid #d4d4d2; font: 14px 'Inter', system-ui, sans-serif;
+      background: #fff; color: var(--dark);
+    }
+    .m-methods { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-top: 6px; }
+    .m-method {
+      padding: 8px 6px; border: 1px solid #d4d4d2; background: var(--subtle);
+      font: 700 10.5px ui-monospace, monospace; cursor: pointer; text-align: center;
+    }
+    .m-method.active { background: var(--dark); color: #fff; border-color: var(--dark); }
+    .m-summary {
+      margin: 14px 0; padding: 11px 13px; background: var(--subtle); border: 1px solid var(--line);
+      font: 11.5px/1.5 ui-monospace, monospace; color: var(--dark); white-space: pre-wrap;
+    }
+    .m-actions { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 14px; }
+    .disc-banner {
+      margin-bottom: 16px; padding: 10px 14px; border: 1px solid var(--line);
+      background: var(--subtle); font: 11.5px/1.5 ui-monospace, monospace; color: var(--muted);
+    }
+    .disc-banner strong { color: var(--dark); }
+
     .cta-strip {
       margin: 44px 0 56px; border: 2px solid var(--dark);
       padding: clamp(24px, 3.2vw, 44px);
@@ -377,7 +445,8 @@
     }
 
     @media (max-width: 960px) {
-      .hero, .viz-grid, .sol-tabs, .sol-body, .donut-wrap { grid-template-columns: 1fr; }
+      .hero, .viz-grid, .sol-tabs, .sol-body, .donut-wrap, .price-grid { grid-template-columns: 1fr; }
+      .price-card { border-right: 0; border-bottom: 1px solid var(--line); }
       .cap-grid { grid-template-columns: repeat(2, 1fr); }
       .cap-card { border-bottom: 1px solid var(--line); }
       .hero-left { border-right: 0; border-bottom: 1px solid var(--line); }
@@ -399,6 +468,7 @@
         <a href="#capabilities">Capabilities</a>
         <a href="#evidence">Live Data</a>
         <a href="#solutions">Solutions</a>
+        <a href="#pricing">Pricing</a>
         <a href="reports.html">Reports</a>
         <a href="mailto:PHY2409025@xmu.edu.my?subject=QVerif%20Inquiry" class="nav-cta">Contact ↗</a>
       </nav>
@@ -521,13 +591,14 @@
     <!-- INTERACTIVE VISUALIZATIONS (4 CHARTS) -->
     <div class="sec-head" id="evidence">
       <div>
-        <span class="tag" id="liveTag">Interactive Live Telemetry · 66 Frontier Episodes</span>
+        <span class="tag" id="liveTag">Exploratory Live Calibration · 66 Scored Episodes</span>
         <h2>Even top AI models fail real physics</h2>
       </div>
       <p>
         Filter benchmarks, click bars, and hover data points to explore live evaluation data across Anthropic, Google, OpenAI, and Meta.
       </p>
     </div>
+    <div class="disc-banner" id="accountingBanner">Loading episode accounting...</div>
 
     <section class="viz-grid">
       <div class="viz-panel">
@@ -650,6 +721,114 @@
         </div>
       </div>
     </section>
+
+    <!-- PRICING & PROCUREMENT -->
+    <div class="sec-head" id="pricing">
+      <div>
+        <span class="tag">Transparent B2B Pricing</span>
+        <h2>Start with a falsifiable 2-week pilot</h2>
+      </div>
+      <p>
+        Every engagement starts with a written pass/fail acceptance bar agreed up front — no black-box retainers, no long lock-ins.
+      </p>
+    </div>
+
+    <section aria-label="Pricing plans">
+      <div class="price-grid">
+        <div class="price-card">
+          <span class="tag">Tier 01 · Free Evaluation</span>
+          <h3>Public Core</h3>
+          <div class="price-num">$0 <small>/ forever</small></div>
+          <p class="p-sub">Inspect code quality, verify sub-ms latency, and run local self-tests before spending a dollar.</p>
+          <ul class="p-list">
+            <li>2 public demo envs (Adaptive CV Tomography + Gaussian Circuit)</li>
+            <li><code>qverif-ci</code> CLI + Gymnasium, Inspect AI &amp; Prime adapters</li>
+            <li>Reproducible <code>Dockerfile</code> + full 35-test pytest suite</li>
+            <li>Downloadable JSON / CSV calibration telemetry</li>
+          </ul>
+          <button class="price-btn" data-plan="free">Request Public Wheel →</button>
+        </div>
+
+        <div class="price-card featured">
+          <span class="tag">Tier 02 · Recommended Start</span>
+          <h3>Falsifiable Paid Pilot</h3>
+          <div class="price-num">$3,500 <small>/ 2-week pilot</small></div>
+          <p class="p-sub">Prove concrete value on your own model checkpoint or real historical physics bug before scaling.</p>
+          <ul class="p-list">
+            <li><strong>Track A (AI Labs):</strong> Watermarked private wheel with all 4 sealed mechanisms + paired 50-seed calibration on your checkpoint</li>
+            <li><strong>OR Track B (Quantum CI):</strong> Blinded historical-defect oracle built for your simulator + GitHub Actions PR gate</li>
+            <li>Unique per-buyer cryptographic salt + SHA-256 verified bundle</li>
+            <li>Written falsification bar agreed before payment</li>
+          </ul>
+          <button class="price-btn" data-plan="pilot">Start Paid Pilot ($3,500) →</button>
+        </div>
+
+        <div class="price-card">
+          <span class="tag">Tier 03 · Production Refresh</span>
+          <h3>Quarterly Retainer</h3>
+          <div class="price-num">$6,500 <small>/ quarter</small></div>
+          <p class="p-sub">Keep private RL gyms ahead of model saturation or maintain physical-oracle CI across every release.</p>
+          <ul class="p-list">
+            <li><strong>Track A:</strong> 1–2 fresh sealed physics mechanisms every quarter + updated multi-model calibration</li>
+            <li><strong>Track B:</strong> New physical-oracle regression fixtures per release + priority defect triage</li>
+            <li>Dedicated founder engineering support &amp; custom conventions</li>
+            <li>Optional mechanism exclusivity scoped separately</li>
+          </ul>
+          <button class="price-btn" data-plan="retainer">Request Retainer SOW →</button>
+        </div>
+      </div>
+
+      <div class="pay-strip">
+        <span><strong>Accepted Payment &amp; Procurement:</strong> Corporate Card (Stripe) · USD/EUR/MYR Bank Wire (Wise Business) · Approved Vendor Subcontract (Mercor / Surge / Prime)</span>
+        <span>Formal Invoice &amp; W-8BEN Provided</span>
+      </div>
+    </section>
+
+    <!-- INTERACTIVE CHECKOUT & INVOICE MODAL -->
+    <div class="modal-backdrop" id="payModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div class="modal-box">
+        <button class="modal-close" id="modalClose" aria-label="Close">×</button>
+        <span class="tag" id="modalKicker">QVerif Checkout &amp; Procurement</span>
+        <h3 id="modalTitle">Start Falsifiable Paid Pilot</h3>
+        <div class="m-field">
+          <label for="mPlan">Selected Plan</label>
+          <select id="mPlan">
+            <option value="free">Public Core Evaluation ($0)</option>
+            <option value="pilot" selected>Falsifiable Paid Pilot ($3,500 one-time · 2 weeks)</option>
+            <option value="retainer">Production Quarterly Retainer ($6,500 / quarter)</option>
+          </select>
+        </div>
+        <div class="m-field">
+          <label for="mTrack">Customer Track</label>
+          <select id="mTrack">
+            <option value="Track B: Quantum / Photonics Software CI (Blinded Defect Pilot)">Track B: Quantum / Photonics Software CI (Blinded Defect Pilot)</option>
+            <option value="Track A: AI Post-Training / RLVR &amp; Evals (4 Sealed Mechanisms)">Track A: AI Post-Training / RLVR &amp; Evals (4 Sealed Mechanisms)</option>
+            <option value="Both Tracks (RLVR + CI Gate)">Both Tracks (RLVR + CI Gate)</option>
+          </select>
+        </div>
+        <div class="m-field">
+          <label for="mCompany">Company / Lab Name</label>
+          <input id="mCompany" type="text" placeholder="e.g. Xanadu, Prime Intellect, Acme Quantum" />
+        </div>
+        <div class="m-field">
+          <label for="mEmail">Work Email</label>
+          <input id="mEmail" type="email" placeholder="name@company.com" />
+        </div>
+        <div class="m-field">
+          <label>Preferred Payment / Procurement Method</label>
+          <div class="m-methods" id="mMethods">
+            <button type="button" class="m-method active" data-method="Stripe Card Link">Card (Stripe)</button>
+            <button type="button" class="m-method" data-method="Wise Business Wire / Invoice">Wire / Invoice</button>
+            <button type="button" class="m-method" data-method="Vendor Subcontract (Mercor/Surge/Prime)">Vendor Subcontract</button>
+          </div>
+        </div>
+        <div class="m-summary" id="mSummary"></div>
+        <div class="m-actions">
+          <button type="button" class="btn-primary" id="mProceedBtn">Proceed to Payment / Invoice →</button>
+          <button type="button" class="btn-secondary" id="mCopyBtn">Copy Order Summary</button>
+        </div>
+      </div>
+    </div>
 
     <!-- CTA TO REPORTS -->
     <section class="cta-strip">
@@ -991,7 +1170,16 @@
       const liveCatRuns = liveRuns.filter(r => r.env === 'weyl-wigner').sort((a, b) => b.pass_pct - a.pass_pct);
       const liveQecRuns = liveRuns.filter(r => r.env === 'stabilizer-qec').sort((a, b) => b.pass_pct - a.pass_pct);
       const totalEpCount = liveRuns.reduce((s, r) => s + r.total, 0);
-      document.getElementById('liveTag').textContent = `Interactive Live Telemetry · ${totalEpCount} Frontier Episodes`;
+      const acct = data.live_eval_accounting;
+      document.getElementById('liveTag').textContent = `Exploratory Live Calibration · ${totalEpCount} Scored Episodes`;
+      if (acct) {
+        document.getElementById('accountingBanner').innerHTML =
+          `<strong>Transparency Disclosure (n=6 exploratory runs):</strong> ` +
+          `${acct.total_non_mock_episodes} non-mock episodes recorded on disk · ` +
+          `${acct.excluded_chat_error_episodes} excluded (>50% upstream API/token-cap errors) · ` +
+          `${acct.scored_displayed_episodes} scored below · ` +
+          `Of ${acct.tool_enabled_episodes} tool-enabled episodes, models actually executed Python in <strong>${acct.python_executed_episodes}</strong>.`;
+      }
 
       const barFilterPills = [...document.querySelectorAll('#barFilterPills .mini-pill')];
       const barsEl = document.getElementById('modelBars');
@@ -1548,6 +1736,86 @@ Track B (Quantum / Photonics Software CI):
         }
       };
       renderTrack('ai');
+
+      // ===== INTERACTIVE PRICING & CHECKOUT / INVOICE MODAL =====
+      // Drop in your live Stripe Payment Links here to enable 1-click card checkout immediately:
+      const STRIPE_PAYMENT_LINKS = {
+        pilot: '',     // e.g. 'https://buy.stripe.com/...'
+        retainer: '',  // e.g. 'https://buy.stripe.com/...'
+      };
+
+      const payModal = document.getElementById('payModal');
+      const mPlan = document.getElementById('mPlan');
+      const mTrack = document.getElementById('mTrack');
+      const mCompany = document.getElementById('mCompany');
+      const mEmail = document.getElementById('mEmail');
+      const mSummary = document.getElementById('mSummary');
+      const mProceedBtn = document.getElementById('mProceedBtn');
+      const mCopyBtn = document.getElementById('mCopyBtn');
+      const mMethods = [...document.querySelectorAll('#mMethods .m-method')];
+      let activeMethod = 'Stripe Card Link';
+
+      function updateOrderSummary() {
+        const planVal = mPlan.value;
+        const planText = mPlan.options[mPlan.selectedIndex].text;
+        const comp = mCompany.value.trim() || '[Your Company / Lab]';
+        const em = mEmail.value.trim() || '[your@email.com]';
+        mSummary.textContent =
+          `Plan: ${planText}\nTrack: ${mTrack.value}\nOrg: ${comp} (${em})\nPayment: ${activeMethod}`;
+
+        const hasStripe = activeMethod === 'Stripe Card Link' && STRIPE_PAYMENT_LINKS[planVal];
+        if (planVal === 'free') {
+          mProceedBtn.textContent = 'Request Public Wheel via Email →';
+        } else if (hasStripe) {
+          mProceedBtn.textContent = 'Pay Securely via Stripe →';
+        } else if (activeMethod === 'Stripe Card Link') {
+          mProceedBtn.textContent = 'Request Instant Stripe Payment Link →';
+        } else {
+          mProceedBtn.textContent = 'Request Formal Invoice & SOW →';
+        }
+      }
+
+      function openPayModal(planKey) {
+        mPlan.value = planKey || 'pilot';
+        updateOrderSummary();
+        payModal.classList.add('open');
+      }
+
+      document.querySelectorAll('[data-plan]').forEach(btn => {
+        btn.onclick = () => openPayModal(btn.dataset.plan);
+      });
+      document.getElementById('modalClose').onclick = () => payModal.classList.remove('open');
+      payModal.addEventListener('click', e => { if (e.target === payModal) payModal.classList.remove('open'); });
+      [mPlan, mTrack, mCompany, mEmail].forEach(el => el.addEventListener('input', updateOrderSummary));
+      mMethods.forEach(btn => {
+        btn.onclick = () => {
+          activeMethod = btn.dataset.method;
+          mMethods.forEach(b => b.classList.toggle('active', b === btn));
+          updateOrderSummary();
+        };
+      });
+
+      mProceedBtn.onclick = () => {
+        const planVal = mPlan.value;
+        if (activeMethod === 'Stripe Card Link' && STRIPE_PAYMENT_LINKS[planVal]) {
+          window.open(STRIPE_PAYMENT_LINKS[planVal], '_blank', 'noopener');
+          return;
+        }
+        const subj = encodeURIComponent(`QVerif Order / Pilot Request — ${mPlan.options[mPlan.selectedIndex].text}`);
+        const body = encodeURIComponent(
+          `Hi Heah,\n\nWe'd like to proceed with QVerif:\n\n${mSummary.textContent}\n\nPlease send the payment link / formal invoice and 1-page pilot agreement.\n`
+        );
+        window.location.href = `mailto:PHY2409025@xmu.edu.my?subject=${subj}&body=${body}`;
+      };
+
+      mCopyBtn.onclick = () => {
+        if (navigator.clipboard) {
+          navigator.clipboard.writeText(mSummary.textContent).then(() => {
+            mCopyBtn.textContent = 'Copied ✓';
+            setTimeout(() => { mCopyBtn.textContent = 'Copy Order Summary'; }, 1400);
+          });
+        }
+      };
     })();
   </script>
 </body>

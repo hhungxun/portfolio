@@ -253,6 +253,7 @@
 
     <!-- TAB 3: MODEL ERROR SPECTRUM & LIVE OPENROUTER SHOT AUDIT -->
     <section id="tab-traces" class="panel">
+      <div id="reportsAcctBanner" class="mono" style="margin-bottom:16px; padding:10px 14px; border:1px solid var(--line); background:var(--subtle); font-size:11.5px; color:var(--muted);"></div>
       <div class="heat-wrap">
         <div style="display:flex; justify-content:space-between; align-items:baseline; flex-wrap:wrap; gap:10px;">
           <div>
@@ -829,6 +830,15 @@
       }
 
       // Live Multi-Model OpenRouter Interactive Explorer
+      if (data.live_eval_accounting) {
+        const a = data.live_eval_accounting;
+        document.getElementById('reportsAcctBanner').innerHTML =
+          `<strong style="color:#09090b;">Exploratory Calibration Disclosure:</strong> ` +
+          `${a.total_non_mock_episodes} non-mock episodes on disk · ` +
+          `${a.excluded_chat_error_episodes} excluded (&gt;50% API/token-cap errors) · ` +
+          `${a.scored_displayed_episodes} scored below · ` +
+          `Python executed in ${a.python_executed_episodes}/${a.tool_enabled_episodes} tool-enabled episodes.`;
+      }
       const liveRuns = (data.live_openrouter_runs || []).slice().sort((a, b) => {
         if (a.env !== b.env) return a.env === 'adaptive-gaussian' ? -1 : 1;
         return b.pass_pct - a.pass_pct;

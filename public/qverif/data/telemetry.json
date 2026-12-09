@@ -1,12 +1,12 @@
 {
   "meta": {
-    "version": "0.6.0",
-    "git_sha": "a937a57",
+    "version": "0.6.1",
+    "git_sha": "a51a6b7",
     "host": "x86_64",
     "python": "3.13.18",
     "blas_threads": "1",
     "sealed_included": true,
-    "generated_at_unix": 1796790480
+    "generated_at_unix": 1796800732
   },
   "environments": [
     {
@@ -21,13 +21,13 @@
       },
       "grader_latency": {
         "p50_ms": 0.144,
-        "p95_ms": 0.166,
-        "p99_ms": 0.257
+        "p95_ms": 0.152,
+        "p99_ms": 0.156
       },
       "e2e_latency": {
-        "p50_ms": 0.751,
-        "p95_ms": 0.861,
-        "p99_ms": 1.078
+        "p50_ms": 0.749,
+        "p95_ms": 0.764,
+        "p99_ms": 0.783
       },
       "tiers": [
         {
@@ -91,13 +91,13 @@
       },
       "grader_latency": {
         "p50_ms": 0.055,
-        "p95_ms": 0.062,
-        "p99_ms": 0.065
+        "p95_ms": 0.06,
+        "p99_ms": 0.064
       },
       "e2e_latency": {
-        "p50_ms": 0.491,
-        "p95_ms": 0.513,
-        "p99_ms": 0.611
+        "p50_ms": 0.486,
+        "p95_ms": 0.503,
+        "p99_ms": 0.607
       },
       "summary": "2-mode squeezing + beam splitter + asymmetric loss with randomized hbar in {1,2}, xp/xxpp ordering, and convention-sensitive entries."
     },
@@ -112,14 +112,14 @@
         "total": 120
       },
       "grader_latency": {
-        "p50_ms": 0.104,
-        "p95_ms": 0.118,
-        "p99_ms": 0.124
+        "p50_ms": 0.103,
+        "p95_ms": 0.113,
+        "p99_ms": 0.118
       },
       "e2e_latency": {
-        "p50_ms": 0.395,
-        "p95_ms": 0.498,
-        "p99_ms": 0.519
+        "p50_ms": 0.388,
+        "p95_ms": 0.501,
+        "p99_ms": 0.506
       },
       "tiers": [
         {
@@ -183,14 +183,14 @@
         "total": 40
       },
       "grader_latency": {
-        "p50_ms": 0.239,
-        "p95_ms": 0.466,
-        "p99_ms": 0.505
+        "p50_ms": 0.232,
+        "p95_ms": 0.452,
+        "p99_ms": 0.465
       },
       "e2e_latency": {
-        "p50_ms": 1.468,
-        "p95_ms": 2.197,
-        "p99_ms": 2.266
+        "p50_ms": 1.437,
+        "p95_ms": 2.106,
+        "p99_ms": 2.221
       },
       "summary": "Haar-rotated 2-qubit Lindbladians (matched rank-[2,2,2] 3-jump classes) testing uniqueness, spectral gap, and manifold-equivalent PSD steady states."
     },
@@ -214,13 +214,13 @@
       },
       "grader_latency": {
         "p50_ms": 0.042,
-        "p95_ms": 0.051,
-        "p99_ms": 0.055
+        "p95_ms": 0.044,
+        "p99_ms": 0.052
       },
       "e2e_latency": {
-        "p50_ms": 0.181,
-        "p95_ms": 0.197,
-        "p99_ms": 0.243
+        "p50_ms": 0.18,
+        "p95_ms": 0.192,
+        "p99_ms": 0.237
       },
       "summary": "Pure-loss displaced Schrodinger cat states testing exact non-Gaussian Wigner negativity fringes, 1/(pi*hbar) normalization, photon attenuation, and decoherence purity."
     },
@@ -244,13 +244,13 @@
       },
       "grader_latency": {
         "p50_ms": 0.042,
-        "p95_ms": 0.049,
-        "p99_ms": 0.068
+        "p95_ms": 0.047,
+        "p99_ms": 0.054
       },
       "e2e_latency": {
         "p50_ms": 0.481,
-        "p95_ms": 1.376,
-        "p99_ms": 1.645
+        "p95_ms": 1.389,
+        "p99_ms": 1.646
       },
       "summary": "Clifford-conjugated [[5,1,3]], [[7,1,3]], and degenerate [[9,1,3]] codes with F2-scrambled generators verifying exact syndrome, minimum-weight recovery equivalence, and logical Pauli effect."
     }
@@ -610,6 +610,7 @@
       "mean_fidelity": 0.8217,
       "mean_shots": 230.0,
       "mean_python_calls": 0.0,
+      "python_executed_episodes": 0,
       "mean_tokens": 8641.0,
       "failure_categories": {
         "passed": 3,
@@ -876,6 +877,7 @@
       "mean_fidelity": 0.8333,
       "mean_shots": 0.0,
       "mean_python_calls": 0.0,
+      "python_executed_episodes": 0,
       "mean_tokens": 2538.0,
       "failure_categories": {
         "passed": 5,
@@ -1004,6 +1006,7 @@
       "mean_fidelity": 0.3333,
       "mean_shots": 0.0,
       "mean_python_calls": 1.2,
+      "python_executed_episodes": 4,
       "mean_tokens": 9447.0,
       "failure_categories": {
         "passed": 2,
@@ -1182,6 +1185,7 @@
       "mean_fidelity": 0.8498,
       "mean_shots": 240.0,
       "mean_python_calls": 2.2,
+      "python_executed_episodes": 6,
       "mean_tokens": 12553.0,
       "failure_categories": {
         "passed": 2,
@@ -1545,6 +1549,7 @@
       "mean_fidelity": 0.6182,
       "mean_shots": 210.0,
       "mean_python_calls": 2.8,
+      "python_executed_episodes": 5,
       "mean_tokens": 17124.0,
       "failure_categories": {
         "low_fidelity": 4,
@@ -2015,6 +2020,7 @@
       "mean_fidelity": 0.0,
       "mean_shots": 0.0,
       "mean_python_calls": 0.0,
+      "python_executed_episodes": 0,
       "mean_tokens": 447.0,
       "failure_categories": {
         "other": 6
@@ -2142,6 +2148,7 @@
       "mean_fidelity": 0.0,
       "mean_shots": 0.0,
       "mean_python_calls": 0.0,
+      "python_executed_episodes": 0,
       "mean_tokens": 2027.0,
       "failure_categories": {
         "other": 1,
@@ -2270,6 +2277,7 @@
       "mean_fidelity": 0.0,
       "mean_shots": 0.0,
       "mean_python_calls": 0.0,
+      "python_executed_episodes": 0,
       "mean_tokens": 450.0,
       "failure_categories": {
         "convention_or_math": 6
@@ -2397,6 +2405,7 @@
       "mean_fidelity": 0.0,
       "mean_shots": 0.0,
       "mean_python_calls": 0.0,
+      "python_executed_episodes": 0,
       "mean_tokens": 2655.0,
       "failure_categories": {
         "json_parse_failure": 6
@@ -2524,6 +2533,7 @@
       "mean_fidelity": 0.6522,
       "mean_shots": 160.0,
       "mean_python_calls": 0.0,
+      "python_executed_episodes": 0,
       "mean_tokens": 3466.0,
       "failure_categories": {
         "passed": 1,
@@ -2749,6 +2759,7 @@
       "mean_fidelity": 0.0,
       "mean_shots": 0.0,
       "mean_python_calls": 0.0,
+      "python_executed_episodes": 0,
       "mean_tokens": 1084.0,
       "failure_categories": {
         "json_parse_failure": 6
@@ -2863,5 +2874,13 @@
         }
       ]
     }
-  ]
+  ],
+  "live_eval_accounting": {
+    "total_non_mock_episodes": 102,
+    "excluded_chat_error_episodes": 36,
+    "scored_displayed_episodes": 66,
+    "tool_enabled_episodes": 54,
+    "python_executed_episodes": 15,
+    "note": "Exploratory 6-seed calibration runs (95% Wilson CI shown). Runs where >50% of episodes hit upstream API or token-cap errors are excluded from averages and accounted for explicitly."
+  }
 }
