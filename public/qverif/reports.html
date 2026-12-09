@@ -152,7 +152,7 @@
       font: 12px ui-monospace, monospace; color: var(--muted);
       display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px;
     }
-    .nav-drop { position: relative; }
+    .nav-drop { position: relative; padding-block: 6px; margin-block: -6px; }
     .nav-drop-btn {
       font: 12px/1.4 ui-monospace, monospace;
       text-transform: uppercase; letter-spacing: .07em;
@@ -161,29 +161,44 @@
     }
     .nav-drop-btn:hover { color: var(--red); }
     .nav-drop-menu {
-      position: absolute; top: calc(100% + 14px); left: -16px;
-      width: 300px; background: #fff;
-      border: 1px solid var(--dark);
-      box-shadow: 0 18px 40px rgba(9, 9, 11, 0.14);
-      padding: 14px; display: none; z-index: 60;
+      position: absolute; top: calc(100% + 6px); left: -14px;
+      width: 336px; background: #fff;
+      border: 1px solid rgba(9, 9, 11, 0.14);
+      border-radius: 10px;
+      box-shadow: 0 22px 48px rgba(9, 9, 11, 0.13), 0 4px 12px rgba(9, 9, 11, 0.06);
+      padding: 12px; z-index: 60;
+      opacity: 0; visibility: hidden; pointer-events: none;
+      transform: translateY(-4px);
+      transition: opacity .16s ease, transform .16s ease, visibility .16s ease;
     }
-    .nav-drop.open .nav-drop-menu { display: block; }
+    .nav-drop-menu::before {
+      content: ""; position: absolute; top: -16px; left: 0; right: 0; height: 18px;
+    }
+    .nav-drop.open .nav-drop-menu {
+      opacity: 1; visibility: visible; pointer-events: auto; transform: translateY(0);
+    }
     .nav-drop-heading {
-      font: 11px/1.2 "Inter", sans-serif; color: var(--muted);
-      margin: 0 0 10px 8px; letter-spacing: .02em;
+      font: 600 11px/1.2 "Inter", sans-serif; color: #71717a;
+      margin: 2px 0 8px 10px; letter-spacing: .04em; text-transform: uppercase;
     }
     .nav-drop-item {
-      display: block; padding: 9px 10px; text-decoration: none;
-      border-radius: 3px; transition: background .12s;
+      display: block; padding: 10px 12px; text-decoration: none;
+      border-radius: 7px; transition: background .14s ease;
     }
-    .nav-drop-item:hover { background: var(--subtle); }
+    .nav-drop-item:hover { background: #f4f4f2; }
     .nav-drop-title {
-      display: block; font: 700 17px/1.25 "Inter", sans-serif;
-      letter-spacing: -.025em; color: var(--dark);
+      display: flex; align-items: center; justify-content: space-between;
+      font: 700 15.5px/1.25 "Inter", sans-serif;
+      letter-spacing: -.02em; color: var(--dark);
+    }
+    .nav-drop-title::after {
+      content: "→"; font: 12px ui-monospace, monospace; color: var(--red);
+      opacity: 0; transform: translateX(-4px); transition: opacity .14s ease, transform .14s ease;
     }
     .nav-drop-item:hover .nav-drop-title { color: var(--red); }
+    .nav-drop-item:hover .nav-drop-title::after { opacity: 1; transform: translateX(0); }
     .nav-drop-sub {
-      display: block; font: 12px/1.4 "Inter", sans-serif;
+      display: block; font: 12.5px/1.4 "Inter", sans-serif;
       color: var(--muted); margin-top: 2px;
     }
   </style>

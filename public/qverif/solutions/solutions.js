@@ -1,24 +1,55 @@
 (function () {
-  // Notion-style Solutions dropdown
+  // Notion-style Solutions dropdown with hover grace timer + click-to-toggle
   document.querySelectorAll(".nav-drop").forEach(function (drop) {
     var btn = drop.querySelector(".nav-drop-btn");
     if (!btn) return;
 
+    var closeTimer = null;
+    var pinned = false;
+
+    function cancelClose() {
+      if (closeTimer) {
+        clearTimeout(closeTimer);
+        closeTimer = null;
+      }
+    }
+
     function setOpen(open) {
+      cancelClose();
       drop.classList.toggle("open", open);
       btn.setAttribute("aria-expanded", open ? "true" : "false");
+      if (!open) pinned = false;
+    }
+
+    function scheduleClose() {
+      if (pinned) return;
+      cancelClose();
+      closeTimer = setTimeout(function () {
+        setOpen(false);
+      }, 220);
     }
 
     btn.addEventListener("click", function (e) {
       e.stopPropagation();
-      setOpen(!drop.classList.contains("open"));
+      if (drop.classList.contains("open") && pinned) {
+        setOpen(false);
+      } else {
+        pinned = true;
+        setOpen(true);
+      }
     });
 
     drop.addEventListener("mouseenter", function () {
-      if (window.matchMedia("(hover: hover)").matches) setOpen(true);
+      if (window.matchMedia("(hover: hover)").matches) {
+        cancelClose();
+        setOpen(true);
+      }
     });
+
     drop.addEventListener("mouseleave", function () {
-      if (window.matchMedia("(hover: hover)").matches) setOpen(false);
+      if (window.matchMedia("(hover: hover)").matches) {
+        scheduleClose();
+      }
     });
 
     document.addEventListener("click", function (e) {
