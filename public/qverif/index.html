@@ -661,14 +661,16 @@
     <section class="demo-sec" id="demo" aria-label="Technical demo video">
       <div class="demo-top">
         <div>
-          <span class="tag">18s Film · Audio Enabled</span>
+          <span class="tag">32s Film · Audio Enabled</span>
           <h2>A simulator bug that passed pytest</h2>
         </div>
         <div class="demo-chapters" id="demoChapters">
           <button type="button" class="demo-chap active" data-seek="0">0:00 Surface</button>
-          <button type="button" class="demo-chap" data-seek="4">0:04 Contradiction</button>
-          <button type="button" class="demo-chap" data-seek="9">0:09 Repair</button>
-          <button type="button" class="demo-chap" data-seek="15">0:15 QVerif</button>
+          <button type="button" class="demo-chap" data-seek="2">0:02 Physical oracle</button>
+          <button type="button" class="demo-chap" data-seek="9">0:09 Upstream proof</button>
+          <button type="button" class="demo-chap" data-seek="15.5">0:15.5 Adaptive training</button>
+          <button type="button" class="demo-chap" data-seek="22.5">0:22.5 Sealed grader</button>
+          <button type="button" class="demo-chap" data-seek="28.5">0:28.5 QVerif</button>
         </div>
       </div>
       <div class="demo-frame">
@@ -1908,11 +1910,13 @@ Track B (Quantum / Photonics Software CI):
           vid.play().catch(() => {});
         });
       });
-      vid.addEventListener('timeupdate', () => {
+      function syncChapter() {
         const t = vid.currentTime;
         const activeIdx = btns.reduce((active, btn, i) => t >= Number(btn.dataset.seek) ? i : active, 0);
         btns.forEach((b, i) => b.classList.toggle('active', i === activeIdx));
-      });
+      }
+      vid.addEventListener('timeupdate', syncChapter);
+      vid.addEventListener('seeked', syncChapter);
     })();
   </script>
 </body>
