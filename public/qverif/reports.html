@@ -205,7 +205,7 @@
           <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:10px; flex-wrap:wrap;">
             <div>
               <h2>Log-Scale Latency Horizon (vs. 100 ms Ceiling)</h2>
-              <div class="sub">All 5 deterministic verifiers run 125×–1,700× faster than the 100 ms RL training ceiling.</div>
+              <div class="sub">All 6 deterministic verifiers run 125×–1,700× faster than the 100 ms RL training ceiling.</div>
             </div>
             <div class="model-pills" id="latPctPills" style="margin-bottom:0;">
               <button class="model-pill" data-p="p50_ms">p50</button>
@@ -482,6 +482,7 @@
           'ctqw-hidden-graph-id': 'Quantum Walk',
           'lindblad-symmetry-sectors': 'Lindblad Symmetry',
           'weyl-wigner-nongaussian-cat': 'Weyl-Wigner Cat',
+          'stabilizer-qec-clifford-codes': 'Stabilizer QEC',
         };
 
         data.environments.forEach((e, idx) => {
@@ -845,7 +846,9 @@
         const run = liveRuns[idx];
         if (!run) return;
         [...pillWrap.children].forEach((b, i) => b.classList.toggle('active', i === idx));
-        const envTag = run.env === 'weyl-wigner' ? 'Weyl–Wigner Cat (Sealed)' : `CV Tomography (${run.tier})`;
+        const envTag = run.env === 'weyl-wigner'
+          ? 'Weyl–Wigner Cat (Sealed)'
+          : (run.env === 'stabilizer-qec' ? 'Stabilizer QEC (Sealed)' : `CV Tomography (${run.tier})`);
         metaEl.textContent =
           `${run.model} · ${envTag} · ${run.mode} · ${run.passed}/${run.total} (${run.pass_pct.toFixed(1)}%)` +
           ` · Mean Score=${run.mean_fidelity.toFixed(3)} · Avg Python=${run.mean_python_calls.toFixed(1)}` +
@@ -856,10 +859,28 @@
           .map(([k, v]) => `<span class="cat-pill ${k === 'passed' ? 'ok' : 'bad'}">${k.replace(/_/g, ' ')}: ${v}</span>`)
           .join('');
 
+        const esc = s => String(s || '').replace(/[&<>]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]));
         const isTomo = run.env === 'adaptive-gaussian' || !run.env;
         visEl.innerHTML = run.episodes.map(ep => {
           const col = ep.passed ? '#0f766e' : '#d9381e';
           const barPct = isTomo ? Math.round((ep.shots_used / 240) * 100) : (ep.passed ? 100 : 12);
+          const steps = ep.trajectory || [];
+          const traceHtml = steps.length ? `
+            <details style="margin-top:8px; border-top:1px solid #e4e4e2; padding-top:6px;">
+              <summary class="mono" style="cursor:pointer; font-size:11px; color:#52525b;">Inspect Turn-by-Turn Trajectory (${steps.length} step${steps.length === 1 ? '' : 's'})</summary>
+              <div style="margin-top:6px; display:grid; gap:5px;">
+                ${steps.map(st => `
+                  <div style="background:#0b0d10; color:#e4e4e7; padding:7px 9px; font:11px/1.45 ui-monospace,monospace;">
+                    <div style="color:${st.kind === 'python' ? '#2dd4bf' : (st.kind === 'error' ? '#ff6b52' : '#f59e0b')}; font-weight:700;">
+                      STEP ${st.step} · ${esc(st.summary)}
+                    </div>
+                    ${st.detail ? `<pre style="margin:4px 0 0; white-space:pre-wrap; color:#d4d4d8; font-size:10.5px;">${esc(st.detail)}</pre>` : ''}
+                    ${st.output ? `<div style="margin-top:3px; color:#a1a1aa;">↳ ${esc(st.output)}</div>` : ''}
+                  </div>
+                `).join('')}
+              </div>
+            </details>
+          ` : '';
           return `
             <div class="shot-bar-wrap">
               <div class="mono" style="display:flex; justify-content:space-between; font-size:12px;">
@@ -871,6 +892,7 @@
                 <span>${isTomo ? `Shots used: ${ep.shots_used} / 240 (${240 - ep.shots_used} unused)` : `Category: ${(ep.failure_category || ep.reason).replace(/_/g, ' ')}`}</span>
                 <span>${ep.reason}</span>
               </div>
+              ${traceHtml}
             </div>
           `;
         }).join('');
@@ -878,7 +900,7 @@
 
       if (liveRuns.length) {
         pillWrap.innerHTML = liveRuns.map((r, i) => {
-          const envBadge = r.env === 'weyl-wigner' ? 'CAT' : 'TOMO';
+          const envBadge = r.env === 'weyl-wigner' ? 'CAT' : (r.env === 'stabilizer-qec' ? 'QEC' : 'TOMO');
           const modeBadge = r.mode === 'python-tool' ? '+PY' : '0-TOOL';
           return `<button class="model-pill" data-idx="${i}">${shortModel(r.model)} [${envBadge} ${modeBadge}] ${Math.round(r.pass_pct)}%</button>`;
         }).join('');
