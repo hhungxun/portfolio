@@ -5,7 +5,7 @@ window.QVERIF_TELEMETRY = {
     "python": "3.13.18",
     "blas_threads": "1",
     "sealed_included": true,
-    "generated_at_unix": 1796786056
+    "generated_at_unix": 1796786407
   },
   "environments": [
     {
@@ -19,14 +19,14 @@ window.QVERIF_TELEMETRY = {
         "total": 240
       },
       "grader_latency": {
-        "p50_ms": 0.147,
-        "p95_ms": 0.156,
+        "p50_ms": 0.146,
+        "p95_ms": 0.155,
         "p99_ms": 0.158
       },
       "e2e_latency": {
-        "p50_ms": 0.769,
-        "p95_ms": 0.783,
-        "p99_ms": 0.795
+        "p50_ms": 0.766,
+        "p95_ms": 0.781,
+        "p99_ms": 0.8
       },
       "tiers": [
         {
@@ -89,14 +89,14 @@ window.QVERIF_TELEMETRY = {
         "total": 80
       },
       "grader_latency": {
-        "p50_ms": 0.057,
-        "p95_ms": 0.059,
-        "p99_ms": 0.065
+        "p50_ms": 0.055,
+        "p95_ms": 0.095,
+        "p99_ms": 0.108
       },
       "e2e_latency": {
-        "p50_ms": 0.501,
-        "p95_ms": 0.521,
-        "p99_ms": 0.618
+        "p50_ms": 0.503,
+        "p95_ms": 0.721,
+        "p99_ms": 0.836
       },
       "summary": "2-mode squeezing + beam splitter + asymmetric loss with randomized hbar in {1,2}, xp/xxpp ordering, and convention-sensitive entries."
     },
@@ -111,14 +111,14 @@ window.QVERIF_TELEMETRY = {
         "total": 120
       },
       "grader_latency": {
-        "p50_ms": 0.111,
-        "p95_ms": 0.119,
-        "p99_ms": 0.14
+        "p50_ms": 0.104,
+        "p95_ms": 0.116,
+        "p99_ms": 0.119
       },
       "e2e_latency": {
-        "p50_ms": 0.392,
-        "p95_ms": 0.504,
-        "p99_ms": 0.539
+        "p50_ms": 0.398,
+        "p95_ms": 0.503,
+        "p99_ms": 0.505
       },
       "tiers": [
         {
@@ -182,14 +182,14 @@ window.QVERIF_TELEMETRY = {
         "total": 40
       },
       "grader_latency": {
-        "p50_ms": 0.234,
-        "p95_ms": 0.42,
-        "p99_ms": 0.425
+        "p50_ms": 0.262,
+        "p95_ms": 0.415,
+        "p99_ms": 0.42
       },
       "e2e_latency": {
-        "p50_ms": 1.467,
-        "p95_ms": 2.093,
-        "p99_ms": 2.106
+        "p50_ms": 1.694,
+        "p95_ms": 2.061,
+        "p99_ms": 2.079
       },
       "summary": "Haar-rotated 2-qubit Lindbladians (matched rank-[2,2,2] 3-jump classes) testing uniqueness, spectral gap, and manifold-equivalent PSD steady states."
     }
@@ -571,80 +571,6 @@ window.QVERIF_TELEMETRY = {
           "shots_used": 60,
           "python_calls": 4,
           "reason": "ok"
-        }
-      ]
-    },
-    {
-      "source_file": "reports/evals/qwen3.8-flash-medium.jsonl",
-      "model": "qwen/qwen3.8-flash",
-      "tier": "medium",
-      "mode": "no-tools",
-      "passed": 0,
-      "total": 3,
-      "pass_pct": 0.0,
-      "mean_fidelity": 0.0,
-      "mean_python_calls": 0.0,
-      "episodes": [
-        {
-          "seed": 50000,
-          "passed": false,
-          "fidelity": 0.0,
-          "shots_used": 60,
-          "python_calls": 0,
-          "reason": "chat_error:RuntimeError"
-        },
-        {
-          "seed": 50001,
-          "passed": false,
-          "fidelity": 0.0,
-          "shots_used": 0,
-          "python_calls": 0,
-          "reason": "chat_error:RuntimeError"
-        },
-        {
-          "seed": 50002,
-          "passed": false,
-          "fidelity": 0.0,
-          "shots_used": 240,
-          "python_calls": 0,
-          "reason": "chat_error:RuntimeError"
-        }
-      ]
-    },
-    {
-      "source_file": "reports/evals/qwen3.8-flash-medium.jsonl",
-      "model": "qwen/qwen3.8-flash",
-      "tier": "medium",
-      "mode": "python-tool",
-      "passed": 0,
-      "total": 3,
-      "pass_pct": 0.0,
-      "mean_fidelity": 0.0,
-      "mean_python_calls": 0.0,
-      "episodes": [
-        {
-          "seed": 50000,
-          "passed": false,
-          "fidelity": 0.0,
-          "shots_used": 120,
-          "python_calls": 0,
-          "reason": "json_parse_failure"
-        },
-        {
-          "seed": 50001,
-          "passed": false,
-          "fidelity": 0.0,
-          "shots_used": 0,
-          "python_calls": 0,
-          "reason": "chat_error:RuntimeError"
-        },
-        {
-          "seed": 50002,
-          "passed": false,
-          "fidelity": 0.0,
-          "shots_used": 0,
-          "python_calls": 0,
-          "reason": "chat_error:RuntimeError"
         }
       ]
     }

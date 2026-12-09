@@ -1,113 +1,116 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>QVerif Inspector — Phase-Space Replay &amp; Telemetry</title>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>QVerif — Verifier Inspector</title>
   <style>
-    :root {
-      --paper: #faf9f6;
-      --paper-2: #f2f0ea;
-      --ink: #161614;
-      --ink-2: #4a4945;
-      --muted: #76746e;
-      --rule: #dcd8ce;
-      --accent: #0f4c5c;
-      --ok: #1b6b46;
-      --bad: #a62c2b;
-      --warn: #9a5b13;
-      --serif: "Iowan Old Style", "Palatino Linotype", Georgia, serif;
-      --sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-      --mono: "JetBrains Mono", "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; color: #09090b; background: #fff;
+      font: 15px/1.5 "Inter", Arial, Helvetica, sans-serif;
+      --red: #d9381e; --teal: #0f766e; --line: #c7c8c7; --muted: #535355; --subtle: #f4f4f3;
     }
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    body { background: var(--paper); color: var(--ink); font-family: var(--sans); font-size: 14px; line-height: 1.55; }
+    .mono, th, .tab-btn, .kpi-label, .topbar { font-family: ui-monospace, "JetBrains Mono", monospace; }
     .topbar {
-      border-bottom: 1px solid var(--rule); background: #fff;
-      padding: 14px 28px; display: flex; align-items: center; justify-content: space-between;
-      flex-wrap: wrap; gap: 12px; position: sticky; top: 0; z-index: 10;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 12px 4vw; border-bottom: 2px solid #09090b; background: #fff;
+      position: sticky; top: 0; z-index: 10; flex-wrap: wrap; gap: 12px; font-size: 12px;
     }
-    .topbar a { color: var(--ink-2); text-decoration: none; font-size: 0.88rem; }
-    .topbar a:hover { color: var(--ink); }
+    .topbar a { color: #09090b; text-decoration: none; text-transform: uppercase; letter-spacing: .06em; }
+    .topbar a:hover { color: var(--red); }
+    .mark {
+      display: inline-block; width: 22px; height: 16px; margin-right: 8px; vertical-align: -2px;
+      background: repeating-linear-gradient(113deg, var(--red) 0 4px, transparent 4px 6px);
+    }
     .tabs { display: flex; gap: 6px; flex-wrap: wrap; }
     .tab-btn {
-      background: transparent; border: 1px solid var(--rule); color: var(--ink-2);
-      padding: 6px 12px; border-radius: 4px; font-size: 0.82rem; font-weight: 600; cursor: pointer;
+      background: #fff; border: 1px solid var(--line); color: #09090b;
+      padding: 6px 12px; font-size: 12px; cursor: pointer; text-transform: uppercase; letter-spacing: .05em;
     }
-    .tab-btn.active { background: var(--ink); color: var(--paper); border-color: var(--ink); }
-    .wrap { max-width: 1080px; margin: 28px auto; padding: 0 28px 60px; }
+    .tab-btn.active { background: #09090b; color: #fff; border-color: #09090b; }
+
+    .wrap { max-width: 1480px; margin: 28px auto; padding: 0 4vw 60px; }
     .panel { display: none; }
     .panel.active { display: block; }
-    .grid-2 { display: grid; grid-template-columns: 1.15fr 1fr; gap: 22px; }
+    .grid-2 { display: grid; grid-template-columns: 1.15fr 1fr; border: 1px solid var(--line); }
     @media (max-width: 900px) { .grid-2 { grid-template-columns: 1fr; } }
-    .card { background: #fff; border: 1px solid var(--rule); border-radius: 4px; padding: 20px; }
-    .card h2 { font-family: var(--serif); font-size: 1.18rem; font-weight: 600; margin-bottom: 4px; }
-    .sub { color: var(--muted); font-size: 0.84rem; margin-bottom: 14px; }
-    canvas { width: 100%; height: 420px; background: #fdfcf9; border: 1px solid var(--rule); border-radius: 4px; display: block; }
+    .cell { padding: 24px; }
+    .cell + .cell { border-left: 1px solid var(--line); }
+    @media (max-width: 900px) { .cell + .cell { border-left: 0; border-top: 1px solid var(--line); } }
+
+    h2 { font-size: 24px; letter-spacing: -.045em; margin: 0 0 6px; }
+    .sub { color: var(--muted); font-size: 13px; margin-bottom: 14px; }
+    canvas {
+      width: 100%; height: 420px; display: block; border: 1px solid var(--line);
+      background-color: #fafaf9;
+    }
     .controls { display: flex; align-items: center; justify-content: space-between; gap: 14px; margin-top: 12px; flex-wrap: wrap; }
-    input[type="range"] { flex: 1; accent-color: var(--accent); min-width: 150px; }
-    .legend { display: flex; gap: 14px; flex-wrap: wrap; font-size: 0.78rem; color: var(--ink-2); margin-top: 10px; }
-    .dot { display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin-right: 5px; }
-    .mono { font-family: var(--mono); }
-    table { width: 100%; border-collapse: collapse; font-size: 0.82rem; margin-top: 10px; }
-    th, td { padding: 9px 10px; text-align: left; border-bottom: 1px solid var(--rule); }
-    th { font-family: var(--mono); font-size: 0.7rem; color: var(--muted); text-transform: uppercase; background: var(--paper-2); }
-    .kpi-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 14px; }
-    .kpi { background: var(--paper); border: 1px solid var(--rule); border-radius: 4px; padding: 10px 12px; }
-    .kpi-label { font-size: 0.68rem; color: var(--muted); font-family: var(--mono); text-transform: uppercase; }
-    .kpi-val { font-size: 1.05rem; font-weight: 700; font-family: var(--mono); margin-top: 2px; }
-    .ok { color: var(--ok); }
-    .bad { color: var(--bad); }
-    .warn { color: var(--warn); }
-    .bar-bg { width: 100%; height: 7px; background: var(--paper-2); border-radius: 99px; overflow: hidden; margin-top: 4px; }
-    .bar-fill { height: 100%; border-radius: 99px; }
-    tr.highlight { background: rgba(15, 76, 92, 0.08); }
+    input[type="range"] { flex: 1; accent-color: #09090b; min-width: 160px; }
+    .legend { display: flex; gap: 14px; flex-wrap: wrap; font-size: 12px; color: var(--muted); margin-top: 10px; }
+    .dot { display: inline-block; width: 9px; height: 9px; margin-right: 5px; }
+
+    .kpi-row { display: grid; grid-template-columns: repeat(3, 1fr); border: 1px solid var(--line); margin-bottom: 16px; }
+    .kpi { padding: 12px; }
+    .kpi + .kpi { border-left: 1px solid var(--line); }
+    .kpi-label { font-size: 10px; color: var(--muted); text-transform: uppercase; letter-spacing: .06em; }
+    .kpi-val { font-size: 16px; font-weight: 700; margin-top: 3px; }
+    .ok { color: var(--teal); }
+    .bad { color: var(--red); }
+
+    table { width: 100%; border-collapse: collapse; font-size: 13px; border: 1px solid var(--line); }
+    th, td { padding: 9px 11px; text-align: left; border-bottom: 1px solid var(--line); }
+    th { font-size: 11px; text-transform: uppercase; letter-spacing: .05em; background: var(--subtle); }
+    tr.highlight { background: #fef2f0; }
+
+    .bar-bg { width: 100%; height: 7px; background: var(--subtle); margin-top: 4px; border: 1px solid #e4e4e2; }
+    .bar-fill { height: 100%; }
   </style>
 </head>
 <body>
   <div class="topbar">
-    <div style="display:flex; align-items:center; gap:12px;">
-      <a href="index.html">← QVerif Technical Sheet</a>
-      <span style="color:var(--rule);">|</span>
-      <strong style="font-family:var(--serif); font-size:1rem;" id="ui-title">Inspector</strong>
+    <div>
+      <a href="index.html"><i class="mark"></i>← QVerif Blueprint</a>
+      <span style="margin:0 10px; color:var(--line);">//</span>
+      <strong id="ui-title">Inspector</strong>
     </div>
     <div class="tabs">
-      <button class="tab-btn active" data-tab="replay">1. Phase-Space Replay</button>
-      <button class="tab-btn" data-tab="benchmarks">2. Difficulty &amp; Latency</button>
-      <button class="tab-btn" data-tab="autopsy">3. Recorded 2-Model Sample</button>
+      <button class="tab-btn active" data-tab="replay">01 // Phase-Space Replay</button>
+      <button class="tab-btn" data-tab="benchmarks">02 // Difficulty &amp; Latency</button>
+      <button class="tab-btn" data-tab="autopsy">03 // Live &amp; Recorded Runs</button>
     </div>
   </div>
 
   <div class="wrap">
     <div id="tab-replay" class="panel active">
       <div class="grid-2">
-        <div class="card">
+        <div class="cell">
           <h2>2D Phase-Space Wigner 1-σ Ellipses</h2>
           <div class="sub" id="replay-subtitle">Loading verified telemetry...</div>
           <canvas id="phaseCanvas" width="640" height="440"></canvas>
           <div class="controls">
-            <label class="mono" style="font-size:0.8rem;">Turn: <strong id="turn-label">—</strong></label>
+            <label class="mono" style="font-size:12px;">TURN: <strong id="turn-label">—</strong></label>
             <input id="turn-slider" type="range" min="1" max="6" value="6" />
-            <label style="font-size:0.8rem; color:var(--ink-2); display:flex; align-items:center; gap:6px;">
+            <label class="mono" style="font-size:12px; display:flex; align-items:center; gap:6px;">
               <input id="toggle-uniform" type="checkbox" checked /> Uniform Baseline
             </label>
           </div>
-          <div class="mono" id="prefix-status" style="font-size:0.76rem; margin-top:8px;"></div>
-          <div class="legend">
-            <span><span class="dot" style="background:#1b6b46;"></span>Hidden Truth</span>
-            <span><span class="dot" style="background:#0f4c5c;"></span>Prefix-Only Adaptive Estimate</span>
-            <span><span class="dot" style="background:#a62c2b;"></span>Uniform Baseline</span>
+          <div class="mono" id="prefix-status" style="font-size:12px; margin-top:8px;"></div>
+          <div class="legend mono">
+            <span><span class="dot" style="background:#0f766e;"></span>Hidden Truth</span>
+            <span><span class="dot" style="background:#09090b;"></span>Prefix-Only Adaptive Estimate</span>
+            <span><span class="dot" style="background:#d9381e;"></span>Uniform Baseline</span>
             <span><span class="dot" style="background:#b45309;"></span>Active Homodyne Ray φ_t</span>
           </div>
         </div>
 
-        <div class="card">
-          <h2>Observed Measurements (Turns 1..t Only)</h2>
-          <div class="sub">Strictly prefix-only view: future turns stay hidden until you advance the slider.</div>
+        <div class="cell">
+          <h2>Prefix-Only Observations (Turns 1..t)</h2>
+          <div class="sub">Strictly prefix-only table: future turns remain hidden until the slider advances.</div>
           <div class="kpi-row">
-            <div class="kpi"><div class="kpi-label">Uniform Baseline</div><div class="kpi-val" id="kpi-uniform">—</div></div>
-            <div class="kpi"><div class="kpi-label">Final Adaptive</div><div class="kpi-val" id="kpi-adaptive">—</div></div>
-            <div class="kpi"><div class="kpi-label">True Squeezed Axis</div><div class="kpi-val" id="kpi-theta">—</div></div>
+            <div class="kpi"><div class="kpi-label">Uniform</div><div class="kpi-val mono" id="kpi-uniform">—</div></div>
+            <div class="kpi"><div class="kpi-label">Adaptive</div><div class="kpi-val mono" id="kpi-adaptive">—</div></div>
+            <div class="kpi"><div class="kpi-label">Squeezed Axis</div><div class="kpi-val mono" id="kpi-theta">—</div></div>
           </div>
           <table>
             <thead><tr><th>Turn</th><th>Stage</th><th>Angle φ</th><th>Shots</th><th>Mean</th><th>Var</th></tr></thead>
@@ -119,18 +122,18 @@
 
     <div id="tab-benchmarks" class="panel">
       <div class="grid-2">
-        <div class="card">
-          <h2>Difficulty &amp; Strategy Separation</h2>
-          <div class="sub">Measured baseline pass rates across difficulty tiers.</div>
-          <h3 class="mono" style="font-size:0.78rem; color:var(--accent); margin-top:8px;">AdaptiveGaussianTomographyEnv — Uniform vs. Adaptive 2-Stage</h3>
+        <div class="cell">
+          <h2>Tier Difficulty &amp; Separation</h2>
+          <div class="sub">Measured pass counts and denominators across all difficulty tiers.</div>
+          <div class="mono" style="font-size:12px; font-weight:700; margin-top:8px;">AdaptiveGaussianTomographyEnv — Uniform vs. Adaptive 2-Stage</div>
           <div id="tomo-bars"></div>
-          <h3 class="mono" style="font-size:0.78rem; color:var(--warn); margin-top:22px;">QuantumWalkGraphEnv (Sealed) — Fixed Long-Time (t=2.5) vs. Short-Time (t=0.35)</h3>
+          <div class="mono" style="font-size:12px; font-weight:700; margin-top:24px;">QuantumWalkGraphEnv (Sealed) — Fixed Long-Time (t=2.5) vs. Short-Time (t=0.35)</div>
           <div id="qw-bars"></div>
         </div>
 
-        <div class="card">
+        <div class="cell">
           <h2>Verifier Latency &amp; Constant-Guess Matrix</h2>
-          <div class="sub">Grader-only vs. end-to-end warm latency (ms) &amp; measured trivial-baseline passes.</div>
+          <div class="sub">Grader-only vs. end-to-end warm latency (ms) &amp; measured constant-guess results.</div>
           <table>
             <thead><tr><th>Environment</th><th>Grader p50/p99 (ms)</th><th>E2E p99 (ms)</th><th>Const-Guess</th></tr></thead>
             <tbody id="latency-tbody"></tbody>
@@ -140,9 +143,10 @@
     </div>
 
     <div id="tab-autopsy" class="panel">
-      <div class="card">
-        <h2>Recorded 2-Model Failure Sample (v0.1 3-Observable Schema)</h2>
+      <div class="cell" style="border:1px solid var(--line);">
+        <h2>Live OpenRouter Runs &amp; Recorded 2-Model Autopsy</h2>
         <div class="sub" id="dash-autopsy-note"></div>
+        <div id="live-or-container"></div>
         <div id="dash-autopsy-container"></div>
       </div>
     </div>
@@ -153,7 +157,7 @@
     (function () {
       const data = window.QVERIF_TELEMETRY;
       if (!data) return;
-      document.getElementById("ui-title").textContent = `QVerif Inspector · v${data.meta.version}`;
+      document.getElementById("ui-title").textContent = `INSPECTOR v${data.meta.version}`;
 
       document.querySelectorAll(".tab-btn").forEach(btn => {
         btn.addEventListener("click", () => {
@@ -170,11 +174,11 @@
 
       const kpiU = document.getElementById("kpi-uniform");
       kpiU.textContent = `F=${rep.uniform.fidelity.toFixed(4)} (${rep.uniform.passed ? 'PASS' : 'FAIL'})`;
-      kpiU.className = "kpi-val " + (rep.uniform.passed ? "ok" : "bad");
+      kpiU.className = "kpi-val mono " + (rep.uniform.passed ? "ok" : "bad");
 
       const kpiA = document.getElementById("kpi-adaptive");
       kpiA.textContent = `F=${rep.adaptive.fidelity.toFixed(4)} (${rep.adaptive.passed ? 'PASS' : 'FAIL'})`;
-      kpiA.className = "kpi-val " + (rep.adaptive.passed ? "ok" : "bad");
+      kpiA.className = "kpi-val mono " + (rep.adaptive.passed ? "ok" : "bad");
 
       document.getElementById("kpi-theta").textContent = `${rep.hidden_true.theta_deg}° (est ${rep.pilot.detected_squeezed_deg}°)`;
 
@@ -186,12 +190,9 @@
       function renderTable(activeTurn) {
         tbody.innerHTML = rep.turns.slice(0, activeTurn).map(t => `
           <tr class="${t.turn === activeTurn ? 'highlight' : ''}">
-            <td class="mono">${t.turn}</td>
-            <td class="mono">${t.stage}</td>
-            <td class="mono">${t.phi_deg.toFixed(1)}°</td>
-            <td class="mono">${t.shots}</td>
-            <td class="mono">${t.sample_mean.toFixed(3)}</td>
-            <td class="mono">${t.sample_var.toFixed(3)}</td>
+            <td class="mono">${t.turn}</td><td class="mono">${t.stage}</td>
+            <td class="mono">${t.phi_deg.toFixed(1)}°</td><td class="mono">${t.shots}</td>
+            <td class="mono">${t.sample_mean.toFixed(3)}</td><td class="mono">${t.sample_var.toFixed(3)}</td>
           </tr>
         `).join("");
       }
@@ -223,8 +224,7 @@
         const toX = x => w / 2 + (x - cx) * scale;
         const toY = y => h / 2 - (y - cy) * scale;
 
-        ctx.strokeStyle = "#ebe7de";
-        ctx.lineWidth = 1;
+        ctx.strokeStyle = "#e4e4e2"; ctx.lineWidth = 1;
         for (let g = -6; g <= 8; g++) {
           ctx.beginPath(); ctx.moveTo(toX(g), 0); ctx.lineTo(toX(g), h); ctx.stroke();
           ctx.beginPath(); ctx.moveTo(0, toY(g)); ctx.lineTo(w, toY(g)); ctx.stroke();
@@ -233,14 +233,11 @@
         rep.turns.slice(0, activeTurn).forEach(t => {
           const isCur = (t.turn === activeTurn);
           ctx.save();
-          ctx.strokeStyle = isCur ? "rgba(180, 83, 9, 0.85)" : "rgba(180, 83, 9, 0.22)";
+          ctx.strokeStyle = isCur ? "rgba(180, 83, 9, 0.9)" : "rgba(180, 83, 9, 0.25)";
           ctx.lineWidth = isCur ? 2.0 : 1.0;
           ctx.setLineDash(isCur ? [] : [4, 4]);
           const dx = Math.cos(t.phi_rad) * 4.2, dy = Math.sin(t.phi_rad) * 4.2;
-          ctx.beginPath();
-          ctx.moveTo(toX(cx - dx), toY(cy - dy));
-          ctx.lineTo(toX(cx + dx), toY(cy + dy));
-          ctx.stroke();
+          ctx.beginPath(); ctx.moveTo(toX(cx - dx), toY(cy - dy)); ctx.lineTo(toX(cx + dx), toY(cy + dy)); ctx.stroke();
           ctx.restore();
         });
 
@@ -251,38 +248,31 @@
           ctx.rotate(-e.angle);
           ctx.beginPath();
           ctx.ellipse(0, 0, e.rx * scale, e.ry * scale, 0, 0, Math.PI * 2);
-          ctx.fillStyle = fillAlpha;
-          ctx.fill();
-          ctx.strokeStyle = color;
-          ctx.lineWidth = 2.2;
+          ctx.fillStyle = fillAlpha; ctx.fill();
+          ctx.strokeStyle = color; ctx.lineWidth = 2.2;
           if (dashed) ctx.setLineDash([6, 4]);
           ctx.stroke();
           ctx.restore();
 
-          ctx.beginPath();
-          ctx.arc(toX(d[0]), toY(d[1]), 3.5, 0, Math.PI * 2);
-          ctx.fillStyle = color;
-          ctx.fill();
+          ctx.beginPath(); ctx.arc(toX(d[0]), toY(d[1]), 3.5, 0, Math.PI * 2); ctx.fillStyle = color; ctx.fill();
         }
 
-        drawEllipse(rep.hidden_true.d, rep.hidden_true.V, "#1b6b46", false, "rgba(27, 107, 70, 0.10)");
+        drawEllipse(rep.hidden_true.d, rep.hidden_true.V, "#0f766e", false, "rgba(15, 118, 110, 0.10)");
         if (document.getElementById("toggle-uniform").checked) {
-          drawEllipse(rep.uniform.d, rep.uniform.V, "#a62c2b", true, "rgba(166, 44, 43, 0.06)");
+          drawEllipse(rep.uniform.d, rep.uniform.V, "#d9381e", true, "rgba(217, 56, 30, 0.06)");
         }
 
         const cur = rep.turns[activeTurn - 1];
         const statusEl = document.getElementById("prefix-status");
         if (cur && cur.prefix_fit) {
-          drawEllipse(cur.prefix_fit.d, cur.prefix_fit.V, "#0f4c5c", false, "rgba(15, 76, 92, 0.12)");
-          statusEl.textContent = `Prefix-only fit from turns 1..${activeTurn} (${cur.stage}).`;
-          statusEl.style.color = "var(--accent)";
+          drawEllipse(cur.prefix_fit.d, cur.prefix_fit.V, "#09090b", false, "rgba(9, 9, 11, 0.08)");
+          statusEl.textContent = `PREFIX-ONLY FIT // TURNS 1..${activeTurn} (${cur.stage})`;
+          statusEl.style.color = "#09090b";
         } else {
-          statusEl.textContent = `Turn ${activeTurn}: collecting pilot angles (covariance underdetermined until ≥3 angles measured).`;
-          statusEl.style.color = "var(--warn)";
+          statusEl.textContent = `TURN ${activeTurn} // COLLECTING PILOT ANGLES (UNDERDETERMINED UNTIL ≥3 ANGLES)`;
+          statusEl.style.color = "#d9381e";
         }
-
-        ctx.fillStyle = "#76746e";
-        ctx.font = "12px monospace";
+        ctx.fillStyle = "#535355"; ctx.font = "12px monospace";
         ctx.fillText("x quadrature →", w - 118, h - 14);
         ctx.fillText("↑ p quadrature", 14, 22);
       }
@@ -294,12 +284,12 @@
       const tomo = data.environments.find(e => e.id === "adaptive-gaussian-tomography");
       document.getElementById("tomo-bars").innerHTML = tomo.tiers.map(t => `
         <div style="margin:12px 0;">
-          <div class="mono" style="display:flex; justify-content:space-between; font-size:0.76rem;">
+          <div class="mono" style="display:flex; justify-content:space-between; font-size:12px;">
             <span>${t.tier} (${t.shots} shots, η=${t.efficiency}, n=${t.episodes})</span>
             <span>Uniform ${t.uniform_pass}/${t.episodes} (${t.uniform_pass_pct}%) → <strong class="ok">Adaptive ${t.adaptive_pass}/${t.episodes} (${t.adaptive_pass_pct}%)</strong></span>
           </div>
-          <div class="bar-bg"><div class="bar-fill" style="width:${t.uniform_pass_pct}%; background:#a62c2b;"></div></div>
-          <div class="bar-bg"><div class="bar-fill" style="width:${t.adaptive_pass_pct}%; background:#1b6b46;"></div></div>
+          <div class="bar-bg"><div class="bar-fill" style="width:${t.uniform_pass_pct}%; background:#d9381e;"></div></div>
+          <div class="bar-bg"><div class="bar-fill" style="width:${t.adaptive_pass_pct}%; background:#0f766e;"></div></div>
         </div>
       `).join("");
 
@@ -307,12 +297,12 @@
       if (qw) {
         document.getElementById("qw-bars").innerHTML = qw.tiers.map(t => `
           <div style="margin:12px 0;">
-            <div class="mono" style="display:flex; justify-content:space-between; font-size:0.76rem;">
+            <div class="mono" style="display:flex; justify-content:space-between; font-size:12px;">
               <span>${t.tier} (N=${t.vertices}, ${t.shots} shots, n=${t.episodes})</span>
               <span>Long-t ${t.naive_long_pass}/${t.episodes} (${t.naive_long_pass_pct}%) → <strong class="ok">Short-t ${t.short_time_pass}/${t.episodes} (${t.short_time_pass_pct}%)</strong></span>
             </div>
-            <div class="bar-bg"><div class="bar-fill" style="width:${t.naive_long_pass_pct}%; background:#a62c2b;"></div></div>
-            <div class="bar-bg"><div class="bar-fill" style="width:${t.short_time_pass_pct}%; background:#0f4c5c;"></div></div>
+            <div class="bar-bg"><div class="bar-fill" style="width:${t.naive_long_pass_pct}%; background:#d9381e;"></div></div>
+            <div class="bar-bg"><div class="bar-fill" style="width:${t.short_time_pass_pct}%; background:#09090b;"></div></div>
           </div>
         `).join("");
       }
@@ -322,7 +312,7 @@
         const e2eStr = e.e2e_latency ? `${e.e2e_latency.p99_ms.toFixed(3)}` : "n/a";
         return `
           <tr>
-            <td><strong>${e.name}</strong><div class="mono" style="font-size:0.7rem; color:var(--muted);">${e.visibility}</div></td>
+            <td><strong>${e.name}</strong><div class="mono" style="font-size:11px; color:var(--muted);">${e.visibility}</div></td>
             <td class="mono">${e.grader_latency.p50_ms.toFixed(3)} / <strong>${e.grader_latency.p99_ms.toFixed(3)}</strong></td>
             <td class="mono">${e2eStr}</td>
             <td class="mono ${cg.passed === 0 ? 'ok' : 'bad'}">${cg.passed}/${cg.total}</td>
@@ -330,12 +320,36 @@
         `;
       }).join("");
 
+      if (data.live_openrouter_runs && data.live_openrouter_runs.length) {
+        document.getElementById("live-or-container").innerHTML = data.live_openrouter_runs.map(r => `
+          <div style="margin:16px 0 22px;">
+            <div class="mono" style="font-size:13px; margin-bottom:6px;">
+              <strong>LIVE OPENROUTER // ${r.model} (${r.tier}, ${r.mode})</strong> — ${r.passed}/${r.total} (${r.pass_pct}%) · Source: ${r.source_file}
+            </div>
+            <table>
+              <thead><tr><th>Seed</th><th>Sandboxed Python Calls</th><th>Shots Used</th><th>Fidelity</th><th>Verdict</th></tr></thead>
+              <tbody>
+                ${r.episodes.map(ep => `
+                  <tr>
+                    <td class="mono">${ep.seed}</td>
+                    <td class="mono">${ep.python_calls}</td>
+                    <td class="mono">${ep.shots_used}</td>
+                    <td class="mono">${ep.fidelity.toFixed(4)}</td>
+                    <td class="mono ${ep.passed ? 'ok' : 'bad'}">${ep.passed ? 'PASS' : 'FAIL'} (${ep.reason})</td>
+                  </tr>
+                `).join("")}
+              </tbody>
+            </table>
+          </div>
+        `).join("");
+      }
+
       document.getElementById("dash-autopsy-note").textContent = data.recorded_autopsy.schema_note;
       document.getElementById("dash-autopsy-container").innerHTML = data.recorded_autopsy.models.map(m => `
         <div style="margin-top:18px;">
-          <div class="mono" style="font-size:0.84rem; margin-bottom:4px;">
+          <div class="mono" style="font-size:13px; margin-bottom:6px;">
             <strong>${m.model}</strong> — ${m.pass_count}/${m.total} passed
-            <span style="color:var(--muted); font-size:0.74rem;">(${m.provenance})</span>
+            <span style="color:var(--muted); font-size:11px;">(${m.provenance})</span>
           </div>
           <table>
             <thead>
