@@ -216,6 +216,45 @@
     .sb-ctl label span { color: #fff; }
     .sb-ctl input[type="range"] { width: 100%; accent-color: #2dd4bf; cursor: pointer; }
 
+    /* Technical Demo Video Showcase */
+    .demo-sec {
+      border-left: 1px solid var(--line); border-right: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+      background: #0b0d11; color: #f4f4f5;
+      padding: clamp(28px, 3.6vw, 48px);
+    }
+    .demo-top {
+      display: flex; justify-content: space-between; align-items: flex-end;
+      gap: 20px; flex-wrap: wrap; margin-bottom: 20px;
+    }
+    .demo-top h2 {
+      margin: 8px 0 6px; font-size: clamp(26px, 3vw, 38px);
+      line-height: 1.05; letter-spacing: -.04em; color: #fff;
+    }
+    .demo-top p { margin: 0; color: #a1a1aa; font-size: 15px; max-width: 56ch; }
+    .demo-chapters { display: flex; gap: 8px; flex-wrap: wrap; }
+    .demo-chap {
+      background: rgba(255,255,255,0.05); color: #d4d4d8;
+      border: 1px solid rgba(255,255,255,0.16);
+      padding: 8px 12px; font-size: 11px; text-transform: uppercase; letter-spacing: .06em;
+      transition: all .15s;
+    }
+    .demo-chap:hover { border-color: #2dd4bf; color: #fff; }
+    .demo-chap.active { background: #2dd4bf; color: #09090b; border-color: #2dd4bf; font-weight: 700; }
+    .demo-frame {
+      border: 1px solid rgba(255,255,255,0.16);
+      background: #07090c;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.5);
+      overflow: hidden;
+    }
+    .demo-frame video { width: 100%; display: block; aspect-ratio: 16 / 9; background: #07090c; }
+    .demo-foot {
+      margin-top: 14px; display: flex; justify-content: space-between; align-items: center;
+      gap: 12px; flex-wrap: wrap; font: 12px ui-monospace, monospace; color: #a1a1aa;
+    }
+    .demo-foot a { color: #2dd4bf; text-decoration: none; }
+    .demo-foot a:hover { text-decoration: underline; }
+
     /* Investor Proof Metrics Strip */
     .kpi-strip {
       display: grid; grid-template-columns: repeat(4, 1fr);
@@ -609,12 +648,41 @@
       <div class="kpi-cell">
         <span class="tag">Verification Speed</span>
         <div class="kpi-num teal" id="kpi-speed">0.16 ms</div>
-        <p class="kpi-desc">Automated grading latency across 5 physics environments — 600× faster than RL training budgets.</p>
+        <p class="kpi-desc">Automated grading latency across 6 physics environments — 600× faster than RL training budgets.</p>
       </div>
       <div class="kpi-cell">
         <span class="tag">Anti-Cheating Audit</span>
-        <div class="kpi-num teal" id="kpi-cheat">0 / 520</div>
+        <div class="kpi-num teal" id="kpi-cheat">0 / 560</div>
         <p class="kpi-desc">Shortcuts, constant guesses, or unphysical answers that slipped past our deterministic verifiers.</p>
+      </div>
+    </section>
+
+    <!-- TECHNICAL DEMO VIDEO (BEFORE vs AFTER) -->
+    <section class="demo-sec" id="demo" aria-label="Technical demo video">
+      <div class="demo-top">
+        <div>
+          <span class="tag" style="color:#2dd4bf;">18-Second Technical Walkthrough · Before vs. After</span>
+          <h2>Watch QVerif catch a silent physics bug in 0.41 ms</h2>
+          <p>
+            See how an AI-refactored quantum simulator passes standard <code>pytest</code> while breaking Heisenberg uncertainty—and how <code>qverif-ci</code> blocks the PR and verifies the fix.
+          </p>
+        </div>
+        <div class="demo-chapters" id="demoChapters">
+          <button type="button" class="demo-chap active" data-seek="0">0:00 Problem</button>
+          <button type="button" class="demo-chap" data-seek="3.6">0:04 Before (pytest)</button>
+          <button type="button" class="demo-chap" data-seek="9.1">0:09 After (qverif-ci)</button>
+          <button type="button" class="demo-chap" data-seek="14.6">0:15 Proof &amp; Beta</button>
+        </div>
+      </div>
+      <div class="demo-frame">
+        <video id="demoVideo" controls autoplay muted loop playsinline preload="metadata" poster="assets/qverif-demo-poster.png">
+          <source src="assets/qverif-demo.mp4" type="video/mp4" />
+          Your browser does not support embedded MP4 video.
+        </video>
+      </div>
+      <div class="demo-foot">
+        <span>1280×720 · Real <code>qverif-ci</code> &amp; Heisenberg physicality gate metrics · Click any chapter above to jump</span>
+        <span>See full side-by-side breakdown → <a href="solutions/quantum-labs.html">QVerif for Quantum Labs</a></span>
       </div>
     </section>
 
@@ -1841,5 +1909,23 @@ Track B (Quantum / Photonics Software CI):
     })();
   </script>
   <script src="solutions/solutions.js"></script>
+  <script>
+    (function () {
+      const vid = document.getElementById('demoVideo');
+      const btns = [...document.querySelectorAll('#demoChapters .demo-chap')];
+      if (!vid || !btns.length) return;
+      btns.forEach(btn => {
+        btn.addEventListener('click', () => {
+          vid.currentTime = Number(btn.dataset.seek || 0);
+          vid.play().catch(() => {});
+        });
+      });
+      vid.addEventListener('timeupdate', () => {
+        const t = vid.currentTime;
+        const activeIdx = t < 3.5 ? 0 : t < 9.0 ? 1 : t < 14.5 ? 2 : 3;
+        btns.forEach((b, i) => b.classList.toggle('active', i === activeIdx));
+      });
+    })();
+  </script>
 </body>
 </html>
