@@ -15,7 +15,7 @@
 (function () {
   var CFG = window.QVERIF_ANALYTICS || {
     // 1. Recommended (Free, cookieless, full custom-event funnels): https://cloud.umami.is
-    umamiWebsiteId: "",
+    umamiWebsiteId: "08e7dc00-1bf9-458b-9bc7-cf6a46f9acc4",
     umamiSrc: "https://cloud.umami.is/script.js",
     // 2. Optional (Free Cloudflare Web Analytics): https://dash.cloudflare.com -> Web Analytics
     cfBeaconToken: "",
