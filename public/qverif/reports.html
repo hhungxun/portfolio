@@ -12,25 +12,25 @@
       --red: #d9381e; --teal: #0f766e; --line: #d4d4d2; --muted: #52525b; --subtle: #f7f7f5;
     }
     a { color: inherit; text-underline-offset: 4px; }
-    .mono, th, .tab-btn, .kpi-label, nav a { font-family: ui-monospace, "JetBrains Mono", Menlo, monospace; }
+    button { cursor: pointer; }
+    .mono, th, .tab-btn, .kpi-label, nav a, .pill-btn { font-family: ui-monospace, "JetBrains Mono", Menlo, monospace; }
 
     .container { max-width: 1360px; margin: 0 auto; padding-inline: 4vw; }
 
-    /* Matching clean header — zero version number, zero banner clutter */
     header {
-      border-bottom: 2px solid #09090b; background: #fff;
-      position: sticky; top: 0; z-index: 20;
+      border-bottom: 2px solid #09090b; background: rgba(255,255,255,0.95);
+      backdrop-filter: blur(8px); position: sticky; top: 0; z-index: 20;
     }
     .header-inner {
       display: flex; align-items: center; justify-content: space-between;
-      padding-block: 16px; gap: 16px; flex-wrap: wrap;
+      padding-block: 14px; gap: 16px; flex-wrap: wrap;
     }
     .logo {
-      font-size: 26px; font-weight: 800; letter-spacing: -1.8px;
+      font-size: 25px; font-weight: 800; letter-spacing: -1.8px;
       display: inline-flex; align-items: center; text-decoration: none;
     }
     .mark {
-      display: inline-block; width: 28px; height: 22px; margin-right: 10px;
+      display: inline-block; width: 26px; height: 20px; margin-right: 9px;
       background: repeating-linear-gradient(113deg, var(--red) 0 5px, transparent 5px 8px);
     }
     nav { display: flex; align-items: center; gap: 22px; flex-wrap: wrap; }
@@ -38,17 +38,18 @@
     nav a:hover, nav a.active { color: var(--red); }
 
     .page-head {
-      padding: 36px 0 22px; display: flex; justify-content: space-between;
+      padding: 32px 0 20px; display: flex; justify-content: space-between;
       align-items: flex-end; flex-wrap: wrap; gap: 16px;
       border-bottom: 1px solid var(--line);
     }
-    .page-head h1 { font-size: clamp(28px, 3vw, 44px); letter-spacing: -.045em; margin: 0 0 6px; font-weight: 800; }
+    .page-head h1 { font-size: clamp(28px, 3vw, 42px); letter-spacing: -.045em; margin: 0 0 6px; font-weight: 800; }
     .page-head p { color: var(--muted); margin: 0; max-width: 60ch; font-size: 14.5px; }
 
-    .tabs { display: flex; gap: 6px; flex-wrap: wrap; margin: 22px 0; }
+    .tabs { display: flex; gap: 6px; flex-wrap: wrap; margin: 20px 0; }
     .tab-btn {
       background: #fff; border: 1px solid var(--line); color: #09090b;
-      padding: 8px 14px; font-size: 12px; cursor: pointer; text-transform: uppercase; letter-spacing: .05em;
+      padding: 8px 14px; font-size: 12px; text-transform: uppercase; letter-spacing: .05em;
+      transition: all .15s;
     }
     .tab-btn:hover { border-color: #09090b; }
     .tab-btn.active { background: #09090b; color: #fff; border-color: #09090b; }
@@ -56,44 +57,65 @@
     .panel { display: none; padding-bottom: 64px; }
     .panel.active { display: block; }
 
-    .grid-2 { display: grid; grid-template-columns: 1.15fr 1fr; border: 1px solid var(--line); }
-    @media (max-width: 900px) { .grid-2 { grid-template-columns: 1fr; } }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; border: 1px solid var(--line); }
+    .grid-2-wide { display: grid; grid-template-columns: 1.15fr 1fr; border: 1px solid var(--line); }
+    @media (max-width: 920px) { .grid-2, .grid-2-wide { grid-template-columns: 1fr; } }
     .cell { padding: 26px; }
     .cell + .cell { border-left: 1px solid var(--line); }
-    @media (max-width: 900px) { .cell + .cell { border-left: 0; border-top: 1px solid var(--line); } }
+    @media (max-width: 920px) { .cell + .cell { border-left: 0; border-top: 1px solid var(--line); } }
+    .stack-gap { margin-top: 22px; }
 
-    h2 { font-size: 22px; letter-spacing: -.04em; margin: 0 0 6px; }
+    h2 { font-size: 21px; letter-spacing: -.035em; margin: 0 0 5px; font-weight: 800; }
     .sub { color: var(--muted); font-size: 13.5px; margin-bottom: 16px; }
-    canvas { width: 100%; height: 400px; display: block; border: 1px solid var(--line); background: #fafaf9; }
-    .controls { display: flex; align-items: center; justify-content: space-between; gap: 14px; margin-top: 12px; flex-wrap: wrap; }
-    input[type="range"] { flex: 1; accent-color: #09090b; min-width: 160px; }
-    .legend { display: flex; gap: 14px; flex-wrap: wrap; font-size: 12px; color: var(--muted); margin-top: 10px; }
-    .dot { display: inline-block; width: 9px; height: 9px; margin-right: 5px; }
+    canvas { width: 100%; display: block; border: 1px solid var(--line); background: #fafaf9; }
 
-    .kpi-row { display: grid; grid-template-columns: repeat(3, 1fr); border: 1px solid var(--line); margin-bottom: 16px; }
-    .kpi { padding: 12px; }
-    .kpi + .kpi { border-left: 1px solid var(--line); }
-    .kpi-label { font-size: 10px; color: var(--muted); text-transform: uppercase; letter-spacing: .06em; }
-    .kpi-val { font-size: 15px; font-weight: 700; margin-top: 3px; }
+    .ring-grid {
+      display: grid; grid-template-columns: repeat(4, 1fr);
+      border: 1px solid var(--line); border-top: 0; background: var(--subtle);
+    }
+    @media (max-width: 820px) { .ring-grid { grid-template-columns: repeat(2, 1fr); } }
+    .ring-card {
+      padding: 18px 20px; border-right: 1px solid var(--line);
+      display: flex; align-items: center; gap: 14px;
+    }
+    .ring-card:last-child { border-right: 0; }
+    .ring-meta { font-size: 12.5px; line-height: 1.35; }
+    .ring-meta strong { display: block; font-size: 13px; }
+    .ring-meta span { color: var(--muted); font-family: ui-monospace, monospace; font-size: 11px; }
+
+    .controls {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 12px; margin-top: 12px; flex-wrap: wrap;
+    }
+    .pill-btn {
+      background: #09090b; color: #fff; border: 1px solid #09090b;
+      padding: 6px 12px; font-size: 11px; text-transform: uppercase; letter-spacing: .06em;
+    }
+    .pill-btn:hover { background: var(--red); border-color: var(--red); }
+    input[type="range"] { flex: 1; accent-color: #09090b; min-width: 140px; }
+
     .ok { color: var(--teal); }
     .bad { color: var(--red); }
+    .legend { display: flex; gap: 14px; flex-wrap: wrap; font-size: 11.5px; color: var(--muted); margin-top: 10px; }
+    .dot { display: inline-block; width: 9px; height: 9px; margin-right: 5px; }
 
     .scroll { overflow-x: auto; border: 1px solid var(--line); }
     table { width: 100%; border-collapse: collapse; font-size: 13px; }
-    th, td { padding: 10px 12px; text-align: left; border-bottom: 1px solid var(--line); }
+    th, td { padding: 9px 11px; text-align: left; border-bottom: 1px solid var(--line); }
     tr:last-child td { border-bottom: 0; }
     th { font-size: 11px; text-transform: uppercase; letter-spacing: .05em; background: var(--subtle); }
     tr.highlight { background: #fef2f0; }
 
-    .bar-bg { width: 100%; height: 8px; background: var(--subtle); margin-top: 4px; border: 1px solid #e4e4e2; }
-    .bar-fill { height: 100%; }
+    .shot-bar-wrap { margin: 12px 0; padding: 12px 14px; border: 1px solid var(--line); background: var(--subtle); }
+    .shot-track { height: 14px; background: #e4e4e2; position: relative; margin: 6px 0; overflow: hidden; }
+    .shot-used { height: 100%; }
 
-    .spec-grid { display: grid; grid-template-columns: repeat(2, 1fr); border: 1px solid var(--line); }
+    .spec-grid { display: grid; grid-template-columns: repeat(2, 1fr); border: 1px solid var(--line); margin-top: 20px; }
     @media (max-width: 820px) { .spec-grid { grid-template-columns: 1fr; } }
-    .spec-box { padding: 24px; border-bottom: 1px solid var(--line); }
+    .spec-box { padding: 22px 24px; border-bottom: 1px solid var(--line); }
     .spec-box:nth-child(odd) { border-right: 1px solid var(--line); }
-    .spec-box h3 { font-size: 18px; letter-spacing: -.03em; margin: 6px 0 8px; }
-    .spec-box p { font-size: 14px; color: #3f3f46; margin: 0; }
+    .spec-box h3 { font-size: 17px; letter-spacing: -.03em; margin: 6px 0 6px; }
+    .spec-box p { font-size: 13.5px; color: #3f3f46; margin: 0; }
     code { font-family: ui-monospace, monospace; background: var(--subtle); padding: 1px 5px; font-size: 0.9em; }
 
     footer {
@@ -118,143 +140,176 @@
   <main class="container">
     <div class="page-head">
       <div>
-        <h1>Technical Reports &amp; Benchmarks</h1>
-        <p>Full verification audits, prefix-only phase-space replays, grader latency percentiles, and raw model evaluation logs.</p>
+        <h1>Visual Benchmark Reports</h1>
+        <p>Interactive 3D phase-space replays, log-scale verifier speed horizons, model error spectra, and pipeline architecture.</p>
       </div>
       <div class="mono" id="report-meta" style="font-size:12px; color:var(--muted);">Loading telemetry...</div>
     </div>
 
     <div class="tabs" role="tablist">
-      <button class="tab-btn active" data-tab="benchmarks">01 // Benchmarks &amp; Latency</button>
-      <button class="tab-btn" data-tab="traces">02 // Model Traces</button>
-      <button class="tab-btn" data-tab="replay">03 // Phase-Space Replay</button>
-      <button class="tab-btn" data-tab="spec">04 // Verification Spec</button>
+      <button class="tab-btn active" data-tab="benchmarks">01 // Benchmarks &amp; Speed</button>
+      <button class="tab-btn" data-tab="replay">02 // 3D Phase-Space Replay</button>
+      <button class="tab-btn" data-tab="traces">03 // Model Error Spectrum</button>
+      <button class="tab-btn" data-tab="spec">04 // Architecture &amp; Spec</button>
     </div>
 
-    <!-- TAB 1: BENCHMARKS & LATENCY -->
+    <!-- TAB 1: BENCHMARKS & SPEED HORIZON -->
     <section id="tab-benchmarks" class="panel active">
       <div class="grid-2">
         <div class="cell">
-          <h2>Difficulty Curves &amp; Strategy Separation</h2>
-          <div class="sub">Measured pass counts across easy, medium, and hard difficulty knobs.</div>
-          <div class="mono" style="font-size:12px; font-weight:700; margin-top:8px;">AdaptiveGaussianTomographyEnv (Public Demo)</div>
-          <div id="tomo-bars"></div>
-          <div class="mono" style="font-size:12px; font-weight:700; margin-top:24px;">QuantumWalkGraphEnv (Sealed Private)</div>
-          <div id="qw-bars"></div>
+          <h2>Multi-Turn Strategy Separation</h2>
+          <div class="sub">Gaussian Tomography (Public) vs. Hidden-Graph Quantum Walk (Sealed) across Easy, Medium &amp; Hard tiers.</div>
+          <canvas id="dualTierCanvas" style="height:280px;"></canvas>
+          <div class="legend mono">
+            <span><i class="dot" style="background:#0f766e;"></i>Adaptive / Short-Time Physics</span>
+            <span><i class="dot" style="background:#d9381e;"></i>Naive Uniform / Long-Time</span>
+          </div>
         </div>
 
         <div class="cell">
-          <h2>Verifier Latency &amp; Anti-Hacking Matrix</h2>
-          <div class="sub">Single-threaded BLAS warm latency (ms) and measured constant-guess pass counts.</div>
-          <div class="scroll">
-            <table>
-              <thead>
-                <tr><th>Environment</th><th>Grader p50/p99 (ms)</th><th>E2E p99 (ms)</th><th>Const-Guess</th></tr>
-              </thead>
-              <tbody id="latency-tbody"></tbody>
-            </table>
+          <h2>Log-Scale Latency Horizon (vs. 100 ms Ceiling)</h2>
+          <div class="sub">All 4 deterministic verifiers run 230×–2,000× faster than the 100 ms RL training latency ceiling.</div>
+          <canvas id="latencyChart" style="height:280px;"></canvas>
+          <div class="legend mono">
+            <span><i class="dot" style="background:#0f766e;"></i>Grader-only p99 (ms)</span>
+            <span><i class="dot" style="background:#09090b;"></i>Full episode E2E p99 (ms)</span>
+            <span><i class="dot" style="background:#d9381e;"></i>100 ms RLVR ceiling</span>
           </div>
         </div>
       </div>
+
+      <!-- Visual Anti-Hacking SVG Ring Gauges -->
+      <div class="ring-grid" id="ringGrid"></div>
     </section>
 
-    <!-- TAB 2: LIVE & RECORDED MODEL TRACES -->
-    <section id="tab-traces" class="panel">
-      <div class="cell" style="border:1px solid var(--line);">
-        <h2>Live OpenRouter Runs &amp; Recorded Convention Autopsy</h2>
-        <div class="sub" id="traces-note">All traces verified deterministically against exact symplectic oracles.</div>
-        <div id="live-or-container"></div>
-        <div id="autopsy-container"></div>
-      </div>
-    </section>
-
-    <!-- TAB 3: PHASE-SPACE REPLAY -->
+    <!-- TAB 2: INTERACTIVE 3D + 2D PHASE-SPACE REPLAY -->
     <section id="tab-replay" class="panel">
       <div class="grid-2">
-        <div class="cell">
-          <h2>2D Phase-Space Wigner 1-σ Ellipses</h2>
-          <div class="sub" id="replay-subtitle">Loading replay...</div>
-          <canvas id="phaseCanvas" width="640" height="420"></canvas>
+        <div class="cell" style="background:#0b0d10; color:#f4f4f5;">
+          <h2 style="color:#fff;">3D Wigner Surface Reconstruction</h2>
+          <div class="sub" style="color:#a1a1aa;">Drag to rotate · Watch the estimated 3D wavepacket sharpen onto the hidden squeezed axis.</div>
+          <canvas id="rep3d" style="height:310px; background:#090b0e; border-color:rgba(255,255,255,0.14); cursor:grab;"></canvas>
           <div class="controls">
-            <label class="mono" style="font-size:12px;">TURN: <strong id="turn-label">—</strong></label>
-            <input id="turn-slider" type="range" min="1" max="6" value="6" />
-            <label class="mono" style="font-size:12px; display:flex; align-items:center; gap:6px;">
-              <input id="toggle-uniform" type="checkbox" checked /> Uniform Baseline
-            </label>
+            <button class="pill-btn" id="playBtn" style="background:#fff; color:#09090b; border-color:#fff;">▶ Auto-Play</button>
+            <label class="mono" style="font-size:12px; color:#d4d4d8;">TURN <strong id="turn-label" style="color:#fff;">6/6</strong></label>
+            <input id="turn-slider" type="range" min="1" max="6" value="6" style="accent-color:#2dd4bf;" />
           </div>
-          <div class="mono" id="prefix-status" style="font-size:12px; margin-top:8px;"></div>
-          <div class="legend mono">
-            <span><span class="dot" style="background:#0f766e;"></span>Hidden Truth</span>
-            <span><span class="dot" style="background:#09090b;"></span>Prefix-Only Adaptive Estimate</span>
-            <span><span class="dot" style="background:#d9381e;"></span>Uniform Baseline</span>
-            <span><span class="dot" style="background:#b45309;"></span>Active Homodyne Ray φ_t</span>
-          </div>
+          <div class="mono" id="prefix-status" style="font-size:11.5px; margin-top:10px; color:#2dd4bf;"></div>
         </div>
 
         <div class="cell">
-          <h2>Prefix-Only Measurements (Turns 1..t)</h2>
-          <div class="sub">Strictly prefix-only view: future measurements remain hidden until the slider advances.</div>
-          <div class="kpi-row">
-            <div class="kpi"><div class="kpi-label">Uniform</div><div class="kpi-val mono" id="kpi-uniform">—</div></div>
-            <div class="kpi"><div class="kpi-label">Adaptive</div><div class="kpi-val mono" id="kpi-adaptive">—</div></div>
-            <div class="kpi"><div class="kpi-label">Squeezed Axis</div><div class="kpi-val mono" id="kpi-theta">—</div></div>
-          </div>
-          <div class="scroll">
-            <table>
-              <thead><tr><th>Turn</th><th>Stage</th><th>Angle φ</th><th>Shots</th><th>Mean</th><th>Var</th></tr></thead>
-              <tbody id="turn-tbody"></tbody>
-            </table>
-          </div>
+          <h2>2D Overhead Contours &amp; Homodyne Laser Rays</h2>
+          <div class="sub" id="replay-subtitle">Loading replay...</div>
+          <canvas id="phase2d" style="height:230px;"></canvas>
+          <h2 style="margin-top:18px; font-size:16px;">Fidelity Convergence Across Turns</h2>
+          <canvas id="convChart" style="height:120px; margin-top:6px;"></canvas>
         </div>
       </div>
     </section>
 
-    <!-- TAB 4: VERIFICATION SPEC -->
+    <!-- TAB 3: MODEL ERROR SPECTRUM & LIVE OPENROUTER SHOT AUDIT -->
+    <section id="tab-traces" class="panel">
+      <div class="grid-2">
+        <div class="cell">
+          <h2>Predicted vs. True Physics (Error Spectrum)</h2>
+          <div class="sub">Perfect physics falls on the black diagonal. Both GPT-6.2 Sol &amp; DeepSeek V4.1 Flash fall along exact error lines (×ln 2 and ×0.5).</div>
+          <canvas id="scatterCanvas" style="height:300px;"></canvas>
+          <div class="legend mono">
+            <span><i class="dot" style="background:#0f766e;"></i>Purity (Exact on 1:1 line)</span>
+            <span><i class="dot" style="background:#d9381e;"></i>Log-Negativity (Off by ×ln 2 = 0.693)</span>
+            <span><i class="dot" style="background:#b45309;"></i>Symplectic ν_min (Off by ×0.5 when ℏ=1)</span>
+          </div>
+        </div>
+
+        <div class="cell">
+          <h2>Live OpenRouter: Llama 4 Maverick + Python Sandbox</h2>
+          <div class="sub">Real multi-turn execution inside Linux <code>bwrap</code> — showing why seed 50002 failed despite 4 Python calls.</div>
+          <div id="llamaVisual"></div>
+        </div>
+      </div>
+
+      <details style="margin-top:20px; border:1px solid var(--line); padding:14px 18px;">
+        <summary class="mono" style="cursor:pointer; font-size:12px; font-weight:700; text-transform:uppercase; letter-spacing:.06em;">
+          Expand Raw Graded Tables (All 6 Convention Seeds + Live OpenRouter Runs)
+        </summary>
+        <div id="rawTables" style="margin-top:16px;"></div>
+      </details>
+    </section>
+
+    <!-- TAB 4: VISUAL ARCHITECTURE & SPEC -->
     <section id="tab-spec" class="panel">
+      <div class="cell" style="border:1px solid var(--line); background:var(--subtle);">
+        <h2>End-to-End Verification Pipeline</h2>
+        <div class="sub">Zero shared state between untrusted model execution and deterministic physical grading.</div>
+        <svg viewBox="0 0 1100 185" style="width:100%; height:auto; display:block; background:#fff; border:1px solid #d4d4d2; padding:12px;">
+          <defs>
+            <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#09090b"/>
+            </marker>
+          </defs>
+          <!-- Box 1 -->
+          <rect x="20" y="34" width="220" height="114" fill="#fafaf9" stroke="#09090b" stroke-width="1.5"/>
+          <text x="36" y="60" font-family="monospace" font-size="11" fill="#d9381e" font-weight="700">01 // GENERATOR</text>
+          <text x="36" y="84" font-family="Inter,sans-serif" font-size="15" font-weight="700" fill="#09090b">Seeded Physics State</text>
+          <text x="36" y="106" font-family="monospace" font-size="11" fill="#52525b">Split-keyed RNG</text>
+          <text x="36" y="124" font-family="monospace" font-size="11" fill="#52525b">Randomized ℏ &amp; ordering</text>
+
+          <line x1="240" y1="91" x2="294" y2="91" stroke="#09090b" stroke-width="1.8" marker-end="url(#arr)"/>
+
+          <!-- Box 2 -->
+          <rect x="300" y="34" width="235" height="114" fill="#0b0d10" stroke="#09090b" stroke-width="1.5"/>
+          <text x="316" y="60" font-family="monospace" font-size="11" fill="#2dd4bf" font-weight="700">02 // ISOLATED SANDBOX</text>
+          <text x="316" y="84" font-family="Inter,sans-serif" font-size="15" font-weight="700" fill="#fff">Model + bwrap Python</text>
+          <text x="316" y="106" font-family="monospace" font-size="11" fill="#a1a1aa">--unshare-all · no net</text>
+          <text x="316" y="124" font-family="monospace" font-size="11" fill="#a1a1aa">Grader &amp; /home masked</text>
+
+          <line x1="535" y1="91" x2="589" y2="91" stroke="#09090b" stroke-width="1.8" marker-end="url(#arr)"/>
+
+          <!-- Box 3 -->
+          <rect x="595" y="34" width="235" height="114" fill="#fafaf9" stroke="#09090b" stroke-width="1.5"/>
+          <text x="611" y="60" font-family="monospace" font-size="11" fill="#0f766e" font-weight="700">03 // PHYSICAL ORACLE</text>
+          <text x="611" y="84" font-family="Inter,sans-serif" font-size="15" font-weight="700" fill="#09090b">0.16 ms Exact Grader</text>
+          <text x="611" y="106" font-family="monospace" font-size="11" fill="#52525b">ν_k ≥ 1 · Bures · CPTP</text>
+          <text x="611" y="124" font-family="monospace" font-size="11" fill="#52525b">Equivalence manifold check</text>
+
+          <line x1="830" y1="91" x2="884" y2="91" stroke="#09090b" stroke-width="1.8" marker-end="url(#arr)"/>
+
+          <!-- Box 4 -->
+          <rect x="890" y="34" width="190" height="114" fill="#f0fdfa" stroke="#0f766e" stroke-width="2"/>
+          <text x="906" y="60" font-family="monospace" font-size="11" fill="#0f766e" font-weight="700">04 // OUTPUT</text>
+          <text x="906" y="84" font-family="Inter,sans-serif" font-size="15" font-weight="700" fill="#09090b">RL Reward / CI</text>
+          <text x="906" y="106" font-family="monospace" font-size="11" fill="#115e59">Prime Intellect Hub</text>
+          <text x="906" y="124" font-family="monospace" font-size="11" fill="#115e59">PASS / REJECT gate</text>
+        </svg>
+      </div>
+
       <div class="spec-grid">
         <div class="spec-box">
           <div class="mono" style="font-size:11px; color:var(--muted);">SPEC // 01</div>
           <h3>Scale-Aware Physicality Gate</h3>
-          <p>
-            Single-mode and multi-mode Gaussian covariances are checked for strict symmetry, positive definiteness,
-            and Robertson–Schrödinger uncertainty via Hermitian congruence (ν_k ≥ 1 − 10⁻⁷), rejecting ill-conditioned
-            unphysical inputs such as <code>diag(1e6, 2e-7)</code>. Uhlmann–Jozsa fidelity is rationalized to eliminate
-            cancellation up to thermal scales V = 10¹² I.
-          </p>
+          <p>Enforces Hermitian congruence symplectic eigenvalues ν_k ≥ 1 − 10⁻⁷ (rejecting ill-conditioned <code>diag(1e6, 2e-7)</code>) and rationalized Scutaru fidelity accurate to V = 10¹² I.</p>
         </div>
         <div class="spec-box">
           <div class="mono" style="font-size:11px; color:var(--muted);">SPEC // 02</div>
-          <h3>Equivalence-Checked Open-System Grading</h3>
-          <p>
-            In <code>LindbladSymmetryTaskGenerator</code> (sealed), both unique and strong-symmetry 2-qubit classes emit
-            matched rank-(2,2,2) 3-jump signatures hidden under Haar rotations. Graders accept any physically valid
-            stationary density matrix satisfying Hermiticity, trace 1, PSD, residual ‖L(ρ)‖_F ≤ 5×10⁻³, and trace distance ≥ 0.25.
-          </p>
+          <h3>Rank-Matched Lindblad Symmetry</h3>
+          <p>Both unique and strong-symmetry 2-qubit classes emit matched rank-(2,2,2) 3-jump signatures under Haar unitaries, grading any physically valid stationary state in the manifold.</p>
         </div>
         <div class="spec-box">
           <div class="mono" style="font-size:11px; color:var(--muted);">SPEC // 03</div>
-          <h3>Namespace-Isolated Tool Sandbox</h3>
-          <p>
-            Model-authored Python runs inside Linux <code>bwrap --unshare-all --new-session --die-with-parent</code>
-            with host directories unmounted, installed grader packages masked, process-group timeouts, and bounded output reads.
-            Execution fails closed if OS isolation is unavailable.
-          </p>
+          <h3>Zero-Leak Packaging Boundary</h3>
+          <p>Public wheels and sdists include only <code>src/qverif/</code> demo tiers + Prime Intellect adapters. Sealed private mechanisms live strictly outside the public package tree.</p>
         </div>
         <div class="spec-box">
           <div class="mono" style="font-size:11px; color:var(--muted);">SPEC // 04</div>
-          <h3>Packaging &amp; Contamination Boundary</h3>
-          <p>
-            Public distributions package only <code>src/qverif/</code> (demo tiers + Prime Intellect <code>verifiers</code>
-            adapter with opaque UUID exports). Sealed mechanism families live outside the public package tree and are excluded
-            from both wheels and source distributions.
-          </p>
+          <h3>Multi-Environment Eval CLI</h3>
+          <p><code>qverif-eval --env {adaptive-gaussian, gaussian-circuit, quantum-walk, lindblad-symmetry}</code> benchmarks OpenRouter/OpenAI endpoints with automatic 429 backoff.</p>
         </div>
       </div>
     </section>
   </main>
 
   <footer class="container">
-    <span>QVerif · Technical Reports</span>
+    <span>QVerif · Visual Benchmark Reports</span>
     <span><a href="index.html">Back to Overview</a> · <a href="mailto:PHY2409025@xmu.edu.my">PHY2409025@xmu.edu.my</a></span>
   </footer>
 
@@ -265,173 +320,181 @@
       if (!data) return;
 
       document.getElementById('report-meta').textContent =
-        `Python ${data.meta.python} (${data.meta.host}) · BLAS=${data.meta.blas_threads} · Auto-exported`;
+        `Python ${data.meta.python} (${data.meta.host}) · BLAS=${data.meta.blas_threads}`;
 
-      // Tabs
+      const tomo = data.environments.find(e => e.id === 'adaptive-gaussian-tomography');
+      const qw = data.environments.find(e => e.id === 'ctqw-hidden-graph-id');
+      const rep = data.replay;
+
+      // Tab switcher
       document.querySelectorAll('.tab-btn').forEach(btn => {
         btn.addEventListener('click', () => {
           document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
           document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
           btn.classList.add('active');
           document.getElementById('tab-' + btn.dataset.tab).classList.add('active');
-          if (btn.dataset.tab === 'replay') drawReplay();
+          if (btn.dataset.tab === 'benchmarks') { drawDualTier(); drawLatency(); }
+          if (btn.dataset.tab === 'replay') { drawReplay2D(); drawConvergence(); }
+          if (btn.dataset.tab === 'traces') { drawScatter(); }
         });
       });
 
-      // Tab 1: Benchmarks & Latency
-      const tomo = data.environments.find(e => e.id === 'adaptive-gaussian-tomography');
-      document.getElementById('tomo-bars').innerHTML = tomo.tiers.map(t => `
-        <div style="margin:12px 0;">
-          <div class="mono" style="display:flex; justify-content:space-between; font-size:12px; gap:8px; flex-wrap:wrap;">
-            <span>${t.tier} (${t.shots} shots, η=${t.efficiency}, n=${t.episodes})</span>
-            <span>Uniform ${t.uniform_pass}/${t.episodes} (${t.uniform_pass_pct}%) → <strong class="ok">Adaptive ${t.adaptive_pass}/${t.episodes} (${t.adaptive_pass_pct}%)</strong></span>
-          </div>
-          <div class="bar-bg"><div class="bar-fill" style="width:${t.uniform_pass_pct}%; background:#d9381e;"></div></div>
-          <div class="bar-bg"><div class="bar-fill" style="width:${t.adaptive_pass_pct}%; background:#0f766e;"></div></div>
-        </div>
-      `).join('');
+      // ===== TAB 1A: DUAL TIER SEPARATION CHART =====
+      function drawDualTier() {
+        const cv = document.getElementById('dualTierCanvas');
+        const w = cv.clientWidth, h = cv.clientHeight, dpr = window.devicePixelRatio || 1;
+        cv.width = w * dpr; cv.height = h * dpr;
+        const c = cv.getContext('2d');
+        c.scale(dpr, dpr);
 
-      const qw = data.environments.find(e => e.id === 'ctqw-hidden-graph-id');
-      if (qw) {
-        document.getElementById('qw-bars').innerHTML = qw.tiers.map(t => `
-          <div style="margin:12px 0;">
-            <div class="mono" style="display:flex; justify-content:space-between; font-size:12px; gap:8px; flex-wrap:wrap;">
-              <span>${t.tier} (N=${t.vertices}, ${t.shots} shots, n=${t.episodes})</span>
-              <span>Long-t ${t.naive_long_pass}/${t.episodes} (${t.naive_long_pass_pct}%) → <strong class="ok">Short-t ${t.short_time_pass}/${t.episodes} (${t.short_time_pass_pct}%)</strong></span>
-            </div>
-            <div class="bar-bg"><div class="bar-fill" style="width:${t.naive_long_pass_pct}%; background:#d9381e;"></div></div>
-            <div class="bar-bg"><div class="bar-fill" style="width:${t.short_time_pass_pct}%; background:#09090b;"></div></div>
-          </div>
-        `).join('');
+        const padL = 42, padR = 16, padT = 26, padB = 46;
+        const plotW = w - padL - padR, plotH = h - padT - padB;
+        c.font = '10.5px ui-monospace, monospace';
+
+        for (let pct = 0; pct <= 100; pct += 25) {
+          const y = padT + plotH * (1 - pct / 100);
+          c.strokeStyle = pct === 0 ? '#09090b' : '#e4e4e2';
+          c.beginPath(); c.moveTo(padL, y); c.lineTo(w - padR, y); c.stroke();
+          c.fillStyle = '#71717a'; c.fillText(`${pct}%`, 6, y + 4);
+        }
+
+        const groups = [
+          ...tomo.tiers.map(t => ({ lbl: `CV:${t.tier[0].toUpperCase()}`, a: t.uniform_pass_pct, b: t.adaptive_pass_pct })),
+          ...(qw ? qw.tiers.map(t => ({ lbl: `QW:${t.tier[0].toUpperCase()}`, a: t.naive_long_pass_pct, b: t.short_time_pass_pct })) : []),
+        ];
+        const gw = plotW / groups.length;
+        const bw = Math.min(22, gw * 0.28);
+
+        // Divider between CV and QW
+        if (qw) {
+          const midX = padL + gw * 3;
+          c.strokeStyle = '#a1a1aa'; c.setLineDash([4, 4]);
+          c.beginPath(); c.moveTo(midX, padT); c.lineTo(midX, padT + plotH); c.stroke();
+          c.setLineDash([]);
+          c.fillStyle = '#52525b';
+          c.fillText('TOMOGRAPHY (PUBLIC)', padL + 8, 15);
+          c.fillText('QUANTUM WALK (SEALED)', midX + 8, 15);
+        }
+
+        groups.forEach((g, idx) => {
+          const cx = padL + gw * (idx + 0.5);
+          const ha = plotH * (g.a / 100), hb = plotH * (g.b / 100);
+          c.fillStyle = '#d9381e';
+          c.fillRect(cx - bw - 2, padT + plotH - ha, bw, ha);
+          c.fillStyle = '#0f766e';
+          c.fillRect(cx + 2, padT + plotH - hb, bw, hb);
+          c.fillStyle = '#09090b';
+          c.fillText(`${Math.round(g.b)}%`, cx + 1, padT + plotH - hb - 5);
+          c.fillText(g.lbl, cx - c.measureText(g.lbl).width / 2, h - 16);
+        });
       }
 
-      document.getElementById('latency-tbody').innerHTML = data.environments.map(e => {
+      // ===== TAB 1B: LOG-SCALE LATENCY HORIZON =====
+      function drawLatency() {
+        const cv = document.getElementById('latencyChart');
+        const w = cv.clientWidth, h = cv.clientHeight, dpr = window.devicePixelRatio || 1;
+        cv.width = w * dpr; cv.height = h * dpr;
+        const c = cv.getContext('2d');
+        c.scale(dpr, dpr);
+
+        const padL = 136, padR = 26, padT = 26, padB = 34;
+        const plotW = w - padL - padR, plotH = h - padT - padB;
+        const minLog = -2, maxLog = 2.15; // 0.01 ms to ~140 ms
+        const toX = ms => padL + plotW * ((Math.log10(Math.max(ms, 0.01)) - minLog) / (maxLog - minLog));
+
+        c.font = '10.5px ui-monospace, monospace';
+        for (const tick of [0.01, 0.1, 1, 10, 100]) {
+          const x = toX(tick);
+          c.strokeStyle = tick === 100 ? '#d9381e' : '#e4e4e2';
+          c.lineWidth = tick === 100 ? 1.8 : 1;
+          if (tick === 100) c.setLineDash([4, 3]);
+          c.beginPath(); c.moveTo(x, padT); c.lineTo(x, padT + plotH); c.stroke();
+          c.setLineDash([]);
+          c.fillStyle = tick === 100 ? '#d9381e' : '#71717a';
+          c.fillText(`${tick}ms`, x - 14, h - 12);
+        }
+
+        const rowH = plotH / data.environments.length;
+        const shortNames = {
+          'adaptive-gaussian-tomography': 'CV Tomography',
+          'gaussian-circuit-conventions': 'Gaussian Circuit',
+          'ctqw-hidden-graph-id': 'Quantum Walk',
+          'lindblad-symmetry-sectors': 'Lindblad Symmetry',
+        };
+
+        data.environments.forEach((e, idx) => {
+          const y = padT + rowH * (idx + 0.5);
+          c.fillStyle = '#09090b';
+          c.fillText(shortNames[e.id] || e.name.slice(0, 16), 10, y + 4);
+
+          const gx = toX(e.grader_latency.p99_ms);
+          c.fillStyle = '#0f766e';
+          c.fillRect(padL, y - 10, Math.max(4, gx - padL), 10);
+          c.fillText(`${e.grader_latency.p99_ms.toFixed(2)}ms`, gx + 5, y - 1);
+
+          if (e.e2e_latency) {
+            const ex = toX(e.e2e_latency.p99_ms);
+            c.fillStyle = '#09090b';
+            c.fillRect(padL, y + 3, Math.max(4, ex - padL), 7);
+          }
+        });
+      }
+
+      // ===== TAB 1C: ZERO-LEAK ANTI-HACKING RINGS =====
+      document.getElementById('ringGrid').innerHTML = data.environments.map(e => {
         const cg = e.constant_guess;
-        const e2eStr = e.e2e_latency ? `${e.e2e_latency.p99_ms.toFixed(3)}` : 'n/a';
+        const clean = cg.passed === 0;
+        const color = clean ? '#0f766e' : '#d9381e';
         return `
-          <tr>
-            <td><strong>${e.name}</strong><div class="mono" style="font-size:11px; color:var(--muted);">${e.visibility}</div></td>
-            <td class="mono">${e.grader_latency.p50_ms.toFixed(3)} / <strong>${e.grader_latency.p99_ms.toFixed(3)}</strong></td>
-            <td class="mono">${e2eStr}</td>
-            <td class="mono ${cg.passed === 0 ? 'ok' : 'bad'}">${cg.passed}/${cg.total}</td>
-          </tr>
+          <div class="ring-card">
+            <svg width="46" height="46" viewBox="0 0 46 46">
+              <circle cx="23" cy="23" r="19" fill="none" stroke="#e4e4e2" stroke-width="4"/>
+              <circle cx="23" cy="23" r="19" fill="none" stroke="${color}" stroke-width="4" stroke-dasharray="119.4" stroke-dashoffset="0"/>
+              <text x="23" y="27" text-anchor="middle" font-family="monospace" font-size="11" font-weight="700" fill="${color}">${cg.passed === 0 ? '0%' : '!'}</text>
+            </svg>
+            <div class="ring-meta">
+              <strong>${e.name.split(' ')[0]} ${e.name.split(' ')[1]}</strong>
+              <span>${cg.passed}/${cg.total} trivial pass · ${e.visibility}</span>
+            </div>
+          </div>
         `;
       }).join('');
 
-      // Tab 2: Live & Recorded Traces
-      if (data.live_openrouter_runs && data.live_openrouter_runs.length) {
-        document.getElementById('live-or-container').innerHTML = data.live_openrouter_runs.map(r => `
-          <div style="margin:14px 0 24px;">
-            <div class="mono" style="font-size:13px; margin-bottom:6px;">
-              <strong>LIVE OPENROUTER // ${r.model} (${r.tier}, ${r.mode})</strong> — ${r.passed}/${r.total} (${r.pass_pct}%)
-            </div>
-            <div class="scroll">
-              <table>
-                <thead><tr><th>Seed</th><th>Sandboxed Python Calls</th><th>Shots Used</th><th>Fidelity</th><th>Verdict</th></tr></thead>
-                <tbody>
-                  ${r.episodes.map(ep => `
-                    <tr>
-                      <td class="mono">${ep.seed}</td>
-                      <td class="mono">${ep.python_calls}</td>
-                      <td class="mono">${ep.shots_used}</td>
-                      <td class="mono">${ep.fidelity.toFixed(4)}</td>
-                      <td class="mono ${ep.passed ? 'ok' : 'bad'}">${ep.passed ? 'PASS' : 'FAIL'} (${ep.reason})</td>
-                    </tr>
-                  `).join('')}
-                </tbody>
-              </table>
-            </div>
-          </div>
-        `).join('');
-      }
+      drawDualTier();
+      drawLatency();
 
-      if (data.recorded_autopsy && data.recorded_autopsy.models) {
-        document.getElementById('autopsy-container').innerHTML = data.recorded_autopsy.models.map(m => `
-          <div style="margin-top:20px;">
-            <div class="mono" style="font-size:13px; margin-bottom:6px;">
-              <strong>${m.model}</strong> — ${m.pass_count}/${m.total} passed
-              <span style="color:var(--muted); font-size:11px;">(${m.provenance})</span>
-            </div>
-            <div class="scroll">
-              <table>
-                <thead>
-                  <tr><th>Seed</th><th>Convention</th><th>E_N (Model / Oracle)</th><th>Purity (Model / Oracle)</th><th>ν_min (Model / Oracle)</th><th>Verdict</th></tr>
-                </thead>
-                <tbody>
-                  ${m.rows.map(r => {
-                    const enOk = Boolean(r.sub_scores && r.sub_scores.bipartite_log_negativity);
-                    const puOk = Boolean(r.sub_scores && r.sub_scores.mode0_purity);
-                    const nuOk = Boolean(r.sub_scores && r.sub_scores.min_symplectic_eigenvalue && r.reason !== 'unphysical_symplectic_eigenvalue');
-                    return `
-                      <tr>
-                        <td class="mono">${r.seed}</td>
-                        <td class="mono">ℏ=${r.hbar}, ${r.ordering}</td>
-                        <td class="mono ${enOk ? 'ok' : 'bad'}">${r.model_answer.bipartite_log_negativity.toFixed(4)} / ${r.oracle.bipartite_log_negativity.toFixed(4)}</td>
-                        <td class="mono ${puOk ? 'ok' : 'bad'}">${r.model_answer.mode0_purity.toFixed(4)} / ${r.oracle.mode0_purity.toFixed(4)}</td>
-                        <td class="mono ${nuOk ? 'ok' : 'bad'}">${r.model_answer.min_symplectic_eigenvalue.toFixed(4)} / ${r.oracle.min_symplectic_eigenvalue.toFixed(4)}</td>
-                        <td class="mono ${r.passed ? 'ok' : 'bad'}">${r.passed ? 'PASS' : 'FAIL'} (${r.reason})</td>
-                      </tr>
-                    `;
-                  }).join('')}
-                </tbody>
-              </table>
-            </div>
-          </div>
-        `).join('');
-      }
-
-      // Tab 3: Phase-Space Replay
-      const rep = data.replay;
-      document.getElementById('replay-subtitle').textContent =
-        `Seed ${rep.seed} (${rep.tier}) · ℏ=${rep.hbar} · η=${rep.efficiency} · Budget=${rep.shot_budget} shots · Pass F ≥ ${rep.threshold}`;
-
-      const kpiU = document.getElementById('kpi-uniform');
-      kpiU.textContent = `F=${rep.uniform.fidelity.toFixed(4)} (${rep.uniform.passed ? 'PASS' : 'FAIL'})`;
-      kpiU.className = 'kpi-val mono ' + (rep.uniform.passed ? 'ok' : 'bad');
-
-      const kpiA = document.getElementById('kpi-adaptive');
-      kpiA.textContent = `F=${rep.adaptive.fidelity.toFixed(4)} (${rep.adaptive.passed ? 'PASS' : 'FAIL'})`;
-      kpiA.className = 'kpi-val mono ' + (rep.adaptive.passed ? 'ok' : 'bad');
-
-      document.getElementById('kpi-theta').textContent = `${rep.hidden_true.theta_deg}° (est ${rep.pilot.detected_squeezed_deg}°)`;
-
+      // ===== TAB 2: 3D + 2D SYNCED PHASE-SPACE REPLAY =====
       const slider = document.getElementById('turn-slider');
       slider.max = String(rep.turns.length);
       slider.value = String(rep.turns.length);
+      document.getElementById('replay-subtitle').textContent =
+        `Seed ${rep.seed} (${rep.tier}) · ℏ=${rep.hbar} · η=${rep.efficiency} · Pass F ≥ ${rep.threshold}`;
 
-      function renderTurnTable(activeTurn) {
-        document.getElementById('turn-tbody').innerHTML = rep.turns.slice(0, activeTurn).map(t => `
-          <tr class="${t.turn === activeTurn ? 'highlight' : ''}">
-            <td class="mono">${t.turn}</td><td class="mono">${t.stage}</td>
-            <td class="mono">${t.phi_deg.toFixed(1)}°</td><td class="mono">${t.shots}</td>
-            <td class="mono">${t.sample_mean.toFixed(3)}</td><td class="mono">${t.sample_var.toFixed(3)}</td>
-          </tr>
-        `).join('');
+      // Precompute fidelity per turn for convergence chart
+      const det2 = v => v[0][0] * v[1][1] - v[0][1] * v[1][0];
+      function calcFidelity(est) {
+        if (!est) return 0;
+        const ref = rep.hidden_true, k = rep.hbar / 2;
+        const S = est.V.map((r, i) => r.map((v, j) => (v + ref.V[i][j]) / k));
+        const D = det2(S);
+        const L = Math.max(0, (det2(est.V) / (k * k) - 1) * (det2(ref.V) / (k * k) - 1));
+        const [x, y] = est.d.map((v, i) => (v - ref.d[i]) / Math.sqrt(k));
+        const q = (S[1][1] * x * x - 2 * S[0][1] * x * y + S[0][0] * y * y) / D;
+        return Math.min(1, Math.max(0, 2 * (Math.sqrt(D + L) + Math.sqrt(L)) / D * Math.exp(-q / 2)));
       }
+      const turnFids = rep.turns.map(t => calcFidelity(t.prefix_fit));
 
-      function eigen2x2(V) {
-        const a = V[0][0], b = V[0][1], d = V[1][1];
-        const tr = a + d, det = a * d - b * b;
-        const disc = Math.sqrt(Math.max(0, tr * tr - 4 * det));
-        return {
-          rx: Math.sqrt(0.5 * (tr + disc)),
-          ry: Math.sqrt(Math.max(1e-6, 0.5 * (tr - disc))),
-          angle: 0.5 * Math.atan2(2 * b, a - d),
-        };
-      }
-
-      function drawReplay() {
+      function drawReplay2D() {
         const activeTurn = Number(slider.value);
-        document.getElementById('turn-label').textContent = `${activeTurn} / ${rep.turns.length}`;
-        renderTurnTable(activeTurn);
-
-        const canvas = document.getElementById('phaseCanvas');
-        const ctx = canvas.getContext('2d');
-        const w = canvas.width, h = canvas.height;
-        ctx.clearRect(0, 0, w, h);
+        document.getElementById('turn-label').textContent = `${activeTurn}/${rep.turns.length}`;
+        const cv = document.getElementById('phase2d');
+        const w = cv.clientWidth, h = cv.clientHeight, dpr = window.devicePixelRatio || 1;
+        cv.width = w * dpr; cv.height = h * dpr;
+        const ctx = cv.getContext('2d');
+        ctx.scale(dpr, dpr);
 
         const cx = rep.hidden_true.d[0], cy = rep.hidden_true.d[1];
-        const scale = Math.min(w, h) / 10.0;
+        const scale = Math.min(w, h) / 9.2;
         const toX = x => w / 2 + (x - cx) * scale;
         const toY = y => h / 2 - (y - cy) * scale;
 
@@ -442,54 +505,287 @@
         }
 
         rep.turns.slice(0, activeTurn).forEach(t => {
-          const isCur = (t.turn === activeTurn);
+          const isCur = t.turn === activeTurn;
           ctx.save();
-          ctx.strokeStyle = isCur ? 'rgba(180, 83, 9, 0.9)' : 'rgba(180, 83, 9, 0.25)';
-          ctx.lineWidth = isCur ? 2.0 : 1.0;
-          ctx.setLineDash(isCur ? [] : [4, 4]);
-          const dx = Math.cos(t.phi_rad) * 4.2, dy = Math.sin(t.phi_rad) * 4.2;
+          ctx.strokeStyle = isCur ? 'rgba(180,83,9,0.92)' : 'rgba(180,83,9,0.22)';
+          ctx.lineWidth = isCur ? 2 : 1;
+          if (!isCur) ctx.setLineDash([4, 4]);
+          const dx = Math.cos(t.phi_rad) * 4.5, dy = Math.sin(t.phi_rad) * 4.5;
           ctx.beginPath(); ctx.moveTo(toX(cx - dx), toY(cy - dy)); ctx.lineTo(toX(cx + dx), toY(cy + dy)); ctx.stroke();
           ctx.restore();
         });
 
-        function drawEllipse(d, V, color, dashed, fillAlpha) {
-          const e = eigen2x2(V);
-          ctx.save();
-          ctx.translate(toX(d[0]), toY(d[1]));
-          ctx.rotate(-e.angle);
-          ctx.beginPath();
-          ctx.ellipse(0, 0, e.rx * scale, e.ry * scale, 0, 0, Math.PI * 2);
-          ctx.fillStyle = fillAlpha; ctx.fill();
-          ctx.strokeStyle = color; ctx.lineWidth = 2.2;
-          if (dashed) ctx.setLineDash([6, 4]);
-          ctx.stroke();
+        function ell(d, V, col, dashed) {
+          const a = V[0][0], b = V[0][1], z = V[1][1];
+          const tr = a + z, disc = Math.sqrt(Math.max(0, tr * tr - 4 * det2(V)));
+          const rx = Math.sqrt(0.5 * (tr + disc)), ry = Math.sqrt(Math.max(1e-5, 0.5 * (tr - disc)));
+          const ang = 0.5 * Math.atan2(2 * b, a - z);
+          ctx.save(); ctx.translate(toX(d[0]), toY(d[1])); ctx.rotate(-ang);
+          ctx.strokeStyle = col; ctx.lineWidth = 2.2;
+          if (dashed) ctx.setLineDash([5, 4]);
+          ctx.beginPath(); ctx.ellipse(0, 0, rx * scale, ry * scale, 0, 0, Math.PI * 2); ctx.stroke();
           ctx.restore();
-          ctx.beginPath(); ctx.arc(toX(d[0]), toY(d[1]), 3.5, 0, Math.PI * 2); ctx.fillStyle = color; ctx.fill();
         }
-
-        drawEllipse(rep.hidden_true.d, rep.hidden_true.V, '#0f766e', false, 'rgba(15, 118, 110, 0.10)');
-        if (document.getElementById('toggle-uniform').checked) {
-          drawEllipse(rep.uniform.d, rep.uniform.V, '#d9381e', true, 'rgba(217, 56, 30, 0.06)');
-        }
+        ell(rep.hidden_true.d, rep.hidden_true.V, '#0f766e', false);
+        ell(rep.uniform.d, rep.uniform.V, '#d9381e', true);
 
         const cur = rep.turns[activeTurn - 1];
-        const statusEl = document.getElementById('prefix-status');
+        const st = document.getElementById('prefix-status');
         if (cur && cur.prefix_fit) {
-          drawEllipse(cur.prefix_fit.d, cur.prefix_fit.V, '#09090b', false, 'rgba(9, 9, 11, 0.08)');
-          statusEl.textContent = `PREFIX-ONLY FIT // TURNS 1..${activeTurn} (${cur.stage})`;
-          statusEl.style.color = '#09090b';
+          ell(cur.prefix_fit.d, cur.prefix_fit.V, '#09090b', false);
+          st.textContent = `TURN ${activeTurn} (${cur.stage}) · Prefix Fidelity = ${turnFids[activeTurn - 1].toFixed(4)}`;
+          st.style.color = '#2dd4bf';
         } else {
-          statusEl.textContent = `TURN ${activeTurn} // COLLECTING PILOT ANGLES (UNDERDETERMINED UNTIL ≥3 ANGLES)`;
-          statusEl.style.color = '#d9381e';
+          st.textContent = `TURN ${activeTurn} (pilot) · Collecting initial 3 homodyne angles...`;
+          st.style.color = '#f59e0b';
         }
-        ctx.fillStyle = '#52525b'; ctx.font = '12px monospace';
-        ctx.fillText('x quadrature →', w - 118, h - 14);
-        ctx.fillText('↑ p quadrature', 14, 22);
       }
 
-      slider.addEventListener('input', drawReplay);
-      document.getElementById('toggle-uniform').addEventListener('change', drawReplay);
-      drawReplay();
+      function drawConvergence() {
+        const activeTurn = Number(slider.value);
+        const cv = document.getElementById('convChart');
+        const w = cv.clientWidth, h = cv.clientHeight, dpr = window.devicePixelRatio || 1;
+        cv.width = w * dpr; cv.height = h * dpr;
+        const c = cv.getContext('2d');
+        c.scale(dpr, dpr);
+
+        const padL = 38, padR = 16, padT = 14, padB = 22;
+        const pw = w - padL - padR, ph = h - padT - padB;
+        const toX = t => padL + pw * ((t - 1) / (rep.turns.length - 1));
+        const toY = f => padT + ph * (1 - f);
+
+        // Pass threshold line (0.93)
+        const ty = toY(rep.threshold);
+        c.strokeStyle = '#0f766e'; c.setLineDash([4, 3]);
+        c.beginPath(); c.moveTo(padL, ty); c.lineTo(w - padR, ty); c.stroke();
+        c.setLineDash([]);
+        c.fillStyle = '#0f766e'; c.font = '10px monospace'; c.fillText('0.93', 6, ty + 3);
+
+        // Uniform baseline line
+        const uy = toY(rep.uniform.fidelity);
+        c.strokeStyle = '#d9381e'; c.setLineDash([2, 3]);
+        c.beginPath(); c.moveTo(padL, uy); c.lineTo(w - padR, uy); c.stroke();
+        c.setLineDash([]);
+
+        // Prefix convergence curve
+        c.strokeStyle = '#09090b'; c.lineWidth = 2;
+        c.beginPath();
+        let started = false;
+        for (let t = 1; t <= activeTurn; t++) {
+          const f = turnFids[t - 1];
+          if (f > 0) {
+            if (!started) { c.moveTo(toX(t), toY(f)); started = true; }
+            else c.lineTo(toX(t), toY(f));
+          }
+        }
+        c.stroke();
+        for (let t = 1; t <= rep.turns.length; t++) {
+          const f = turnFids[t - 1];
+          c.fillStyle = '#71717a'; c.fillText(`T${t}`, toX(t) - 6, h - 6);
+          if (t <= activeTurn && f > 0) {
+            c.fillStyle = f >= rep.threshold ? '#0f766e' : '#09090b';
+            c.beginPath(); c.arc(toX(t), toY(f), 4, 0, Math.PI * 2); c.fill();
+          }
+        }
+      }
+
+      // Live 3D canvas for Tab 2
+      const r3d = document.getElementById('rep3d');
+      const c3d = r3d.getContext('2d');
+      let ryaw = -0.6, rpitch = 0.65, rdrag = false, rlx = 0, rly = 0;
+      r3d.addEventListener('pointerdown', e => { rdrag = true; rlx = e.clientX; rly = e.clientY; r3d.setPointerCapture(e.pointerId); });
+      r3d.addEventListener('pointermove', e => {
+        if (!rdrag) return;
+        ryaw += (e.clientX - rlx) * 0.009;
+        rpitch = Math.max(0.25, Math.min(1.25, rpitch + (e.clientY - rly) * 0.008));
+        rlx = e.clientX; rly = e.clientY;
+      });
+      r3d.addEventListener('pointerup', () => { rdrag = false; });
+
+      function animRep3D() {
+        if (!rdrag) ryaw += 0.004;
+        if (document.getElementById('tab-replay').classList.contains('active')) {
+          const w = r3d.clientWidth, h = r3d.clientHeight, dpr = window.devicePixelRatio || 1;
+          if (w > 0 && h > 0) {
+            if (r3d.width !== Math.round(w * dpr) || r3d.height !== Math.round(h * dpr)) {
+              r3d.width = Math.round(w * dpr); r3d.height = Math.round(h * dpr);
+            }
+            c3d.save(); c3d.scale(dpr, dpr); c3d.clearRect(0, 0, w, h);
+            const activeTurn = Number(slider.value);
+            const curObj = rep.turns[activeTurn - 1];
+            const V = (curObj && curObj.prefix_fit) ? curObj.prefix_fit.V : [[2.0, 0], [0, 2.0]];
+            const invD = det2(V);
+            const i00 = V[1][1] / invD, i01 = -V[0][1] / invD, i11 = V[0][0] / invD;
+
+            const proj = (x, y, z) => {
+              const rx = x * Math.cos(ryaw) - y * Math.sin(ryaw);
+              const ry = x * Math.sin(ryaw) + y * Math.cos(ryaw);
+              const py = ry * Math.cos(rpitch) - z * Math.sin(rpitch);
+              const pz = ry * Math.sin(rpitch) + z * Math.cos(rpitch);
+              const sc = Math.min(w, h) * 1.15 / (6.4 + py);
+              return { x: w / 2 + rx * sc, y: h * 0.62 - pz * sc, depth: py };
+            };
+
+            const N = 18, sp = 2.6, grid = [];
+            for (let i = 0; i <= N; i++) {
+              const row = [], x = -sp + 2 * sp * i / N;
+              for (let j = 0; j <= N; j++) {
+                const y = -sp + 2 * sp * j / N;
+                const q = i00 * x * x + 2 * i01 * x * y + i11 * y * y;
+                const z = 1.55 * Math.exp(-0.5 * q);
+                row.push({ ...proj(x, y, z), z });
+              }
+              grid.push(row);
+            }
+            const qs = [];
+            for (let i = 0; i < N; i++) for (let j = 0; j < N; j++) {
+              const a = grid[i][j], b = grid[i + 1][j], d = grid[i + 1][j + 1], e = grid[i][j + 1];
+              qs.push({ a, b, d, e, depth: (a.depth + b.depth + d.depth + e.depth) / 4, z: (a.z + b.z + d.z + e.z) / 4 });
+            }
+            qs.sort((u, v) => v.depth - u.depth);
+            const isReady = Boolean(curObj && curObj.prefix_fit);
+            for (const q of qs) {
+              const k = Math.min(1, q.z / 1.4);
+              c3d.beginPath();
+              c3d.moveTo(q.a.x, q.a.y); c3d.lineTo(q.b.x, q.b.y); c3d.lineTo(q.d.x, q.d.y); c3d.lineTo(q.e.x, q.e.y);
+              c3d.closePath();
+              c3d.fillStyle = isReady ? `rgba(45,212,191,${(0.08 + k * 0.72).toFixed(3)})` : `rgba(245,158,11,${(0.08 + k * 0.55).toFixed(3)})`;
+              c3d.fill();
+              c3d.strokeStyle = isReady ? 'rgba(94,234,212,0.32)' : 'rgba(251,191,36,0.3)';
+              c3d.lineWidth = 0.6; c3d.stroke();
+            }
+            c3d.restore();
+          }
+        }
+        requestAnimationFrame(animRep3D);
+      }
+      requestAnimationFrame(animRep3D);
+
+      let playTimer = null;
+      const playBtn = document.getElementById('playBtn');
+      playBtn.onclick = () => {
+        if (playTimer) {
+          clearInterval(playTimer); playTimer = null; playBtn.textContent = '▶ Auto-Play';
+        } else {
+          slider.value = '1'; drawReplay2D(); drawConvergence();
+          playBtn.textContent = '❚❚ Pause';
+          playTimer = setInterval(() => {
+            const nxt = Number(slider.value) >= rep.turns.length ? 1 : Number(slider.value) + 1;
+            slider.value = String(nxt); drawReplay2D(); drawConvergence();
+          }, 1100);
+        }
+      };
+      slider.addEventListener('input', () => { drawReplay2D(); drawConvergence(); });
+
+      // ===== TAB 3: SCATTER ERROR SPECTRUM & LLAMA VISUAL =====
+      function drawScatter() {
+        const cv = document.getElementById('scatterCanvas');
+        const w = cv.clientWidth, h = cv.clientHeight, dpr = window.devicePixelRatio || 1;
+        cv.width = w * dpr; cv.height = h * dpr;
+        const c = cv.getContext('2d');
+        c.scale(dpr, dpr);
+
+        const padL = 46, padR = 20, padT = 20, padB = 36;
+        const pw = w - padL - padR, ph = h - padT - padB;
+        const maxV = 1.6;
+        const toX = v => padL + pw * (v / maxV);
+        const toY = v => padT + ph * (1 - v / maxV);
+
+        // Grid + Axes
+        c.font = '10.5px ui-monospace, monospace';
+        for (const v of [0, 0.4, 0.8, 1.2, 1.6]) {
+          c.strokeStyle = v === 0 ? '#09090b' : '#e4e4e2';
+          c.beginPath(); c.moveTo(toX(v), padT); c.lineTo(toX(v), padT + ph); c.stroke();
+          c.beginPath(); c.moveTo(padL, toY(v)); c.lineTo(padL + pw, toY(v)); c.stroke();
+          c.fillStyle = '#71717a';
+          c.fillText(v.toFixed(1), toX(v) - 8, h - 14);
+          c.fillText(v.toFixed(1), 8, toY(v) + 4);
+        }
+
+        // 1:1 Perfect line, y = ln(2)*x line, y = 0.5*x line
+        const line = (slope, col, lbl) => {
+          c.strokeStyle = col; c.lineWidth = slope === 1 ? 1.8 : 1.2;
+          if (slope !== 1) c.setLineDash([4, 4]);
+          c.beginPath(); c.moveTo(toX(0), toY(0)); c.lineTo(toX(maxV), toY(Math.min(maxV, maxV * slope))); c.stroke();
+          c.setLineDash([]);
+          c.fillStyle = col; c.fillText(lbl, toX(maxV * 0.72), toY(maxV * 0.72 * slope) - 6);
+        };
+        line(1.0, '#09090b', 'Exact (1:1)');
+        line(Math.LN2, '#d9381e', '×ln(2) nats bug');
+        line(0.5, '#b45309', '×0.5 dropped ℏ/2');
+
+        // Plot actual model points
+        if (data.recorded_autopsy && data.recorded_autopsy.models) {
+          for (const m of data.recorded_autopsy.models) {
+            for (const r of m.rows) {
+              const pts = [
+                { x: r.oracle.mode0_purity, y: r.model_answer.mode0_purity, col: '#0f766e' },
+                { x: r.oracle.bipartite_log_negativity, y: r.model_answer.bipartite_log_negativity, col: '#d9381e' },
+                { x: r.oracle.min_symplectic_eigenvalue, y: r.model_answer.min_symplectic_eigenvalue, col: '#b45309' },
+              ];
+              for (const p of pts) {
+                c.fillStyle = p.col;
+                c.beginPath(); c.arc(toX(p.x), toY(p.y), 5, 0, Math.PI * 2); c.fill();
+                c.strokeStyle = '#fff'; c.lineWidth = 1.2; c.stroke();
+              }
+            }
+          }
+        }
+        c.fillStyle = '#09090b';
+        c.fillText('True Oracle Value →', padL + pw / 2 - 55, h - 2);
+      }
+
+      // Live Llama visual cards
+      const liveLlama = (data.live_openrouter_runs || []).find(r => r.model.includes('llama-4-maverick'));
+      if (liveLlama) {
+        document.getElementById('llamaVisual').innerHTML = liveLlama.episodes.map(ep => {
+          const shotPct = Math.round((ep.shots_used / 240) * 100);
+          const col = ep.passed ? '#0f766e' : '#d9381e';
+          return `
+            <div class="shot-bar-wrap">
+              <div class="mono" style="display:flex; justify-content:space-between; font-size:12px;">
+                <strong>SEED ${ep.seed} · ${ep.python_calls} Python Calls</strong>
+                <strong style="color:${col};">${ep.passed ? 'PASS' : 'FAIL'} · F=${ep.fidelity.toFixed(4)}</strong>
+              </div>
+              <div class="shot-track"><div class="shot-used" style="width:${Math.max(shotPct, 2)}%; background:${col};"></div></div>
+              <div class="mono" style="font-size:11px; color:var(--muted); display:flex; justify-content:space-between;">
+                <span>Shots used: ${ep.shots_used} / 240 (${240 - ep.shots_used} unused)</span>
+                <span>${ep.reason}</span>
+              </div>
+            </div>
+          `;
+        }).join('');
+      }
+
+      // Raw tables inside collapsible details
+      if (data.recorded_autopsy && data.recorded_autopsy.models) {
+        document.getElementById('rawTables').innerHTML = data.recorded_autopsy.models.map(m => `
+          <div style="margin-bottom:16px;">
+            <div class="mono" style="font-size:12px; margin-bottom:6px;"><strong>${m.model}</strong> — ${m.pass_count}/${m.total} passed</div>
+            <div class="scroll">
+              <table>
+                <thead><tr><th>Seed</th><th>Convention</th><th>E_N (Model/Oracle)</th><th>Purity</th><th>ν_min (Model/Oracle)</th><th>Verdict</th></tr></thead>
+                <tbody>
+                  ${m.rows.map(r => `
+                    <tr>
+                      <td class="mono">${r.seed}</td>
+                      <td class="mono">ℏ=${r.hbar}, ${r.ordering}</td>
+                      <td class="mono bad">${r.model_answer.bipartite_log_negativity.toFixed(4)} / ${r.oracle.bipartite_log_negativity.toFixed(4)}</td>
+                      <td class="mono ok">${r.model_answer.mode0_purity.toFixed(4)} / ${r.oracle.mode0_purity.toFixed(4)}</td>
+                      <td class="mono ${r.reason === 'unphysical_symplectic_eigenvalue' ? 'bad' : 'ok'}">${r.model_answer.min_symplectic_eigenvalue.toFixed(4)} / ${r.oracle.min_symplectic_eigenvalue.toFixed(4)}</td>
+                      <td class="mono bad">FAIL (${r.reason})</td>
+                    </tr>
+                  `).join('')}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        `).join('');
+      }
+
+      window.addEventListener('resize', () => {
+        drawDualTier(); drawLatency(); drawReplay2D(); drawConvergence(); drawScatter();
+      });
     })();
   </script>
 </body>
