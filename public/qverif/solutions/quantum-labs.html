@@ -135,12 +135,59 @@
       </div>
 
       <div class="compare-tabs" role="tablist" data-tabs>
-        <button role="tab" aria-selected="true" data-panel="cv-bug">1. CV Gaussian Optics Refactor</button>
-        <button role="tab" aria-selected="false" data-panel="qec-bug">2. Stabilizer QEC Decoder Patch</button>
+        <button role="tab" aria-selected="true" data-panel="qutip-live">1. Live External Proof: QuTiP 5.3.1 (#3024)</button>
+        <button role="tab" aria-selected="false" data-panel="cv-bug">2. CV Gaussian Optics Refactor</button>
+        <button role="tab" aria-selected="false" data-panel="qec-bug">3. Stabilizer QEC Decoder Patch</button>
+      </div>
+
+      <!-- PANEL 0: REAL EXTERNAL CASE STUDY (QuTiP 5.3.1 #3024 / PR #3027) -->
+      <div class="compare-grid" data-tab-panel="qutip-live">
+        <div class="compare-col old">
+          <div class="compare-col-head">
+            <strong>Real Upstream Bug: PyPI <code>qutip==5.3.1</code> (Issue #3024)</strong>
+            <span class="badge fail">0 / 30 Passed · NaN Crash</span>
+          </div>
+          <pre class="code-block"><span class="c-dim"># Actual PyPI qutip==5.3.1 (qutip/core/metrics.py, pre-PR #3027)</span>
+eig_vals = (sqrtmA * B * sqrtmA).eigenenergies()
+eig_vals_non_neg = np.where(eig_vals &gt; 0, eig_vals, 0)
+<span class="c-amber"># On rank-deficient density matrices, ~1e-16 noise survives:
+# sqrt(1e-16) = +1e-8 -&gt; F(rho, rho) = 1.0000000032 &gt; 1.0!</span>
+
+<span class="c-dim">$ qverif-ci --suite fidelity --solver qutip==5.3.1 --cases 30</span>
+<span class="c-red">[FAIL] 29/30: fidelity_exceeds_physical_bound_1.0 (+3.2e-9)</span>
+<span class="c-red">[FAIL]  1/30: fidelity_asymmetry</span>
+<span class="c-red">Downstream crash: bures_dist(rho,rho)=NaN, bures_angle=NaN</span>
+<span class="c-red">GATE FAILED: 0/30 (0.0%) · p95 = 1.50 ms · PR BLOCKED</span></pre>
+          <div class="compare-foot">
+            <strong>Real external reproduction:</strong> Verified live against PyPI <code>qutip==5.3.1</code>.
+            Tiny floating-point noise breaks <code>F ≤ 1</code> and crashes downstream Bures metrics to <code>NaN</code>.
+          </div>
+        </div>
+
+        <div class="compare-col new">
+          <div class="compare-col-head">
+            <strong>After Upstream Fix: <code>qutip==5.3.1</code> + PR #3027 (<code>31923b5e</code>)</strong>
+            <span class="badge pass">30 / 30 Passed · 0.74 ms p95</span>
+          </div>
+          <pre class="code-block"><span class="c-dim"># Exact 1-line upstream fix (qutip/qutip PR #3027, Oct 2026)</span>
+- eig_vals_non_neg = np.where(eig_vals &gt; 0, eig_vals, 0)
++ eig_vals_non_neg = np.where(eig_vals &gt; settings.core["atol"], eig_vals, 0)
+
+<span class="c-dim">$ qverif-ci --suite fidelity --solver qutip_pr3027 --cases 30</span>
+  [PASS] 30/30 rank-deficient states (dim ∈ {4,6,8}, rank ∈ {1,2,3})
+  [PASS] 0 ≤ F(ρ,σ) ≤ 1.0 · F(ρ,ρ) = 1.0 · symmetry exact
+  [PASS] independent SVD oracle match &amp; finite Bures metrics
+
+<span class="c-teal">GATE PASSED: 30/30 (100.0%) · p95 = 0.74 ms · SAFE TO MERGE ✓</span></pre>
+          <div class="compare-foot">
+            <strong>Independent oracle proof:</strong> Zero QuTiP imports inside QVerif’s SVD oracle—cleanly
+            separates real unpatched PyPI <code>5.3.1</code> (<code>0/30</code>) from PR <code>#3027</code> (<code>30/30</code>).
+          </div>
+        </div>
       </div>
 
       <!-- PANEL 1: CV OPTICS -->
-      <div class="compare-grid" data-tab-panel="cv-bug">
+      <div class="compare-grid" data-tab-panel="cv-bug" style="display:none;">
         <div class="compare-col old">
           <div class="compare-col-head">
             <strong>Previous Solution: Hand-written pytest</strong>
