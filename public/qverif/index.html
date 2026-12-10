@@ -16,7 +16,7 @@
       color: #09090b;
       background: #fff;
       font: 16px/1.55 "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
-      --red: #b4493c;
+      --red: #d9381e;
       --teal: #0f766e;
       --line: rgba(17,19,21,.09);
     --space: clamp(64px, 8vw, 112px);
@@ -49,7 +49,7 @@
     }
     .mark {
       display: inline-block;
-      background: repeating-linear-gradient(113deg, var(--dark) 0 5px, transparent 5px 8px);
+      background: repeating-linear-gradient(113deg, var(--red) 0 5px, transparent 5px 8px);
       width: 26px; height: 20px; margin-right: 9px;
     }
     nav { display: flex; align-items: center; gap: 24px; flex-wrap: wrap; }
@@ -59,12 +59,12 @@
       text-decoration: none; color: #27272a; transition: color .15s;
       background: none; border: none; padding: 0; display: inline-flex; align-items: center; gap: 5px;
     }
-    nav > a:hover, .nav-drop-btn:hover { color: var(--dark); }
+    nav > a:hover, .nav-drop-btn:hover { color: var(--red); }
     nav > a.nav-cta {
       background: var(--dark); color: #fff; padding: 8px 14px;
       transition: background .15s, transform .15s;
     }
-    nav > a.nav-cta:hover { background: var(--dark); color: #fff; transform: translateY(-1px); }
+    nav > a.nav-cta:hover { background: var(--red); color: #fff; transform: translateY(-1px); }
     .nav-drop { position: relative; padding-block: 6px; margin-block: -6px; }
     .nav-drop-menu {
       position: absolute; top: calc(100% + 6px); left: -14px;
