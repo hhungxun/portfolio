@@ -5,9 +5,10 @@ body {
   color: #111113;
   background: #fff;
   font: 16px/1.6 "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
-  --red: #c9341c;
+  --red: #b4493c;
   --teal: #0f766e;
-  --line: #e4e4e2;
+  --line: rgba(17,19,21,.09);
+    --space: clamp(64px, 8vw, 112px);
   --line-strong: #d0d0cc;
   --dark: #111113;
   --muted: #57575f;
@@ -23,7 +24,7 @@ button:focus-visible, a:focus-visible { outline: 3px solid var(--teal); outline-
 
 /* Clean sticky header */
 header {
-  border-bottom: 1px solid var(--dark);
+  border-bottom: 1px solid var(--line);
   background: rgba(255, 255, 255, 0.96);
   backdrop-filter: blur(10px);
   position: sticky; top: 0; z-index: 40;
@@ -38,22 +39,22 @@ header {
 }
 .mark {
   display: inline-block;
-  background: repeating-linear-gradient(113deg, var(--red) 0 5px, transparent 5px 8px);
+  background: repeating-linear-gradient(113deg, var(--dark) 0 5px, transparent 5px 8px);
   width: 24px; height: 19px; margin-right: 9px;
 }
 nav { display: flex; align-items: center; gap: 24px; flex-wrap: wrap; }
 nav > a, .nav-drop-btn {
-  font: 12px/1.4 ui-monospace, monospace;
-  text-transform: uppercase; letter-spacing: .06em;
+  font: 500 14px/1.4 system-ui, sans-serif;
+  text-transform: none; letter-spacing: 0;
   text-decoration: none; color: #27272a; transition: color .15s;
   background: none; border: none; padding: 0; display: inline-flex; align-items: center; gap: 5px;
 }
-nav > a:hover, .nav-drop-btn:hover, .nav-drop-btn.active { color: var(--red); }
+nav > a:hover, .nav-drop-btn:hover, .nav-drop-btn.active { color: var(--dark); }
 nav > a.nav-cta {
   background: var(--dark); color: #fff; padding: 8px 14px;
   transition: background .15s;
 }
-nav > a.nav-cta:hover { background: var(--red); color: #fff; }
+nav > a.nav-cta:hover { background: var(--dark); color: #fff; }
 
 /* Solutions dropdown */
 .nav-drop { position: relative; padding-block: 6px; margin-block: -6px; }
@@ -83,18 +84,18 @@ nav > a.nav-cta:hover { background: var(--red); color: #fff; }
   border-radius: 7px; transition: background .14s ease;
 }
 .nav-drop-item:hover { background: #f4f4f2; }
-.nav-drop-item.current { background: #fef2f2; }
+.nav-drop-item.current { background: var(--subtle); }
 .nav-drop-title {
   display: flex; align-items: center; justify-content: space-between;
   font: 700 15.5px/1.25 "Inter", sans-serif;
   letter-spacing: -.02em; color: var(--dark);
 }
 .nav-drop-title::after {
-  content: "→"; font: 12px ui-monospace, monospace; color: var(--red);
+  content: "→"; font: 12px ui-monospace, monospace; color: var(--dark);
   opacity: 0; transform: translateX(-4px); transition: opacity .14s ease, transform .14s ease;
 }
 .nav-drop-item:hover .nav-drop-title,
-.nav-drop-item.current .nav-drop-title { color: var(--red); }
+.nav-drop-item.current .nav-drop-title { color: var(--dark); }
 .nav-drop-item:hover .nav-drop-title::after,
 .nav-drop-item.current .nav-drop-title::after { opacity: 1; transform: translateX(0); }
 .nav-drop-sub {
@@ -104,7 +105,7 @@ nav > a.nav-cta:hover { background: var(--red); color: #fff; }
 
 /* Editorial Heroes (distinct per page, no heavy box rails) */
 .sol-hero {
-  padding-block: clamp(44px, 6vw, 76px) clamp(36px, 5vw, 64px);
+  padding-block: var(--space);
   border-bottom: 1px solid var(--line);
   display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
   gap: clamp(28px, 4vw, 56px); align-items: start;
@@ -120,7 +121,7 @@ nav > a.nav-cta:hover { background: var(--red); color: #fff; }
   margin-bottom: 18px; display: flex; flex-wrap: wrap; gap: 10px; align-items: center;
 }
 .meta-line a { text-decoration: none; }
-.meta-line a:hover { color: var(--red); }
+.meta-line a:hover { color: var(--dark); }
 .meta-sep { color: #a1a1aa; }
 
 h1 {
@@ -137,15 +138,15 @@ h1 {
 .btn-primary {
   display: inline-flex; align-items: center; gap: 8px;
   padding: 11px 18px; background: var(--dark); color: #fff;
-  font: 12px/1.3 ui-monospace, monospace; text-transform: uppercase; letter-spacing: .07em;
+  font: 12px/1.3 ui-monospace, monospace; text-transform: none; letter-spacing: 0;
   text-decoration: none; border: 1px solid var(--dark);
   transition: background .15s;
 }
-.btn-primary:hover { background: var(--red); border-color: var(--red); }
+.btn-primary:hover { background: var(--dark); border-color: var(--red); }
 .btn-secondary {
   display: inline-flex; align-items: center; gap: 8px;
   padding: 11px 18px; background: #fff; color: var(--dark);
-  font: 12px/1.3 ui-monospace, monospace; text-transform: uppercase; letter-spacing: .07em;
+  font: 12px/1.3 ui-monospace, monospace; text-transform: none; letter-spacing: 0;
   text-decoration: none; border: 1px solid var(--line-strong);
   transition: border-color .15s;
 }
@@ -174,10 +175,10 @@ h1 {
 
 /* Sections — clean horizontal rules, generous whitespace */
 .sec {
-  padding-block: clamp(48px, 6.5vw, 84px);
+  padding-block: var(--space);
   border-bottom: 1px solid var(--line);
 }
-.sec-head { margin-bottom: 32px; max-width: 62ch; }
+.sec-head { margin-bottom: 32px; max-width: 58ch; }
 .sec h2 {
   font-size: clamp(26px, 3vw, 38px); line-height: 1.12;
   letter-spacing: -.035em; margin: 0 0 12px; font-weight: 700;
@@ -192,7 +193,7 @@ h1 {
   border-bottom: 1px solid var(--line); align-items: baseline;
 }
 .ruled-row h3 { font-size: 17px; line-height: 1.35; letter-spacing: -.02em; margin: 0; font-weight: 700; }
-.ruled-row p { margin: 0; font-size: 15.5px; line-height: 1.6; color: #3f3f46; max-width: 62ch; }
+.ruled-row p { margin: 0; font-size: 15.5px; line-height: 1.6; color: #3f3f46; max-width: 58ch; }
 
 /* Asymmetric Feature Split (Quantum Labs failure modes) */
 .asym-grid {
@@ -287,7 +288,7 @@ table.matrix th.qv-col { background: var(--dark); color: #fff; }
   display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px;
 }
 .sol-link-card {
-  border: 1px solid var(--line); background: #fff; padding: 16px;
+  border-top: 1px solid var(--line); background: #fff; padding: 16px 4px;
   text-decoration: none; transition: border-color .15s;
   display: flex; flex-direction: column; gap: 4px; min-width: 0;
 }
@@ -317,5 +318,7 @@ footer {
 }
 @media (max-width: 640px) {
   .compact-list, .sol-strip { grid-template-columns: minmax(0, 1fr); }
-  .nav-drop-menu { left: 0; width: min(320px, calc(100vw - 32px)); }
+  .header-inner { align-items: flex-start; gap: 8px; }
+      nav { width: 100%; gap: 8px 16px; }
+      .nav-drop-menu { left: 0; width: min(320px, calc(100vw - 40px)); }
 }

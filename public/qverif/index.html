@@ -12,9 +12,10 @@
       color: #09090b;
       background: #fff;
       font: 16px/1.55 "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
-      --red: #d9381e;
+      --red: #b4493c;
       --teal: #0f766e;
-      --line: #d4d4d2;
+      --line: rgba(17,19,21,.09);
+    --space: clamp(64px, 8vw, 112px);
       --dark: #09090b;
       --muted: #52525b;
       --subtle: #f7f7f5;
@@ -25,11 +26,11 @@
     button:focus-visible, a:focus-visible { outline: 3px solid var(--teal); outline-offset: 2px; }
     .mono, .tag, button, footer { font-family: ui-monospace, "JetBrains Mono", Menlo, monospace; }
 
-    .container { max-width: 1360px; margin: 0 auto; padding-inline: 4vw; }
+    .container { max-width: 1280px; margin: 0 auto; padding-inline: clamp(18px, 4vw, 56px); }
 
     /* Minimal sticky header */
     header {
-      border-bottom: 2px solid var(--dark);
+      border-bottom: 1px solid var(--line);
       background: rgba(255, 255, 255, 0.94);
       backdrop-filter: blur(10px);
       position: sticky; top: 0; z-index: 30;
@@ -44,22 +45,22 @@
     }
     .mark {
       display: inline-block;
-      background: repeating-linear-gradient(113deg, var(--red) 0 5px, transparent 5px 8px);
+      background: repeating-linear-gradient(113deg, var(--dark) 0 5px, transparent 5px 8px);
       width: 26px; height: 20px; margin-right: 9px;
     }
     nav { display: flex; align-items: center; gap: 24px; flex-wrap: wrap; }
     nav > a, .nav-drop-btn {
-      font: 12px/1.4 ui-monospace, monospace;
-      text-transform: uppercase; letter-spacing: .07em;
+      font: 500 14px/1.4 system-ui, sans-serif;
+      text-transform: none; letter-spacing: 0;
       text-decoration: none; color: #27272a; transition: color .15s;
       background: none; border: none; padding: 0; display: inline-flex; align-items: center; gap: 5px;
     }
-    nav > a:hover, .nav-drop-btn:hover { color: var(--red); }
+    nav > a:hover, .nav-drop-btn:hover { color: var(--dark); }
     nav > a.nav-cta {
       background: var(--dark); color: #fff; padding: 8px 14px;
       transition: background .15s, transform .15s;
     }
-    nav > a.nav-cta:hover { background: var(--red); color: #fff; transform: translateY(-1px); }
+    nav > a.nav-cta:hover { background: var(--dark); color: #fff; transform: translateY(-1px); }
     .nav-drop { position: relative; padding-block: 6px; margin-block: -6px; }
     .nav-drop-menu {
       position: absolute; top: calc(100% + 6px); left: -14px;
@@ -93,10 +94,10 @@
       letter-spacing: -.02em; color: var(--dark);
     }
     .nav-drop-title::after {
-      content: "→"; font: 12px ui-monospace, monospace; color: var(--red);
+      content: "→"; font: 12px ui-monospace, monospace; color: var(--dark);
       opacity: 0; transform: translateX(-4px); transition: opacity .14s ease, transform .14s ease;
     }
-    .nav-drop-item:hover .nav-drop-title { color: var(--red); }
+    .nav-drop-item:hover .nav-drop-title { color: var(--dark); }
     .nav-drop-item:hover .nav-drop-title::after { opacity: 1; transform: translateX(0); }
     .nav-drop-sub {
       display: block; font: 12.5px/1.4 "Inter", sans-serif;
@@ -105,41 +106,35 @@
 
     /* Tight, punchy Hero with 3D Interactive Stage */
     .hero {
-      display: grid; grid-template-columns: 0.92fr 1.18fr;
-      border-left: 1px solid var(--line); border-right: 1px solid var(--line);
-      border-bottom: 1px solid var(--line);
+      display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr);
+      gap: clamp(32px, 5vw, 76px); align-items: center; padding-block: var(--space);
     }
-    .hero-left {
-      padding: clamp(28px, 3.6vw, 52px);
-      border-right: 1px solid var(--line);
-      display: flex; flex-direction: column; justify-content: center;
-    }
-    .tag {
-      font-size: 11px; letter-spacing: .1em; text-transform: uppercase;
-      color: var(--muted); display: inline-block;
-    }
+    .hero-left { min-width: 0; }
+    .tag, .release { color: var(--muted); font: 12px/1.5 ui-monospace, monospace; }
+    .release { text-decoration: none; }
+    .release:hover { text-decoration: underline; }
     h1 {
-      font-size: clamp(44px, 5vw, 76px);
-      line-height: 0.97; letter-spacing: -.06em;
-      margin: 16px 0 18px; max-width: 11ch; font-weight: 800;
+      margin: 18px 0; font-size: clamp(42px, 4.8vw, 72px); line-height: 1.01;
+      letter-spacing: -.055em; font-weight: 650; max-width: 15ch;
     }
-    h1 em { color: var(--red); font-style: normal; }
-    .hero-copy {
-      font-size: 18px; line-height: 1.5; color: #3f3f46; max-width: 38ch; margin: 0 0 28px;
-    }
+    .hero-copy { font-size: 18px; line-height: 1.6; color: var(--muted); max-width: 45ch; margin: 0 0 24px; }
+    .install { display: inline-flex; align-items: center; gap: 16px; padding: 7px 8px 7px 14px;
+      margin-bottom: 20px; background: var(--subtle); border: 1px solid var(--line); border-radius: 8px; }
+    .install button { background: white; border: 1px solid var(--line); padding: 5px 9px; border-radius: 5px; }
+    .hero-btns > a { font-size: 14px; }
     .hero-btns { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; }
     .btn-primary {
       display: inline-flex; align-items: center; gap: 8px;
       padding: 12px 20px; background: var(--dark); color: #fff;
-      font: 12px/1.3 ui-monospace, monospace; text-transform: uppercase; letter-spacing: .08em;
+      font: 12px/1.3 ui-monospace, monospace; text-transform: none; letter-spacing: 0;
       text-decoration: none; border: 1px solid var(--dark);
       transition: background .15s, transform .15s;
     }
-    .btn-primary:hover { background: var(--red); border-color: var(--red); transform: translateY(-1px); }
+    .btn-primary:hover { background: var(--dark); border-color: var(--dark); transform: translateY(-1px); }
     .btn-secondary {
       display: inline-flex; align-items: center; gap: 8px;
       padding: 12px 20px; background: #fff; color: var(--dark);
-      font: 12px/1.3 ui-monospace, monospace; text-transform: uppercase; letter-spacing: .08em;
+      font: 12px/1.3 ui-monospace, monospace; text-transform: none; letter-spacing: 0;
       text-decoration: none; border: 1px solid var(--line);
       transition: border-color .15s, transform .15s;
     }
@@ -147,7 +142,7 @@
 
     /* 3D Interactive Stage */
     .hero-right {
-      padding: clamp(20px, 2.4vw, 34px);
+      padding: clamp(14px, 1.65vw, 24px); border-radius: 12px; min-width: 0;
       background: #0b0d10;
       color: #f4f4f5;
       display: flex; flex-direction: column;
@@ -157,13 +152,13 @@
       display: flex; justify-content: space-between; align-items: center;
       margin-bottom: 10px; gap: 10px; flex-wrap: wrap;
     }
-    .stage-label { font: 11px ui-monospace, monospace; color: #a1a1aa; letter-spacing: .08em; text-transform: uppercase; }
+    .stage-label { font-size: 14px; color: #e4e4e7; }
     .drag-hint {
       font: 10px ui-monospace, monospace; color: #71717a; letter-spacing: .06em;
-      border: 1px solid rgba(255,255,255,0.14); padding: 3px 8px; text-transform: uppercase;
+      padding: 3px 0; color: #b1b4bc;
     }
     .stage-wrap {
-      position: relative; border: 1px solid rgba(255,255,255,0.12);
+      position: relative;
       background: radial-gradient(circle at 50% 42%, #151b24 0%, #090b0e 75%);
       overflow: hidden;
     }
@@ -174,13 +169,13 @@
     .stage-hud {
       position: absolute; top: 10px; left: 12px; pointer-events: none;
       font: 11px/1.4 ui-monospace, monospace; color: #d4d4d8;
-      background: rgba(9, 11, 14, 0.72); border: 1px solid rgba(255,255,255,0.12);
+      max-width: 70%; background: rgba(9, 11, 14, 0.72);
       padding: 5px 9px;
     }
     .stage-stamp {
       position: absolute; top: 10px; right: 12px; pointer-events: none;
-      font: 800 15px/1 ui-monospace, monospace; padding: 6px 10px;
-      border: 2px solid var(--red); color: #ff6b52; background: rgba(217, 56, 30, 0.14);
+      font: 600 11px/1 ui-monospace, monospace; padding: 6px 10px;
+      border: 0; border-radius: 4px; color: #ff6b52; background: rgba(217, 56, 30, 0.14);
       letter-spacing: .06em;
     }
     .stage-stamp.pass {
@@ -188,12 +183,12 @@
     }
 
     .preset-pills {
-      display: grid; grid-template-columns: repeat(5, 1fr); gap: 5px; margin-top: 10px;
+      display: flex; flex-wrap: wrap; gap: 5px; margin-top: 10px;
     }
     .preset-pills button {
       background: rgba(255,255,255,0.04); color: #d4d4d8;
       border: 1px solid rgba(255,255,255,0.14);
-      padding: 8px 6px; font-size: 10.5px; text-align: center;
+      border-radius: 20px; padding: 6px 10px; font-size: 11px; text-align: center;
       transition: all .15s;
     }
     .preset-pills button:hover { border-color: rgba(255,255,255,0.45); color: #fff; }
@@ -214,14 +209,14 @@
       color: #a1a1aa; text-transform: uppercase; margin-bottom: 4px;
     }
     .sb-ctl label span { color: #fff; }
-    .sb-ctl input[type="range"] { width: 100%; accent-color: #2dd4bf; cursor: pointer; }
+    .sb-ctl input[type="range"] { width: 100%; accent-color: #c4cad1; cursor: pointer; }
 
     /* Technical Demo Video Showcase (matches light editorial site theme) */
     .demo-sec {
       border-left: 1px solid var(--line); border-right: 1px solid var(--line);
       border-bottom: 1px solid var(--line);
       background: #fff; color: var(--dark);
-      padding: clamp(28px, 3.6vw, 48px);
+      padding: var(--space) 0 0; border: 0;
     }
     .demo-top {
       display: flex; justify-content: space-between; align-items: flex-end;
@@ -272,7 +267,7 @@
 
     /* Sections */
     .sec-head {
-      padding: 56px 0 18px;
+      padding: var(--space) 0 26px;
       display: flex; justify-content: space-between; align-items: flex-end;
       flex-wrap: wrap; gap: 16px;
     }
@@ -372,7 +367,7 @@
     .sol-tab:hover { background: #fff; }
     .sol-tab .st-kicker {
       display: block; font: 700 10.5px ui-monospace, monospace;
-      text-transform: uppercase; letter-spacing: .07em; color: var(--muted); margin-bottom: 4px;
+      text-transform: none; letter-spacing: 0; color: var(--muted); margin-bottom: 4px;
     }
     .sol-tab .st-title {
       display: block; font: 800 16px/1.2 'Inter', system-ui, sans-serif;
@@ -429,7 +424,7 @@
     .copy-btn {
       background: transparent; color: #2dd4bf; border: 1px solid rgba(45,212,191,0.4);
       padding: 5px 10px; font: 700 10.5px ui-monospace, monospace; cursor: pointer;
-      text-transform: uppercase; letter-spacing: .06em;
+      text-transform: none; letter-spacing: 0;
     }
     .copy-btn:hover { background: rgba(45,212,191,0.14); }
     .sol-pre {
@@ -459,7 +454,7 @@
     .p-list li::before { content: ""; position: absolute; left: 0; top: 8px; width: 6px; height: 6px; background: var(--teal); }
     .price-btn {
       width: 100%; padding: 12px 14px; font: 700 12px ui-monospace, monospace;
-      text-transform: uppercase; letter-spacing: .06em; cursor: pointer;
+      text-transform: none; letter-spacing: 0; cursor: pointer;
       border: 1.5px solid var(--dark); background: #fff; color: var(--dark);
       transition: all .15s;
     }
@@ -488,7 +483,7 @@
     }
     .modal-box h3 { font-size: 22px; letter-spacing: -.035em; margin: 4px 0 6px; }
     .m-field { margin: 12px 0; }
-    .m-field label { display: block; font: 700 11px ui-monospace, monospace; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); margin-bottom: 5px; }
+    .m-field label { display: block; font: 700 11px ui-monospace, monospace; text-transform: none; letter-spacing: 0; color: var(--muted); margin-bottom: 5px; }
     .m-field input, .m-field select {
       width: 100%; padding: 9px 11px; border: 1px solid #d4d4d2; font: 14px 'Inter', system-ui, sans-serif;
       background: #fff; color: var(--dark);
@@ -525,20 +520,37 @@
       display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px;
     }
 
+    .kpi-strip, .cap-grid, .viz-grid, .price-grid { border: 0; border-top: 1px solid var(--line); background: white; }
+    .kpi-cell, .cap-card, .viz-panel, .price-card { min-width: 0; overflow-wrap: anywhere; }
+    .cap-grid, .viz-grid { column-gap: clamp(20px, 3vw, 42px); }
+    .viz-panel, .cap-card { padding: 22px 0; border: 0; }
+    .viz-panel + .viz-panel { border-left: 0; }
+    .cap-card:hover { background: transparent; }
+    .viz-grid + .viz-grid { border-top: 1px solid var(--line); }
+    .price-card.featured { background: var(--subtle); color: var(--dark); }
+    .price-card.featured :is(.tag, .p-sub, li) { color: var(--muted); }
+    .price-card.featured .price-btn { background: var(--dark); color: white; border-color: var(--dark); }
+    .price-card.featured .price-btn:hover { background: #34383b; }
+    .price-card li::before, .price-card.featured li::before { background: var(--muted); width: 3px; height: 3px; }
+    .sol-tab[aria-selected="true"] .st-kicker { color: #c4cad1; }
     @media (max-width: 960px) {
       .hero, .viz-grid, .sol-tabs, .sol-body, .donut-wrap, .price-grid { grid-template-columns: minmax(0, 1fr); }
       .price-card { border-right: 0; border-bottom: 1px solid var(--line); }
       .cap-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .cap-card { border-bottom: 1px solid var(--line); }
-      .hero-left { border-right: 0; border-bottom: 1px solid var(--line); }
+
       .viz-panel + .viz-panel, .sol-code { border-left: 0; border-top: 1px solid var(--line); }
       .sol-tab { border-right: 0; }
       .kpi-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .kpi-cell { border-bottom: 1px solid var(--line); }
     }
     @media (max-width: 600px) {
-      .kpi-strip, .preset-pills, .cap-grid { grid-template-columns: minmax(0, 1fr); }
-      .nav-drop-menu { left: 0; width: min(320px, calc(100vw - 32px)); }
+      .sandbox-bar { grid-template-columns: 1fr; }
+      .sb-ctl { display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: 16px; }
+      .kpi-strip, .cap-grid { grid-template-columns: minmax(0, 1fr); }
+      .header-inner { align-items: flex-start; gap: 8px; }
+      nav { width: 100%; gap: 8px 16px; }
+      .nav-drop-menu { left: 0; width: min(320px, calc(100vw - 40px)); }
     }
   </style>
 </head>
@@ -582,28 +594,23 @@
     <!-- CATCHY HERO + 3D QUANTUM SURFACE STAGE -->
     <section class="hero">
       <div class="hero-left">
-        <span class="tag">Public Beta · v0.9.0 · Live on PyPI</span>
-        <h1>Physics checks for <em>quantum code</em> and AI models.</h1>
-        <p class="hero-copy">
-          QVerif verifies Gaussian quantum states, catches convention and physicality bugs in CI
-          (including QuTiP 5.3.1 #3024), and scores multi-turn physics tasks in under a millisecond.
-        </p>
-        <div class="hero-btns">
-          <a class="btn-primary" href="https://pypi.org/project/qverif/" target="_blank" rel="noopener">pip install qverif ↗</a>
-          <a class="btn-secondary" href="#beta">See Beta options →</a>
-          <a class="btn-secondary" href="reports.html">Reports ↗</a>
+        <a class="release" href="https://pypi.org/project/qverif/">v1.0.0 on PyPI ↗</a>
+        <h1>Physics checks for quantum code and AI models.</h1>
+        <p class="hero-copy">Test quantum states and channels against independent physics oracles. Catch violations in CI and turn a failing case into a runnable Python script.</p>
+        <div class="install">
+          <code id="heroPipCmd">pip install qverif</code>
+          <button type="button" id="copyInstall" aria-live="polite">Copy</button>
         </div>
-        <div style="margin-top:16px; display:inline-flex; align-items:center; gap:10px; max-width:100%; padding:10px 14px; border:1px solid var(--border); background:#111315; color:#e5e7eb; font-family:var(--mono); font-size:12.5px; overflow-x:auto;">
-          <span style="color:#0f766e; user-select:none;">$</span>
-          <code id="heroPipCmd" style="white-space:nowrap;">pip install qverif &amp;&amp; qverif-ci --blinded-demo</code>
-          <button type="button" onclick="navigator.clipboard?.writeText('pip install qverif && qverif-ci --blinded-demo'); this.textContent='Copied'; setTimeout(()=>this.textContent='Copy',1400);" style="margin-left:4px; padding:3px 8px; border:1px solid #374151; background:transparent; color:#e5e7eb; font-family:var(--mono); font-size:11px; cursor:pointer;">Copy</button>
+        <div class="hero-btns">
+          <a class="btn-primary" href="#beta">See Beta options</a>
+          <a href="reports.html">Reports ↗</a>
         </div>
       </div>
 
       <div class="hero-right">
         <div class="stage-top">
-          <span class="stage-label">Live 3D Wigner Phase-Space Verifier</span>
-          <span class="drag-hint">Drag to Orbit 3D · Hover to Inspect</span>
+          <span class="stage-label">Wigner phase space</span>
+          <span class="drag-hint">Drag to rotate</span>
         </div>
 
         <div class="stage-wrap">
@@ -613,26 +620,26 @@
         </div>
 
         <div class="preset-pills" id="pills3d">
-          <button>1. Impossible</button>
-          <button>2. ℏ=1 Bug</button>
-          <button>3. Blind Lab</button>
-          <button>4. Adaptive</button>
-          <button>5. Cat Fringes</button>
+          <button>Impossible</button>
+          <button>ℏ=1 Bug</button>
+          <button>Blind Lab</button>
+          <button>Adaptive</button>
+          <button>Cat Fringes</button>
         </div>
 
         <div class="stage-caption" id="cap3d"></div>
 
         <div class="sandbox-bar" aria-label="Live Heisenberg physicality sliders">
           <div class="sb-ctl">
-            <label>Squeezing r <span id="sbRVal">0.90</span></label>
+            <label for="sbR">Squeezing r <span id="sbRVal">0.90</span></label>
             <input id="sbR" type="range" min="0" max="1.6" step="0.05" value="0.90" />
           </div>
           <div class="sb-ctl">
-            <label>Scale ν = √det <span id="sbNuVal">1.15</span></label>
+            <label for="sbNu">Scale ν = √det <span id="sbNuVal">1.15</span></label>
             <input id="sbNu" type="range" min="0.55" max="1.80" step="0.05" value="1.15" />
           </div>
           <div class="sb-ctl">
-            <label>Angle θ <span id="sbAngVal">-8°</span></label>
+            <label for="sbAng">Angle θ <span id="sbAngVal">-8°</span></label>
             <input id="sbAng" type="range" min="-90" max="90" step="5" value="-8" />
           </div>
         </div>
@@ -671,12 +678,13 @@
           <h2>A simulator bug that passed pytest</h2>
         </div>
         <div class="demo-chapters" id="demoChapters">
-          <button type="button" class="demo-chap active" data-seek="0">0:00 Surface</button>
-          <button type="button" class="demo-chap" data-seek="2">0:02 Physical oracle</button>
-          <button type="button" class="demo-chap" data-seek="9">0:09 Upstream proof</button>
-          <button type="button" class="demo-chap" data-seek="15.5">0:15.5 Adaptive training</button>
-          <button type="button" class="demo-chap" data-seek="22.5">0:22.5 Sealed grader</button>
-          <button type="button" class="demo-chap" data-seek="28.5">0:28.5 QVerif</button>
+          <button type="button" class="demo-chap active" data-seek="0" aria-label="Play from 0 seconds">0:00</button>
+          <button type="button" class="demo-chap" data-seek="2.5" aria-label="Play from 2.5 seconds">0:02.5</button>
+          <button type="button" class="demo-chap" data-seek="6.5" aria-label="Play from 6.5 seconds">0:06.5</button>
+          <button type="button" class="demo-chap" data-seek="11.5" aria-label="Play from 11.5 seconds">0:11.5</button>
+          <button type="button" class="demo-chap" data-seek="17" aria-label="Play from 17 seconds">0:17</button>
+          <button type="button" class="demo-chap" data-seek="23" aria-label="Play from 23 seconds">0:23</button>
+          <button type="button" class="demo-chap" data-seek="27.5" aria-label="Play from 27.5 seconds">0:27.5</button>
         </div>
       </div>
       <div class="demo-frame">
@@ -694,27 +702,27 @@
     <!-- CORE CAPABILITIES (CONCISE) -->
     <div class="sec-head" id="capabilities">
       <div>
-        <h2>What QVerif includes</h2>
+        <h2>Verification tools</h2>
       </div>
-      <p>Independent physics oracles, CI gates, remote grading, and visual autopsy tooling.</p>
+      <p>Check the invariant, reproduce the failure, and keep the evidence with your tests.</p>
     </div>
 
     <section class="cap-grid" aria-label="Core product capabilities">
       <div class="cap-card">
-        <h3>Physical-oracle CI &amp; Hall-of-Shame</h3>
-        <p><code>qverif-ci</code> catches convention, Heisenberg, and fidelity bugs (QuTiP #3024, MrMustard #483, Stim #1142) plus differential fuzzing.</p>
+        <h3>State and channel checks</h3>
+        <p>Apply calibrated physicality checks to density matrices and Choi matrices with <code>check_density_matrix</code> and <code>check_choi</code>.</p>
       </div>
       <div class="cap-card">
-        <h3>Multi-turn RLVR &amp; Auto-Curriculum</h3>
-        <p>Hidden-state labs with <code>AdaptiveCurriculum</code> to keep checkpoints in the 20%–60% learnable band.</p>
+        <h3>Reproducible failures</h3>
+        <p>Run <code>qverif-ci --fuzz my_pkg:fidelity --emit-repro ./repros</code> to shrink a failing case into a standalone <code>repro.py</code> that preserves the violation.</p>
       </div>
       <div class="cap-card">
-        <h3>Failure-Autopsy UI (<code>qverif-ui</code>)</h3>
-        <p>Local air-gapped phase-space debugger comparing checkpoints, failure taxonomies, and trajectories.</p>
+        <h3>Native pytest assertions</h3>
+        <p>Use <code>qverif.testing</code> in your test suite. Save the evidence with <code>pytest --qverif-report=report.json</code>.</p>
       </div>
       <div class="cap-card">
-        <h3>Sealed Remote Grader (<code>qverif-server</code>)</h3>
-        <p>Token-authenticated VPC microservice returning only prompts and observations—never hidden states.</p>
+        <h3>Physics evaluation</h3>
+        <p>Grade multi-turn experiments against hidden states, inspect trajectories with <code>qverif-ui</code>, or run a sealed grader with <code>qverif-server</code>.</p>
       </div>
     </section>
 
@@ -821,17 +829,17 @@
     <section aria-label="Customer solutions switcher">
       <div class="sol-tabs" role="tablist" id="solTabs">
         <button class="sol-tab" role="tab" aria-selected="true" data-track="ai">
-          <span class="st-kicker">01 // AI Post-Training &amp; Eval Labs</span>
+          <span class="st-kicker">AI Post-Training &amp; Eval Labs</span>
           <span class="st-title">Private RLVR Gyms &amp; Evals</span>
           <span class="st-sub">TRL · VeRL · Prime Intellect · Inspect AI</span>
         </button>
         <button class="sol-tab" role="tab" aria-selected="false" data-track="ci">
-          <span class="st-kicker">02 // Quantum &amp; Scientific Software</span>
+          <span class="st-kicker">Quantum &amp; Scientific Software</span>
           <span class="st-title">Physical-Oracle CI Gate</span>
           <span class="st-sub">GitHub Actions · JUnit · PR Safety Checks</span>
         </button>
         <button class="sol-tab" role="tab" aria-selected="false" data-track="inv">
-          <span class="st-kicker">03 // Investors &amp; Technical Advisors</span>
+          <span class="st-kicker">Investors &amp; Technical Advisors</span>
           <span class="st-title">Defensible Moat &amp; Delivery</span>
           <span class="st-sub">Why a quick script can't replace QVerif</span>
         </button>
@@ -853,7 +861,7 @@
     <!-- PUBLIC BETA & FOUNDING BETA PRICING -->
     <div class="sec-head" id="beta">
       <div>
-        <span class="tag">Public Beta · v0.9.0</span>
+        <span class="tag">QVerif v1.0.0</span>
         <h2>Beta access and pilot pricing</h2>
       </div>
       <p>
@@ -872,7 +880,7 @@
             <li><strong>2 Public Environments:</strong> <code>AdaptiveGaussianTomographyEnv</code> (multi-turn CV lab) &amp; <code>GaussianCircuitTaskGenerator</code> (5-observable convention check)</li>
             <li><strong><code>qverif-ci</code> + Free Blinded Check:</strong> Independent symplectic oracle, JUnit XML &amp; Markdown PR summaries, plus 1 free blinded defect proof</li>
             <li><strong>Ecosystem Adapters:</strong> <code>GymQuantumEnv</code> (TRL / VeRL / SkyRL), UK AISI <code>inspect_ai</code>, and Prime Intellect <code>verifiers</code> wrapper</li>
-            <li><strong>Sandboxed Runner:</strong> Concurrent <code>qverif-eval</code> with Linux <code>bwrap</code> Python sandbox &amp; 38-test suite</li>
+            <li><strong>Sandboxed Runner:</strong> Concurrent <code>qverif-eval</code> with Linux <code>bwrap</code> Python sandbox</li>
           </ul>
           <button class="price-btn" data-plan="public-core">Get Free Public Core →</button>
         </div>
@@ -886,7 +894,7 @@
             <li><strong>Track A (AI Labs / RLVR):</strong> Watermarked wheel with all 4 sealed mechanisms (<code>QuantumWalk</code>, <code>LindbladSymmetry</code>, <code>WeylWigner</code>, <code>StabilizerQEC</code>) + 100-seed paired calibration</li>
             <li><strong>Track B (Quantum Software CI):</strong> Custom <code>qverif-ci</code> gate built around up to 3 real historical defects + GitHub Actions integration</li>
             <li><strong>Air-Gapped Customer Bundle:</strong> Per-org SHA-256 salt, bundle-native <code>Dockerfile</code>, QA certificate &amp; <code>manifest.sha256</code></li>
-            <li><strong>Founder-Led Delivery:</strong> Direct Slack/email turnaround and priority influence on our v1.0.0 roadmap</li>
+            <li><strong>Founder-Led Delivery:</strong> Direct Slack/email turnaround and priority influence on upcoming releases</li>
           </ul>
           <button class="price-btn" data-plan="founding-pilot">Reserve Founding Beta Pilot →</button>
         </div>
@@ -908,7 +916,7 @@
 
       <div class="pay-strip">
         <span><strong>Beta Guarantee:</strong> Start with a $0 blinded proof first—pay only if the gate catches your defect or surfaces actionable model failures.</span>
-        <span>v0.9.0 Beta · 50 Tests · 6 Mechanisms</span>
+        <span>QVerif v1.0.0</span>
       </div>
     </section>
 
@@ -967,6 +975,22 @@
   <script src="data/telemetry.js"></script>
   <script>
     (function () {
+      const copyInstall = document.getElementById('copyInstall');
+      copyInstall.addEventListener('click', async () => {
+        const command = document.getElementById('heroPipCmd');
+        try {
+          await navigator.clipboard.writeText(command.textContent);
+          copyInstall.textContent = 'Copied';
+        } catch {
+          const range = document.createRange();
+          range.selectNodeContents(command);
+          const selection = window.getSelection();
+          selection.removeAllRanges();
+          selection.addRange(range);
+          copyInstall.textContent = 'Selected';
+        }
+        setTimeout(() => { copyInstall.textContent = 'Copy'; }, 1600);
+      });
       const data = window.QVERIF_TELEMETRY;
       if (!data) return;
 
