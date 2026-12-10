@@ -870,7 +870,7 @@
         <div class="chart-legend" id="tierLegend">
           <span><i class="swatch" style="background:#0f766e;"></i>Physics-aware strategy</span>
           <span><i class="swatch" style="background:#d9381e;"></i>Naive baseline</span>
-          <span><i class="swatch" style="background:#18181b; border-radius:50%;"></i>Live frontier models + Python (med)</span>
+          <span><i class="swatch" style="background:rgba(15,118,110,.16); border:1px solid #0f766e;"></i>Adaptive lift (+pp)</span>
         </div>
       </div>
     </section>
@@ -971,12 +971,12 @@
           <span class="tag">Available Now · MIT Public Core</span>
           <h3>Public Core + Blinded Proof</h3>
           <div class="price-num">$0 <small>/ free forever on PyPI</small></div>
-          <p class="p-sub">Prove QVerif catches your real bug in under 10 minutes before spending a dollar.</p>
+          <p class="p-sub">Catch a real physics bug in 10 minutes—before spending a dollar.</p>
           <ul class="p-list">
-            <li><strong>Instant CI &amp; pytest drop-in:</strong> Run <code>pip install qverif</code> and add 1-line state, channel, and Heisenberg checks to existing tests</li>
-            <li><strong>Automatic <code>repro.py</code> shrinking:</strong> Reduce failing complex density matrices into runnable GitHub Issue reproducers</li>
-            <li><strong>1 Free Blinded Defect Check:</strong> Send us 1 known-good + 1 defective build; we prove separation on your own code</li>
-            <li><strong>2 Public RLVR Environments:</strong> Adaptive Gaussian tomography &amp; 5-observable optical circuit with Gym / Inspect adapters</li>
+            <li><strong>1-line pytest checks:</strong> Density matrices, CPTP channels &amp; Heisenberg gates</li>
+            <li><strong>Auto <code>repro.py</code> shrinking:</strong> Minimal runnable witnesses for GitHub Issues</li>
+            <li><strong>1 Free Blinded Check:</strong> Prove separation on your own defective build</li>
+            <li><strong>2 Public RLVR Envs:</strong> Gaussian tomography &amp; 5-observable circuit</li>
           </ul>
           <button class="price-btn" data-plan="public-core">Start $0 Blinded Proof →</button>
         </div>
@@ -986,12 +986,12 @@
           <h3>4-Week Founding Beta Pilot</h3>
           <div class="price-num">$1,500 <small>one-time · $375 / week</small></div>
           <div class="price-anchor"><s>$5,000 standard</s> <span class="save-pill">Save 70%</span></div>
-          <p class="p-sub">Ship an air-gapped physical-oracle CI gate or sealed RLVR evaluation pack inside 48 hours—fits corporate-card budgets with zero recurring billing.</p>
+          <p class="p-sub">Air-gapped CI gate or sealed RLVR pack in 48 hours. Zero recurring billing.</p>
           <ul class="p-list">
-            <li><strong>Stop silent PR regressions:</strong> Custom <code>qverif-ci</code> gate calibrated to up to 3 of your historical simulator defects + GitHub Actions wiring</li>
-            <li><strong>Prevent RLVR reward hacking:</strong> Watermarked wheel with all 4 sealed mechanisms (<code>QuantumWalk</code>, <code>LindbladSymmetry</code>, <code>WeylWigner</code>, <code>StabilizerQEC</code>)</li>
-            <li><strong>Zero IP leakage:</strong> Per-org SHA-256 salt, offline <code>Dockerfile.sandbox</code>, and <code>manifest.sha256</code> running 100% inside your network</li>
-            <li><strong>Founder-led turnaround:</strong> Direct engineering support over 4 weeks with priority roadmap input</li>
+            <li><strong>Block silent PR bugs:</strong> Custom <code>qverif-ci</code> gate for up to 3 real defects</li>
+            <li><strong>4 Sealed RLVR Suites:</strong> Quantum Walk, Lindblad, Weyl–Wigner &amp; QEC</li>
+            <li><strong>100% offline delivery:</strong> Private SHA-256 salt, wheel &amp; <code>Dockerfile.sandbox</code></li>
+            <li><strong>Direct founder support:</strong> 48h turnaround over your 4-week pilot</li>
           </ul>
           <button class="price-btn" data-plan="founding-pilot">Reserve Founding Pilot — $1,500 →</button>
         </div>
@@ -1000,12 +1000,12 @@
           <span class="tag">Annual Retainer · Custom Scope</span>
           <h3>Enterprise &amp; Quarterly Refresh</h3>
           <div class="price-num">Custom <small>/ annual contract</small></div>
-          <p class="p-sub">Keep frontier physics evals uncontaminated year-round with exclusive mechanisms and procurement-ready governance.</p>
+          <p class="p-sub">Uncontaminated frontier physics evals year-round with exclusive IP.</p>
           <ul class="p-list">
-            <li><strong>Never saturate evals:</strong> Fresh sealed physical mechanisms delivered every quarter</li>
-            <li><strong>Exclusive IP boundaries:</strong> Dedicated mechanisms never licensed to competing labs</li>
-            <li><strong>On-prem &amp; air-gapped:</strong> Zero outbound network calls, masked <code>bwrap</code> sandboxes &amp; standard MSA</li>
-            <li><strong>Deep stack hooks:</strong> Custom oracles for QuTiP, MrMustard, Stim, PennyLane, or internal C++/JAX solvers</li>
+            <li><strong>Quarterly fresh mechanisms:</strong> New physics benchmarks every 90 days</li>
+            <li><strong>Exclusive IP option:</strong> Private mechanisms never licensed elsewhere</li>
+            <li><strong>Air-gapped governance:</strong> Zero outbound network calls &amp; standard MSA</li>
+            <li><strong>Custom solver hooks:</strong> QuTiP, MrMustard, Stim, JAX or internal C++</li>
           </ul>
           <button class="price-btn" data-plan="enterprise">Contact for Enterprise →</button>
         </div>
@@ -1680,21 +1680,19 @@
         const isTomo = activeTierEnv === 'tomo' || !qw;
         const tiers = isTomo ? tomo.tiers : qw.tiers;
         const groupW = plotW / tiers.length;
-        const barW = Math.min(34, groupW * 0.22);
-        const gap = 8;
+        const barW = Math.min(38, groupW * 0.25);
+        const gap = 10;
 
         tiers.forEach((t, idx) => {
           const cx = padL + groupW * (idx + 0.5);
-          const hasDots = isTomo && t.tier === 'medium' && liveTomoRuns.length > 0;
-          // Shift bars slightly left on Medium so the live-model swarm sits in its own clean lane!
-          const barCenter = hasDots ? cx - 14 : cx;
           const naivePct = isTomo ? t.uniform_pass_pct : t.naive_long_pass_pct;
           const smartPct = isTomo ? t.adaptive_pass_pct : t.short_time_pass_pct;
+          const lift = Math.round(smartPct - naivePct);
           const hUnif = plotH * (naivePct / 100);
           const hAdap = plotH * (smartPct / 100);
 
-          const xUnif = barCenter - barW - gap / 2;
-          const xAdap = barCenter + gap / 2;
+          const xUnif = cx - barW - gap / 2;
+          const xAdap = cx + gap / 2;
 
           c.fillStyle = '#d9381e';
           roundTopRect(c, xUnif, padT + plotH - hUnif, barW, hUnif, 5);
@@ -1706,35 +1704,26 @@
           roundTopRect(c, xAdap, padT + plotH - hAdap, barW, hAdap, 5);
           c.fillText(`${Math.round(smartPct)}%`, xAdap + barW / 2, padT + plotH - hAdap - 7);
 
+          // Clean lift pill centered above the higher bar
+          if (lift > 0) {
+            const pillTxt = `+${lift} pp`;
+            c.font = '600 10.5px ui-monospace, monospace';
+            const tw = c.measureText(pillTxt).width + 12;
+            const py = Math.max(4, padT + plotH - Math.max(hUnif, hAdap) - 34);
+            c.fillStyle = 'rgba(15, 118, 110, 0.10)';
+            c.beginPath();
+            c.roundRect(cx - tw / 2, py, tw, 18, 9);
+            c.fill();
+            c.fillStyle = '#0f766e';
+            c.fillText(pillTxt, cx, py + 12.5);
+          }
+
           tierHitBoxes.push({
             x1: padL + groupW * idx, x2: padL + groupW * (idx + 1),
             html: isTomo
-              ? `<strong>${t.tier.toUpperCase()} TIER</strong><br>Budget: ${t.shots} shots · η=${t.efficiency}<br>Adaptive: ${t.adaptive_pass}/${t.episodes} (${t.adaptive_pass_pct}%, F=${t.adaptive_mean_f})<br>Uniform: ${t.uniform_pass}/${t.episodes} (${t.uniform_pass_pct}%, F=${t.uniform_mean_f})`
-              : `<strong>${t.tier.toUpperCase()} TIER (SEALED)</strong><br>Graph: ${t.vertices} vertices · ${t.shots} shots<br>Short-Time: ${t.short_time_pass}/${t.episodes} (${t.short_time_pass_pct}%, F1=${t.short_time_f1})<br>Long-Time: ${t.naive_long_pass}/${t.episodes} (${t.naive_long_pass_pct}%, F1=${t.naive_long_f1})`,
+              ? `<strong>${t.tier.toUpperCase()} TIER</strong><br>Budget: ${t.shots} shots · η=${t.efficiency}<br>Adaptive: ${t.adaptive_pass}/${t.episodes} (${t.adaptive_pass_pct}%, F=${t.adaptive_mean_f})<br>Uniform: ${t.uniform_pass}/${t.episodes} (${t.uniform_pass_pct}%, F=${t.uniform_mean_f})<br>Lift: <strong>+${(smartPct - naivePct).toFixed(1)} pp</strong>`
+              : `<strong>${t.tier.toUpperCase()} TIER (SEALED)</strong><br>Graph: ${t.vertices} vertices · ${t.shots} shots<br>Short-Time: ${t.short_time_pass}/${t.episodes} (${t.short_time_pass_pct}%, F1=${t.short_time_f1})<br>Long-Time: ${t.naive_long_pass}/${t.episodes} (${t.naive_long_pass_pct}%, F1=${t.naive_long_f1})<br>Lift: <strong>+${(smartPct - naivePct).toFixed(1)} pp</strong>`,
           });
-
-          if (hasDots) {
-            const laneX = xAdap + barW + 18;
-            // Subtle vertical guide for the live-model swarm lane
-            c.save();
-            c.strokeStyle = 'rgba(24,24,27,0.12)';
-            c.setLineDash([2, 3]);
-            c.beginPath(); c.moveTo(laneX, padT + 8); c.lineTo(laneX, padT + plotH); c.stroke();
-            c.restore();
-
-            // Beeswarm slight x-jitter only for identical pass_pct values
-            const seenY = {};
-            liveTomoRuns.forEach((lr) => {
-              const key = Math.round(lr.pass_pct);
-              const count = seenY[key] || 0;
-              seenY[key] = count + 1;
-              const jx = count === 0 ? 0 : (count % 2 === 1 ? 8 : -8);
-              const yL = padT + plotH * (1 - lr.pass_pct / 100);
-              c.fillStyle = '#18181b';
-              c.beginPath(); c.arc(laneX + jx, yL, 4.5, 0, Math.PI * 2); c.fill();
-              c.strokeStyle = '#fff'; c.lineWidth = 1.8; c.stroke();
-            });
-          }
 
           c.fillStyle = '#3f3f46';
           c.font = '600 12px "Inter", system-ui, sans-serif';
