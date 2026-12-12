@@ -1,63 +1,57 @@
-/** Structured CV; keep public/cv.pdf in sync with the Mathathon LaTeX CV. */
 export const cv = {
   name: 'Heah Hung Xun',
   affiliation: 'Xiamen University Malaysia',
   email: 'PHY2409025@xmu.edu.my',
   github: 'https://github.com/hhungxun',
   pdf: '/cv.pdf',
-  updated: '2026-09',
+  updated: '2026-12',
 
   summary:
-    'B.Sc. Physics undergraduate at Xiamen University Malaysia working across mathematical physics, geometry, spectral methods, and quantum foundations. My current work uses eigenvalue localisation, symplectic dynamics, differential geometry, singular perturbation theory, and validation-first numerical methods.',
+    'B.Sc. Physics undergraduate at Xiamen University Malaysia studying gravity-induced entanglement and the quantum–classical interface. My work combines theoretical modelling with numerical simulations in Python.',
 
   projects: [
     {
-      title: 'Petrov–Weyl Spectral Bounds',
-      period: 'Unpublished draft',
+      title: 'Gravity-Induced Entanglement',
+      period: 'Undergraduate research · 2026',
       bullets: [
-        'Apply Gershgorin discs and Brauer Cassini ovals to eigenvalue localisation for a structured Newman–Penrose Weyl matrix.',
-        'The matrix convention, frame dependence, and proposed radius functional still require a complete invariant audit.',
+        'Investigate how gravity can generate entanglement between two masses using Gaussian quantum optics.',
+        'Use covariance-matrix models to study how noise affects the ability to observe entanglement.',
       ],
     },
     {
-      title: 'From a WGS84 Lollipop to Frame-Aware Control on S²',
-      period: 'Research note · revised September 2026',
+      title: 'Phase-Space Quantum Mechanics and Semiclassical Limits',
+      period: 'January 2026',
+      link: '/blog/weyl-wigner-moyal-classical-limit',
       bullets: [
-        'Modelled localized removal using anisotropic kernels on the oriented frame bundle; derived an exact overlap formula and the leading response to weak anisotropy.',
-        'Checked holonomy by step-refined integration, the overlap formula by independent quadrature, and finite non-negative fitting by optimality and grid-refinement checks.',
+        'Wrote a pedagogical monograph on the Weyl–Wigner correspondence and derived the classical Poisson bracket as the leading-order limit of the Moyal bracket.',
       ],
     },
     {
-      title: 'Quantum Mechanics over Non-Complex Number Systems',
-      period: 'Self-study note',
+      title: 'Angular Momentum Algebra and the Hydrogen Atom',
+      period: 'December 2025',
+      link: '/blog/so3-su2-angular-momentum',
       bullets: [
-        'Survey real, complex, and quaternionic Hilbert-space formulations from the division-algebra trichotomy through modern network no-go results.',
-        'Isolate the tensor-product composition rule as the central assumption in the real-versus-complex debate.',
+        'Used rotation symmetry, Lie algebras, and ladder operators to develop the theory of angular momentum and apply it to the hydrogen atom.',
       ],
     },
     {
-      title: 'A Gaussian-Pulse Benchmark for Landau–Lifshitz Accuracy',
-      period: 'PHY204 term paper · coauthored',
-      link: '/papers/landau-lifshitz-gaussian-benchmark.pdf',
+      title: 'Quantum Walks',
+      period: 'April–September 2025',
+      link: '/blog/quantum-walk-spreading',
       bullets: [
-        'With Xu Ya-Xuan, compared the exact future-weighted non-runaway Abraham–Lorentz acceleration with the first local Landau–Lifshitz reduction for a smooth Gaussian pulse.',
-        'Derived Dᵣₘₛ = (√3/2)ε²[1 − ε² + O(ε⁴)] and verified the O(ε²) law by quadrature and convergence tests over ε ∈ [0.01, 1]. AI assistance is disclosed in the manuscript.',
+        'Studied discrete- and continuous-time quantum walks and simulated the difference between quantum ballistic spreading and classical diffusion in Python.',
       ],
     },
   ],
 
   directions: [
     {
-      title: 'Structured spectral problems',
-      text: 'Using inexpensive localisation bounds and matrix structure before moving to exact or numerical spectra.',
+      title: 'Gaussian quantum systems',
+      text: 'Covariance-matrix methods for modelling continuous-variable dynamics and entanglement.',
     },
     {
-      title: 'Geometry and control on manifolds',
-      text: 'Studying frame bundles, holonomy, Lie-group actions, and anisotropic approximation with explicit numerical checks.',
-    },
-    {
-      title: 'Quantum structures',
-      text: 'Comparing symplectic Gaussian dynamics and quantum theory over alternative scalar systems, with attention to what assumptions each formulation needs.',
+      title: 'Quantum–classical correspondence',
+      text: 'Phase-space formulations of quantum mechanics and the emergence of classical dynamics in semiclassical limits.',
     },
   ],
 
@@ -66,7 +60,6 @@ export const cv = {
       period: '2023 – present',
       degree: 'B.Sc. in Physics',
       institution: 'Xiamen University Malaysia',
-      details: 'GPA 3.75 / 4.00',
       coursework:
         'Quantum Mechanics I, Electrodynamics, Mathematical Methods, Theoretical Mechanics, Linear Algebra, Differential Equations, Numerical Methods, Optics',
     },
@@ -78,7 +71,7 @@ export const cv = {
       period: 'September 2025 – present',
       bullets: [
         'Coordinate academic events and peer mentoring; founded and host the departmental Physics Forum student journal club.',
-        'Delivered the departmental talk A Year in Physics; preparing a workshop on LaTeX and Git.',
+        'Delivered the departmental talk A Year in Physics.',
       ],
       link: 'https://forum.physicsxmum.my/',
     },
@@ -92,11 +85,11 @@ export const cv = {
   skills: [
     {
       area: 'Mathematical methods',
-      text: 'Gershgorin and Cassini eigenvalue localisation; symplectic and covariance-matrix methods; Floquet theory; Hamilton–Jacobi and Madelung formulations; differential geometry, frame bundles, holonomy, Lie groups, spherical harmonics; singular perturbation theory; real and quaternionic Hilbert spaces',
+      text: 'Gaussian quantum optics, symplectic and covariance-matrix methods, phase-space quantum mechanics, Lie algebras, and representation theory',
     },
     {
       area: 'Scientific computing',
-      text: 'Python (NumPy, SciPy, QuTiP), Octave/MATLAB, stiff integrators (Radau, BDF), periodic Riccati integration, validation-first numerical workflows',
+      text: 'Python (NumPy, SciPy, QuTiP, Matplotlib), Octave/MATLAB, and numerical integration',
     },
     {
       area: 'Programming & tools',

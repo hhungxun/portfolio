@@ -29,7 +29,7 @@ import { cv } from '../data/cv';
           <div>
             <div class="flex flex-wrap items-baseline justify-between gap-x-4">
               <h3 class="font-medium">
-                {p.link ? <a href={p.link} class="no-underline text-ink hover:text-accent">{p.title}</a> : p.title}
+                {'link' in p ? <a href={p.link} class="no-underline text-ink hover:text-accent">{p.title}</a> : p.title}
               </h3>
               <span class="text-[0.82rem] text-muted font-mono">{p.period}</span>
             </div>
@@ -52,7 +52,6 @@ import { cv } from '../data/cv';
             <p>
               <strong class="font-medium">{e.degree}</strong>, {e.institution}
             </p>
-            <p class="text-ink-2 text-[0.95rem]">{e.details}</p>
             <p class="text-ink-2 text-[0.95rem] mt-1">
               <em>Selected coursework:</em> {e.coursework}
             </p>
