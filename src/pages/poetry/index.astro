@@ -9,9 +9,9 @@ const years = [...new Set(poems.map((p) => p.data.date.getFullYear()))].sort((a,
 ---
 
 <Base side="poetry" lang="zh" title="詩" description={site.poetBioEn}>
-  <div class="flex items-start justify-between gap-6">
+  <div class="archive-heading flex items-start justify-between gap-6">
     <div>
-      <h1 class="text-[2.2rem] font-tc font-medium tracking-[0.15em]">詩</h1>
+      <h1 class="text-[3.4rem] font-tc font-medium tracking-[0.15em]">詩目</h1>
       <p class="mt-4 text-[1.05rem] text-ink-2 font-tc leading-[1.95] max-w-2xl" data-cc>{site.poetBioZh}</p>
     </div>
     <span class="seal shrink-0 mt-2" aria-hidden="true">連宏勛</span>
@@ -46,7 +46,7 @@ const years = [...new Set(poems.map((p) => p.data.date.getFullYear()))].sort((a,
 
   {
     years.map((year) => (
-      <section class="mt-10">
+      <section class="archive-year mt-10">
         <h2 class="label">{year}</h2>
         <ul class="mt-3 divide-y divide-line">
           {poems
@@ -86,3 +86,12 @@ const years = [...new Set(poems.map((p) => p.data.date.getFullYear()))].sort((a,
     以上作品均首刊於《星洲日報・文藝春秋》，各詩頁附原文連結。
   </p>
 </Base>
+
+<style>
+  .archive-heading { border-top: 3px solid var(--accent); padding-top: 1.5rem; }
+  .archive-year { border-top: 1px solid var(--line); padding-top: 1rem; }
+  @media (min-width: 42rem) {
+    .archive-year { display: grid; grid-template-columns: 6rem 1fr; align-items: baseline; }
+    .archive-year ul { margin: 0; }
+  }
+</style>

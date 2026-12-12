@@ -18,9 +18,10 @@ const description = `${title}${dedication ? ' ' + dedication : ''} — ${venue ?
 ---
 
 <Base side="poetry" lang="zh" title={title} description={description} width="wide">
-  <article class="max-w-3xl mx-auto">
-    <header>
-      <h1 class="text-[2rem] sm:text-[2.3rem] font-tc font-medium tracking-[0.08em] leading-tight" data-cc>
+  <article class="reader-sheet max-w-4xl mx-auto" data-reader>
+    <header class="reader-heading">
+      <a class="reader-back font-tc" href="/poetry">← 詩目</a>
+      <h1 class="text-[2.8rem] sm:text-[4rem] font-tc font-medium tracking-[0.08em] leading-tight" data-cc>
         {title}
       </h1>
       {dedication && <p class="mt-2 text-[1.05rem] text-ink-2 font-tc tracking-[0.05em]" data-cc>{dedication}</p>}
@@ -36,14 +37,29 @@ const description = `${title}${dedication ? ' ' + dedication : ''} — ${venue ?
           )
         }
       </p>
-      <div class="mt-5 pb-5 border-b border-line">
+      </header>
+      <div class="reader-tools" role="group" aria-label="閱讀設定">
         <PoemControls />
+        <div class="reader-group" role="group" aria-label="字級">
+          <button class="toggle-btn" data-size="-1" aria-label="縮小字體">A−</button>
+          <button class="toggle-btn" data-size="1" aria-label="放大字體">A＋</button>
+        </div>
+        <button class="toggle-btn" data-night aria-pressed="false">夜讀</button>
+        <div class="reader-group" role="group" aria-label="閱讀方式">
+          <button class="toggle-btn" data-mode="scroll" aria-pressed="true">捲讀</button>
+          <button class="toggle-btn" data-mode="pages" aria-pressed="false">翻頁</button>
+        </div>
       </div>
-    </header>
 
-    <div class="mt-8">
+    <div class="reader-viewport" tabindex="0" role="region" aria-label="詩文">
       <PoemBody body={poem.body ?? ''} translationLang={translation} />
     </div>
+
+    <nav data-pager hidden aria-label="詩文翻頁">
+      <button class="toggle-btn" data-turn="-1">上一頁</button>
+      <output aria-live="polite"></output>
+      <button class="toggle-btn" data-turn="1">下一頁</button>
+    </nav>
 
     {
       note && (
@@ -75,3 +91,26 @@ const description = `${title}${dedication ? ' ' + dedication : ''} — ${venue ?
     </nav>
   </article>
 </Base>
+
+<script>
+  import { initReader } from '../../scripts/poetry-reader';
+  initReader();
+</script>
+
+<style>
+  .reader-sheet { border-top: 3px solid var(--accent); background: var(--paper); padding: clamp(1rem, 4vw, 3rem); box-shadow: 0 0 0 1px var(--line); }
+  .reader-heading { padding-bottom: 1.6rem; }
+  .reader-back { display: inline-block; margin-bottom: 1.5rem; color: var(--accent); }
+  .reader-tools, .reader-group { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem; }
+  .reader-tools { gap: .65rem 1.25rem; border-block: 1px solid var(--line); padding-block: .85rem; font-family: var(--font-tc); }
+  .reader-viewport { margin-top: 2rem; }
+  .reader-viewport :global(.poem) { font-size: var(--reader-size, 1.2rem); overflow-wrap: anywhere; }
+  .reader-viewport :global(.translation) { font-size: .9em; }
+  .reader-viewport :global(.poem[data-dir="vertical"]) { width: 100%; height: min(65svh, 36rem); max-inline-size: none; }
+  [data-reading="pages"] .reader-viewport { overflow: hidden; }
+  [data-reading="pages"] :global(.poem[data-dir="horizontal"]) { height: clamp(15rem, 58svh, 32rem); column-width: var(--reader-width); column-gap: 0; column-fill: auto; }
+  [data-reading="pages"] :global(.poem[data-dir="horizontal"] .line) { padding-right: 1em; }
+  [data-pager]:not([hidden]) { margin-top: 1rem; display: flex; align-items: center; justify-content: center; gap: 1rem; }
+  [data-pager] output { font: .85rem var(--font-mono); }
+  .reader-sheet button:disabled { opacity: .45; cursor: default; }
+</style>
