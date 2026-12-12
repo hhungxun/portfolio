@@ -749,6 +749,7 @@ h4,
   margin-block-start: 1.6em;
 }
 .poem .line {
+  white-space: pre-wrap;
   margin: 0;
   text-wrap: pretty;
 }
