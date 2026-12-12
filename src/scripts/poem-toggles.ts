@@ -2,8 +2,7 @@
  * Client-side toggles for poem pages.
  *  - script: Traditional (canonical, stored in the repo) ⇄ Simplified via OpenCC
  *  - direction: vertical right-to-left (直排) ⇄ horizontal (橫排)
- * Choices persist in localStorage. Default direction is vertical on screens
- * wider than 640px and horizontal on phones.
+ * Choices persist in localStorage. New readers start with Traditional Chinese and horizontal text.
  */
 import { Converter } from 'opencc-js/t2cn';
 
@@ -69,8 +68,7 @@ export function init() {
   applyScript(storedScript === 'cn' ? 'cn' : 'tw');
 
   const storedDir = get('poem-dir') as Dir | null;
-  const wide = window.matchMedia('(min-width: 640px)').matches;
-  applyDir(storedDir === 'vertical' || storedDir === 'horizontal' ? storedDir : wide ? 'vertical' : 'horizontal');
+  applyDir(storedDir === 'vertical' ? 'vertical' : 'horizontal');
 
   document.querySelectorAll<HTMLElement>('[data-script-btn]').forEach((b) =>
     b.addEventListener('click', () => {
