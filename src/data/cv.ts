@@ -22,7 +22,6 @@ export const cv = {
     {
       title: 'From a WGS84 Lollipop to Frame-Aware Control on S²',
       period: 'Research note · revised September 2026',
-      link: '/blog/anisotropic-kernels-frame-bundle',
       bullets: [
         'Modelled localized removal using anisotropic kernels on the oriented frame bundle; derived an exact overlap formula and the leading response to weak anisotropy.',
         'Checked holonomy by step-refined integration, the overlap formula by independent quadrature, and finite non-negative fitting by optimality and grid-refinement checks.',
